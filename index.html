@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building Materials Pro (BMP)</title>
+<meta name="description" content="Building materials guide, practical tests, engineering calculator and quizzes — بیناسازی پڕۆ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#1d2430;--mut:#6a7280;--line:#e3dfd5;--navy:#1f2a3a;--amber:#e08a00;--amber2:#fff3d6;--ok:#17803d;--okbg:#e5f6ea;--bad:#b3261e;--badbg:#fdeceb;--warn:#8a5a00;--warnbg:#fff3d6;--r:14px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+html[lang=en] body{font-family:"IBM Plex Sans","Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.65}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Naskh Arabic","Segoe UI",Tahoma,sans-serif;font-size:17px;line-height:1.75}
+.en{font-family:"IBM Plex Mono",ui-monospace,monospace;direction:ltr;unicode-bidi:isolate;font-size:.88em}
+header{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;box-shadow:0 2px 10px #0003}
+.bar{max-width:1100px;margin:auto;display:flex;align-items:center;gap:8px;padding:8px 14px;flex-wrap:wrap}
+.lang{background:var(--amber);color:#1b1b1b;border:0;border-radius:99px;font:inherit;font-weight:700;font-size:14px;padding:5px 14px;cursor:pointer;margin-inline-start:auto}
+nav{margin-inline-start:0!important;width:100%;justify-content:space-around}nav button{flex:1;text-align:center}
+@media(min-width:620px){nav{width:auto;margin-inline-start:auto!important}.lang{margin-inline-start:8px}}
+.tabs{top:96px}@media(min-width:620px){.tabs{top:52px}}
+.logo{font-weight:700;font-size:19px;display:flex;align-items:center;gap:8px;cursor:pointer;white-space:nowrap}
+.logo b{background:var(--amber);color:#1b1b1b;border-radius:8px;padding:0 8px;font-family:"IBM Plex Mono",monospace;direction:ltr}
+nav{display:flex;gap:4px;margin-inline-start:auto}
+nav button{background:none;border:0;color:#cfd6e2;font:inherit;font-size:15px;padding:6px 10px;border-radius:9px;cursor:pointer}
+nav button.on{background:#ffffff1f;color:#fff}
+main{max-width:1100px;margin:auto;padding:16px 14px 60px}
+h1,h2,h3{line-height:1.4;margin:0 0 8px}
+.hero{background:linear-gradient(135deg,var(--navy),#2f4260);color:#fff;border-radius:20px;padding:26px 20px;margin-bottom:18px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;inset-inline-end:-30px;bottom:-30px;width:170px;height:170px;background:repeating-linear-gradient(0deg,#ffffff14 0 18px,transparent 18px 20px);border-radius:12px;transform:rotate(12deg)}
+.hero h1{font-size:26px}.hero p{margin:0 0 14px;color:#dbe2ee;max-width:560px}
+.btn{background:var(--amber);color:#1b1b1b;border:0;border-radius:11px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer}
+.btn.ghost{background:#ffffff22;color:#fff}.btn.line{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px}
+.mc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;cursor:pointer;text-align:center;transition:.15s;font:inherit;color:inherit}
+.mc:active,.mc:hover{transform:translateY(-2px);border-color:var(--amber);box-shadow:0 6px 16px #0001}
+.mc .ic{font-size:34px;line-height:1.2}.mc .n{font-weight:700}.mc .e{color:var(--mut);font-size:12.5px}
+.sec{margin:22px 0 10px;font-size:20px;font-weight:700;display:flex;gap:8px;align-items:center}
+.sec:before{content:"";width:6px;height:22px;background:var(--amber);border-radius:3px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-bottom:12px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0 16px;position:sticky;top:50px;z-index:10;background:var(--bg);padding:6px 0}
+.tabs button{border:2px solid var(--line);background:#fff;font:inherit;font-size:14px;font-weight:700;padding:8px 2px;border-radius:12px;cursor:pointer;line-height:1.3;color:var(--ink)}
+.tabs button span{display:block;font-size:20px}
+.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:0 3px 10px #0003}
+.th{display:flex;align-items:center;gap:8px;font-size:21px;font-weight:700;margin:4px 0 12px;padding:8px 12px;background:var(--amber2);border-inline-start:6px solid var(--amber);border-radius:10px}
+.mh{background:var(--navy);color:#fff;border-radius:16px;padding:14px 16px;margin-bottom:4px}.mh h1{font-size:23px;margin:0}
+.back{background:none;border:0;color:var(--mut);font:inherit;cursor:pointer;padding:0;margin-bottom:6px}
+table{width:100%;border-collapse:collapse}td{padding:8px 6px;border-bottom:1px dashed var(--line);vertical-align:top}td:first-child{color:var(--mut);width:42%}
+details{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin-bottom:10px;overflow:hidden}
+summary{padding:12px 14px;cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:8px;align-items:center}
+summary::-webkit-details-marker{display:none}summary:after{content:"＋";color:var(--amber);font-size:20px}details[open] summary:after{content:"－"}
+.dbody{padding:0 14px 14px}.tag{display:inline-block;background:var(--amber2);color:var(--warn);border-radius:8px;padding:0 8px;font-size:13px;margin-inline-end:6px}
+.lim{background:var(--okbg);color:var(--ok);border-radius:10px;padding:6px 10px;margin:8px 0;font-size:15px}
+.dbody p{margin:4px 0}
+.tb{border-radius:12px;padding:8px 12px;margin:10px 0;background:#faf8f3;border-inline-start:5px solid var(--line)}
+.tb h4{margin:0 0 4px;font-size:16px}.tb ol{margin:4px 0;padding-inline-start:22px}.tb li{margin:3px 0}
+.t1{border-color:#3b82f6}.t2{border-color:#8b5cf6}.t3{border-color:var(--amber)}.t4{border-color:#0d9488}.t5{border-color:var(--ok)}.t6{border-color:var(--bad);background:#fdf4f3}
+details[open] summary{background:var(--amber2)}summary{font-size:17px}
+label{display:block;font-size:14.5px;color:var(--mut);margin:8px 0 2px}
+input,select{width:100%;font:inherit;font-size:17px;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);direction:ltr;text-align:left}
+select{direction:inherit;text-align:start}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.res{background:var(--navy);color:#fff;border-radius:var(--r);padding:12px 14px;margin-top:12px}
+.res .k{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px solid #ffffff1c}
+.res .k:last-child{border:0}.res .v{font-family:"IBM Plex Mono",monospace;direction:ltr;color:#ffd27a;font-weight:700}
+.vd{margin-top:10px;border-radius:10px;padding:8px 12px;font-weight:600}
+.vd.ok{background:var(--okbg);color:var(--ok)}.vd.bad{background:var(--badbg);color:var(--bad)}.vd.warn{background:var(--warnbg);color:var(--warn)}
+.formula{background:#f1eee6;border-radius:10px;padding:6px 10px;margin:8px 0;color:#444}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chips button{border:1px solid var(--line);background:#fff;font:inherit;font-size:14.5px;padding:5px 12px;border-radius:99px;cursor:pointer}
+.chips button.on{background:var(--amber);border-color:var(--amber);font-weight:700}
+.opt{display:block;width:100%;text-align:start;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;margin:8px 0;font:inherit;cursor:pointer;color:var(--ink)}
+.opt.right{background:var(--okbg);border-color:var(--ok)}.opt.wrong{background:var(--badbg);border-color:var(--bad)}
+.prog{height:8px;background:#e8e4d9;border-radius:9px;overflow:hidden;margin-bottom:12px}.prog i{display:block;height:100%;background:var(--amber);transition:.3s}
+.score{font-size:44px;font-weight:700;text-align:center;color:var(--navy)}
+.exp{background:var(--amber2);border-radius:10px;padding:8px 12px;margin-top:8px;font-size:15.5px}
+.muted{color:var(--mut)}
+
+.ch h1{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.live{font-size:12px;font-weight:700;color:var(--ok);background:var(--okbg);padding:2px 10px;border-radius:99px;font-family:"IBM Plex Sans",sans-serif}
+.cpick{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;margin-bottom:6px;scrollbar-width:thin}
+.cpick button{flex:none;display:flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:#fff;font:inherit;font-size:14.5px;padding:7px 13px;border-radius:12px;cursor:pointer;color:var(--ink);white-space:nowrap}
+.cpick button span{font-size:18px}.cpick button.on{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:0 3px 10px #0003}
+.cgrid{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:820px){.cgrid{grid-template-columns:1.1fr 1fr;align-items:start}.cres{position:sticky;top:64px}}
+.ctitle{font-size:13px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
+.cname{font-size:20px;font-weight:700}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}.fld.full{grid-column:1/-1}
+.fld label{margin:8px 0 3px;font-size:14px}
+.inp{position:relative}.inp input{padding-right:62px;font-family:"IBM Plex Mono",monospace;font-size:17px;border-width:1.5px}
+.inp input:focus,select:focus{outline:none;border-color:var(--amber);box-shadow:0 0 0 3px #e08a0033}
+.inp .u{position:absolute;right:10px;top:50%;transform:translateY(-50%);color:var(--mut);font-family:"IBM Plex Mono",monospace;font-size:12.5px;background:#f1eee6;border-radius:6px;padding:1px 7px;pointer-events:none;max-width:56px;overflow:hidden}
+input::placeholder{color:#b4b0a5}
+.rcard{border:2px solid var(--navy);padding:14px}
+.empty{text-align:center;color:var(--mut);padding:28px 8px}.empty div{font-size:34px;margin-bottom:6px}
+.hl{background:linear-gradient(135deg,var(--navy),#2f4260);color:#fff;border-radius:14px;padding:14px 16px;text-align:center}
+.hll{font-size:14px;color:#cdd6e4}.hlv{font-family:"IBM Plex Mono",monospace;direction:ltr;font-size:34px;font-weight:700;color:#ffd27a;line-height:1.3;word-break:break-word}
+.rcard .vd{display:flex;gap:8px;align-items:flex-start;font-size:15.5px}.vi{font-weight:700}
+.wk{margin-top:10px;background:#f1eee6;border-radius:10px;padding:8px 12px;font-size:13.5px}.wk .en{margin-top:4px;color:#444;word-break:break-word}
+.minibar{position:fixed;inset-inline:0;bottom:0;z-index:30;background:var(--navy);color:#fff;align-items:center;gap:10px;padding:9px 16px;box-shadow:0 -4px 16px #0004;border-top:3px solid var(--amber)}
+.minibar b{margin-inline-start:auto;color:#ffd27a;font-size:20px}.minibar .mbl{font-size:14px;color:#cdd6e4}.mbi{font-size:20px}
+.minibar.ok{border-top-color:#4ade80}.minibar.bad{border-top-color:#f87171}
+@media(min-width:820px){.minibar{display:none!important}}
+main{padding-bottom:80px}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:20px}
+@media(min-width:700px){.hero h1{font-size:34px}.hero{padding:38px 32px}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <div class="logo" onclick="go('home')"><b>BMP</b><span id="tag"></span></div>
+  <button class="lang" id="langBtn" onclick="toggleLang()"></button>
+  <nav>
+    <button data-v="home" onclick="go('home')"></button>
+    <button data-v="calc" onclick="go('calc')"></button>
+    <button data-v="quiz" onclick="go('quiz')"></button>
+  </nav>
+</div></header>
+<main id="app"></main>
+<div id="minibar" class="minibar" style="display:none"></div>
+<footer id="foot"></footer>
+<script>
+window.L=window.L||{};
+L.ku={
+ui:{dir:"rtl",lang:"ckb",tag:"ماتریاڵی بیناسازی",langBtn:"English",nav:{home:"ماتریاڵەکان",calc:"حاسیبە",quiz:"کویز"},
+ heroH:"ماتریاڵە بیناسازییەکان بناسە",heroP:"پێشەکی، تایبەتمەندییەکان و هەموو تاقیکردنەوە پراکتیکییەکانی هەر ماتریاڵێک، لەگەڵ حاسیبەی ئەندازیاری و کویزی هەڵبژاردن بۆ تاقیکردنەوەی زانیارییەکانت.",
+ bCalc:"🧮 حاسیبە",bQuiz:"📝 کویز",materials:"ماتریاڵەکان",tools:"ئامرازەکان",
+ cc:"🧮 حاسیبەی زیرەک",cd:"ڕێژەی ئاو · هەڵمژینی ئاو · بەرگەگرتن لە گوشار · کێشان · چەمانەوە · مۆدولسی لاستیکی · سپیبوونەوەی سەرڕوو · وردی ...",cb:"بیکەرەوە",
+ qc:"📝 کویزی هەڵبژاردن",qd:"بۆ هەر ماتریاڵێک کویزی تایبەت، لەگەڵ کویزی تێکەڵ.",qb:"دەست پێبکە",
+ tests:"تاقیکردنەوە",back:"گەڕانەوە بۆ ماتریاڵەکان ←",arrow:"←",
+ tabs:{intro:"پێشەکی",props:"تایبەتمەندییەکان",tests:"تاقیکردنەوە پراکتیکییەکان",quiz:"کویز"},keyProps:"تایبەتمەندییە سەرەکییەکان",seeTests:"تاقیکردنەوەکان ببینە ←",
+ purpose:"ئامانج",method:"شێوازی تاقیکردنەوە",limit:"نرخی ئاسایی / سنوور",calcBtn:"🧮 حاسیبەی ئەم تاقیکردنەوەیە",
+ quizOf:"کویز",questions:"پرسیار",start:"دەست پێبکە ←",best:"باشترین",mix:"کویزی تێکەڵ",mixN:"15 پرسیار",
+ pickMat:"ماتریاڵێک هەڵبژێرە:",exit:"→ دەرچوون",qn:"پرسیاری",of:"لە",next:"پرسیاری دواتر ←",finish:"ئەنجام ببینە ←",again:"دووبارە",other:"کویزی تر",readTests:"تاقیکردنەوەکان بخوێنەوە",
+ r:["نایاب! 🏆","زۆر باش 👏","باشە، دووبارە مەشق بکە 💪","پێویستە زیاتر بخوێنیتەوە 📚"],
+ foot:"بیناسازی پڕۆ — بۆ ئەندازیار و خوێندکارانی ئەندازیاری شارستانی<br>نرخەکان تەنها ڕێنمایین؛ هەمیشە ستانداردی پڕۆژەکەت بەکاربهێنە",
+ ok:"✔",bad:"✖",warn:"⚠"},
+w:{nil:"هیچ",slight:"کەم",moderate:"مامناوەند",heavy:"زۆر",serious:"زۆر خراپ",fine:"لمی ورد",medium:"لمی مامناوەند",coarse:"لمی درشت",tooFine:"زۆر ورد",tooCoarse:"زۆر درشت"},
+msg:{negMw:"کێشی تەڕ دەبێت لە کێشی وشک گەورەتر بێت",aboveFSP:"لە خاڵی تێربوونی دەزووەکان (≈ 28%) زیاترە — بۆ دار",wetTimber:"بۆ داری بیناسازی زۆر تەڕە (> 19%)",moistOk:"ڕێژەی شێ ئاساییە",
+ negWs:"کێشی تێرئاو دەبێت لە کێشی وشک گەورەتر بێت",absOk:"پەسەندە (≤ {L}%)",absBad:"لە سنووری ڕێگەپێدراو ({L}%) زیاترە",reachT:"دەگاتە ئامانج ({T} MPa)",belowT:"لە ئامانج ({T} MPa) کەمترە",
+ eOk:"E نزیکە لە پۆڵا (≈ 200 GPa)",eFar:"E لە ≈ 200 GPa دوورە — خوێندنەوەکان بپشکنە",tOk:"fy و fu دەگەنە ئەو نرخەی داواکراوە",tBad:"fy یان fu لە نرخی داواکراو کەمترە",
+ rwOk:"پەسەندە (≥ 94% — ASTM A615)",rwBad:"لە 94% کەمترە — ڕەتبکرێتەوە",efOk:"پەسەندە",efBad:"بۆ ڕووی دیوار (ڕووکار) بەکار نایەت",stOk:"پەسەندە",stBad:"لە سنوور دەرچووە",
+ fmOk:"{z} — لە سنووری 2.3–3.1 دایە",fmOut:"{z} — لە دەرەوەی 2.3–3.1 ە"},
+C:{
+ moist:{t:"ڕێژەی شێ (ئاو)",d:"w = (Mw − Md) / Md × 100",ins:{Mw:"کێشی تەڕ (g)",Md:"کێشی وشک (g)"},rows:{w:"ڕێژەی شێ w"}},
+ absorb:{t:"هەڵمژینی ئاو",d:"Abs = (Ws − Wd) / Wd × 100",ins:{Wd:"کێشی وشک (g)",Ws:"کێشی تێرئاو (g)",L:"سنووری ڕێگەپێدراو (%)"},rows:{abs:"هەڵمژینی ئاو"}},
+ comp:{t:"بەرگەگرتن لە گوشار",d:"fc = P / A (N/mm² = MPa)",ins:{P:"بارێک کە دەیشکێنێت (kN)",sh:"شێوە",b:"لا / تیرە b (mm)",w:"پانی w (mm) — تەنها لەتی ڕێک",T:"بەرگەگرتنی ئامانج (MPa) — ئارەزوومەندانە"},sel:{sh:{cube:"کوتێ / چوارگۆشە (b × b)",cyl:"ستوونە (بازنە)",rect:"لەتی ڕێک (b × w)"}},rows:{A:"ڕووبەر A",fc:"fc",eqCube:"هاوتای کوتێ ≈ fc / 0.8",eqCyl:"هاوتای ستوونە ≈ 0.8 × fc"}},
+ split:{t:"بەرگەگرتن لە کێشان بە دابەشکردن",d:"fsp = 2P / (π L D)",ins:{P:"زۆرترین بار (kN)",L:"درێژی ستوونە L (mm)",D:"تیرە D (mm)"},rows:{fsp:"fsp",fc:"fsp ≈ 0.55√f'c ⇒ f'c ≈"}},
+ flex:{t:"بەرگەگرتن لە چەمانەوە",d:"ناوەڕاست: fb = 3PL / 2bd² · سێ‌یەک: fb = PL / bd²",ins:{ty:"شێوازی بار",P:"زۆرترین بار (kN)",L:"درێژی نێوان دوو پشتیوان L (mm)",b:"پانی b (mm)",d:"قووڵی d (mm)"},sel:{ty:{c:"بار لە ناوەڕاست (سێ خاڵ)",t:"بار لە سێیەکەکان (چوار خاڵ)"}},rows:{fb:"fb",fc:"f'c دەخەمڵێنراو ≈ (fb / 0.62)² (کۆنکریت)"}},
+ stressE:{t:"گوشار · گۆڕانی شێوە · مۆدولسی یۆنگ",d:"σ = F/A · ε = ΔL/L₀ · E = σ/ε",ins:{F:"بار F (kN)",d:"تیرەی پۆڵا d (mm)",L0:"درێژی پێوان L₀ (mm)",dL:"درێژبوونەوە ΔL (mm)"},rows:{A:"ڕووبەر A",s:"گوشاری ناوەکی σ",e:"گۆڕانی شێوە ε",E:"مۆدولس E"}},
+ tensile:{t:"تاقیکردنەوەی کێشانی پۆڵا",d:"fy = Py/A · fu = Pu/A · درێژبوونەوە = (Lf−L0)/L0",ins:{d:"تیرەی ناوی d (mm)",Py:"باری ڕاکشان (kN)",Pu:"باری کۆتایی (kN)",L0:"درێژی پێوانی سەرەتا L₀ (mm)",Lf:"درێژی کۆتایی Lf (mm)",fyR:"fy ی داواکراو (MPa)",fuR:"fu ی داواکراو (MPa)"},rows:{A:"ڕووبەر A",fy:"سنووری ڕاکشان fy",fu:"کۆتا بەرگەگرتن fu",r:"fu / fy",el:"درێژبوونەوە"}},
+ rebarW:{t:"کێشی پۆڵا بۆ هەر مەترێک",d:"W = d² / 162.2 (kg/m)",ins:{d:"تیرەی ناوی d (mm)",m:"کێشی پێوراو (kg/m)"},rows:{W:"W ی تیۆری",p:"پێوراو / ناوی"}},
+ effl:{t:"پۆلێنی سپیبوونەوەی سەرڕوو",d:"پۆلێن بەپێی ڕێژەی ڕووبەری داپۆشراو بە خوێ (IS 3495)",ins:{p:"ڕووی داپۆشراو بە خوێ (%)",pw:"وردبوون / داڕزان؟"},sel:{pw:{n:"نەخێر",y:"بەڵێ"}},rows:{c:"پۆل"}},
+ setting:{t:"پشکنینی کاتی توندبوونی سیمێنت",d:"بەراوردکردنی ئەنجامی ڤیکات بە ستاندارد",ins:{i:"دەستپێکردن (min)",fn:"کۆتایی (min)",st:"ستاندارد"},sel:{st:{a:"ASTM C150 (≥ 45 / ≤ 375)",e:"EN 197-1، 42.5 (≥ 60 / ≤ 600)"}},rows:{lo:"کەمترین دەستپێکردن",hi:"زۆرترین کۆتایی",df:"کۆتایی − دەستپێکردن"}},
+ density:{t:"چڕی و کێشی تایبەتی",d:"ρ = m / V",ins:{m:"کێش m (kg)",V:"قەبارە V (L = dm³)"},rows:{r:"چڕی ρ",sg:"کێشی تایبەتی"}},
+ fm:{t:"شیکاری بە ئاخڵ و ژمارەی وردی",d:"FM = کۆی ڕێژەی کۆبووەوەی ماوە / 100",ins:{s1:"ماوە لەسەر 4.75 mm (g)",s2:"2.36 mm (g)",s3:"1.18 mm (g)",s4:"0.6 mm (g)",s5:"0.3 mm (g)",s6:"0.15 mm (g)",pan:"تەشت (g)"},rows:{T:"کۆی کێش",cs:"ڕێژەی کۆبووەوەی ماوە %",fm:"ژمارەی وردی"}}
+},
+M:{
+cement:{ku:"سیمێنت",en:"",intro:"سیمێنت لکێنەرێکی ئاوییە: لەگەڵ ئاو کاردانەوە دەکات (هایدرەیشن)، توند دەبێت و ڕەق دەبێت، تەنانەت لە ژێر ئاویشدا. باوترین جۆری سیمێنتی پۆرتلاندی ئاساییە کە لە کلینکەر و گیپس (بۆ کۆنترۆڵی توندبوون) دروست دەکرێت. لە کۆنکریت و مۆرتەر و گەچکاری دا بەکاردێت.",
+ props:[["پێکهاتە سەرەکییەکان","C3S, C2S, C3A, C4AF"],["کێشی تایبەتی","≈ 3.15"],["چڕی کەڵەکە","≈ 1440 kg/m³"],["جۆرەکان","ئاسایی، پۆزۆلانی، بەرگەگری سەلفات، سپی، توندبوونی خێرا"],["پلەکان","32.5 / 42.5 / 52.5 MPa"],["هەڵگرتن","شوێنی وشک و دوور لە شێ؛ یەکەم هاتوو یەکەم دەرچوو"]],
+ tests:[
+ {n:"وردی (بلەین)",std:"ASTM C204 / EN 196-6",why:"وردی کاریگەری لەسەر خێرایی کاردانەوەی ئاوی و بەهێزبوون هەیە.",how:"نموونەی سیمێنت لە ئامێری تێپەڕینی هەوا دادەنرێت؛ کاتی تێپەڕینی هەوا ڕووبەری تایبەتی دیاری دەکات.",lim:"ڕووبەری تایبەتی ≥ 2800 cm²/g"},
+ {n:"شلی ئاسایی (ستاندارد)",std:"ASTM C187 / EN 196-3",why:"ڕێژەی ئاوی پەستەی ستاندارد دیاری دەکات پێش تاقیکردنەوەی توندبوون و جێگیری.",how:"ئامێری ڤیکات بە گۆڕەی 10 mm. ئاو دەگۆڕدرێت تا گۆڕەکە 5–7 mm لە بنی قاڵب بوەستێت.",lim:"ئاسایی: 26–33% ئاو لە کێشی سیمێنت"},
+ {n:"کاتی توندبوون (سەرەتا و کۆتایی)",std:"ASTM C191 / EN 196-3",why:"دەزانین چەند کات هەیە بۆ تێکەڵکردن، گواستنەوە و دانان.",how:"دەرزی ڤیکات (1 mm) بۆ سەرەتا و دەرزی بە بازنە بۆ کۆتایی. سەرەتا: کاتێک دەرزی دەگاتە 25 mm (ASTM) یان 6 mm لە بنەوە (EN).",lim:"سەرەتا ≥ 45 min (ASTM) / ≥ 60 min (EN). کۆتایی ≤ 375 min (ASTM) / ≤ 600 min (IS)",calc:"setting"},
+ {n:"جێگیری قەبارە (لۆشاتلیە)",std:"EN 196-3 / ASTM C151",why:"دڵنیابوونەوە لەوەی دوای توندبوون سیمێنتەکە فراوان نابێت و ناتەقێت (ئاهەکی ئازاد / MgO).",how:"پەستە لە قاڵبی لۆشاتلیە، 24 کاتژمێر ئاودان، 3 کاتژمێر کوڵاندن؛ دووری نێوان دوو سەری نیشاندەر دەپێورێت.",lim:"فراوانبوون ≤ 10 mm / ئۆتۆکلێڤ ≤ 0.80%"},
+ {n:"بەرگەگرتنی مۆرتەر لە گوشار",std:"ASTM C109 / EN 196-1",why:"پێوەری سەرەکی کوالیتی سیمێنت و دیاریکردنی پلە.",how:"مۆرتەری 1 : 2.75 (سیمێنت : لم)، ڕێژەی ئاو بۆ سیمێنت = 0.485. لە ئاودا دادەنرێت و لە 3، 7 و 28 ڕۆژدا دەشکێنرێت.",lim:"28 ڕۆژ: ≥ 42.5 MPa بۆ پلەی 42.5 · 3 ڕۆژ ≥ 12 MPa · 7 ڕۆژ ≥ 19 MPa",calc:"comp"},
+ {n:"کێشی تایبەتی",std:"ASTM C188",why:"بۆ دیزاینی تێکەڵە و حیسابی قەبارەی ڕاستەقینە.",how:"قاپی لۆشاتلیە پڕ لە نەوت؛ 64 g سیمێنت زیاد دەکرێت و بەرزبوونەوەی شلەکە دەپێورێت.",lim:"≈ 3.10 – 3.15",calc:"density"}]},
+concrete:{ku:"کۆنکریت",en:"",intro:"کۆنکریت تێکەڵەیەکە لە سیمێنت، ئاو، بەرد و لم (ورد و درشت) و زۆرجار زیادکراو. لە گوشاردا بەهێزە بەڵام لە کێشاندا لاوازە، بۆیە بە پۆڵا بەهێز دەکرێت (کۆنکریتی تەسلیحکراو). کوالیتی بەستراوەتەوە بە ڕێژەی ئاو بۆ سیمێنت، چڕکردنەوە و ئاودان.",
+ props:[["بەرگەگرتن لە گوشار","20 – 60 MPa (ئاسایی)"],["بەرگەگرتن لە کێشان","≈ 8–12% ی بەرگەی گوشار"],["چڕی","2300 – 2500 kg/m³"],["مۆدولسی لاستیکی","≈ 4700√f'c (MPa)"],["ئاودانی ستاندارد","28 ڕۆژ لە 20±2°C"],["ڕێژەی ئاو بۆ سیمێنت","0.40 – 0.55 ئاسایی"]],
+ tests:[
+ {n:"تاقیکردنەوەی داچوون (سڵەمپ)",std:"ASTM C143 / EN 12350-2",why:"ئاسانی کارپێکردنی کۆنکریتی تازە دەپێوێت.",how:"قیفێکی 300 mm بە 3 چین پڕ دەکرێت، هەر چینێک 25 جار دەکوترێت؛ قیفەکە بەرز دەکرێتەوە و دابەزینی کۆنکریت دەپێورێت.",lim:"ئاسایی بۆ ستوونی ئاسۆیی و سەقف: 50–100 mm · بۆ پەمپ: 100–150 mm"},
+ {n:"بەرگەگرتن لە گوشار (کوتێ / ستوونە)",std:"ASTM C39 / BS EN 12390-3",why:"گرنگترین تاقیکردنەوەیە بۆ قبوڵکردن و دیاریکردنی پلە.",how:"کوتێی 150 mm یان ستوونەی 150×300 mm، 28 ڕۆژ ئاودان، بار بە 0.25 MPa/s تا دەشکێت.",lim:"ستوونە ≈ 0.8 × کوتێ",calc:"comp"},
+ {n:"بەرگەگرتن لە کێشان بە دابەشکردن",std:"ASTM C496 / EN 12390-6",why:"پێوانەیەکی ناڕاستەوخۆی بەرگەگرتن لە کێشانە (بۆ تەقین).",how:"ستوونەکە لە لای خۆیدا دادەنرێت و باری هێڵی بەسەر درێژییەکەیدا دەدرێت.",lim:"fsp ≈ 0.5–0.6 √f'c (MPa)",calc:"split"},
+ {n:"بەرگەگرتن لە چەمانەوە",std:"ASTM C78 / C293",why:"گرنگە بۆ ڕێگا و عەرزی کۆنکریتی.",how:"شەتەکی 150×150×500 mm، بار لە سێیەکەکان یان لە ناوەڕاست.",lim:"fb ≈ 0.62 √f'c (MPa)",calc:"flex"},
+ {n:"ڕێژەی هەوا",std:"ASTM C231 / C173",why:"کۆنکریتی هەواداو بەرگەی ڕەقبوون و توانەوە دەگرێت.",how:"ئامێری گوشار: گوشار دەخرێتە سەر نموونە و ڕێژەی هەوا دەخوێنرێتەوە.",lim:"4–7% بۆ کۆنکریتی هەواداو"},
+ {n:"چەکوشی گەڕانەوە (شمیت)",std:"ASTM C805 / EN 12504-2",why:"پشکنینێکی بێ شکاندنە بۆ یەکسانی و بەهێزی نزیکەیی کۆنکریت.",how:"چەکوشەکە لەسەر ڕووی کۆنکریت؛ ژمارەی گەڕانەوە (R) دەخوێنرێتەوە — 10 خوێندنەوە.",lim:"R ≈ 20–50؛ بەرزتر = ڕەق تر"},
+ {n:"خێرایی شەپۆلی دەنگی (UPV)",std:"ASTM C597 / EN 12504-4",why:"بۆشایی و درز و نایەکسانی بەبێ زیانگەیاندن دەدۆزێتەوە.",how:"دوو گۆڕەپان لە دوو لای کۆنکریت؛ V = L / t.",lim:"> 4.5 km/s نایاب · 3.5–4.5 باش · 3.0–3.5 مامناوەند · < 3.0 خراپ"},
+ {n:"هەڵمژینی ئاو / تێپەڕینی ئاو",std:"BS 1881-122 / EN 12390-8",why:"بەردەوامی: بەرگری لە تێپەڕینی ئاو و کلۆرید.",how:"نموونە دەخرێتە ئاو و کێشی پێش و دوای بەراورد دەکرێت.",lim:"هەڵمژین < 3% = کوالیتی باش",calc:"absorb"}]},
+brick:{ku:"بریک (خشت)",en:"",intro:"بریک لە قوڕی سووتێنراو دروست دەکرێت و بۆ دیوار، دیواری بارهەڵگر و ڕووکار بەکاردێت. کوالیتی بەستراوەتەوە بە جۆری قوڕ و پلەی سووتان.",
+ props:[["قەبارەی ستاندارد","215 × 102.5 × 65 mm"],["چڕی","1600 – 2000 kg/m³"],["بەرگەگرتن لە گوشار","3.5 – 35+ MPa بەپێی پۆل"],["گواستنەوەی گەرمی","≈ 0.6–1.0 W/m·K"],["بەرگری لە ئاگر","باش"],["جۆرەکان","ئاسایی، ڕووکار، ئەندازیاری، خۆڵەمێشی"]],
+ tests:[
+ {n:"بەرگەگرتن لە گوشار",std:"ASTM C67 / IS 3495 / EN 772-1",why:"بڕیار دەدات بریکەکە بۆ دیواری بارهەڵگر دەشێت و پۆلی چییە.",how:"بریکەکە ڕووەکانی ڕێک دەکرێن، 24 کاتژمێر لە ئاو دەمێنێتەوە و دەشکێنرێت. بەرگە = P / ڕووبەری گشتی.",lim:"پۆلی ئاسایی: کەمتر نەبێت لە 3.5 MPa · بریکی ئەندازیاری ≥ 50 MPa",calc:"comp"},
+ {n:"هەڵمژینی ئاو",std:"ASTM C67 / IS 3495",why:"نیشاندەری کونکونی و بەردەوامییە.",how:"بریک وشک دەکرێت (Wd) → 24 کاتژمێر لە ئاوی ساردا → کێش (Ws) → Abs = (Ws−Wd)/Wd × 100.",lim:"≤ 20% بۆ پۆلی یەک (24 کاتژمێر) · کوڵاندن 5 کاتژمێر ≤ 24%",calc:"absorb"},
+ {n:"سپیبوونەوەی سەرڕوو (خوێ)",std:"IS 3495 Part 3 / ASTM C67",why:"ئەو خوێیانەی لەسەر دیوار دەردەکەون ڕووکارەکە ناشرین دەکەن.",how:"بریکەکە بۆ 24 کاتژمێر لە ئاوی پاک دادەنرێت؛ دوای وشکبوونەوە ڕێژەی ڕووی داپۆشراو بە خوێ هەڵدەسەنگێنرێت.",lim:"پەسەند: هیچ یان کەم (< 10% ی ڕوو)",calc:"effl"},
+ {n:"قەبارە و ڕێگەپێدراوی هەڵە",std:"IS 1077 / EN 772-16",why:"قەبارەی یەکسان دیواری ڕێک و بەستنی هاوتا دەدات.",how:"20 بریک بە ڕیز دادەنرێن و درێژی، پانی و بەرزییان دەپێورێت.",lim:"ڕێگەپێدراو ≈ ±3% (درێژی)"},
+ {n:"تاقیکردنەوەی دەنگ",std:"تاقیکردنەوەی شوێنی کار",why:"پشکنینێکی خێرایە بۆ ناسینی بریکی باش سووتاو.",how:"دوو بریک بە یەکتر دەکوترێن و گوێ لە دەنگەکە دەگیرێت.",lim:"دەنگی ڕوون وەک کانزا = باش · دەنگی کپ = کەم سووتاو یان تەقیو"},
+ {n:"ڕەق بوون و پێکهاتە",std:"تاقیکردنەوەی شوێنی کار",why:"بریکی یەکسان و بێ بۆشایی دەناسێنێت.",how:"بە نینۆک خەتی لێ بدە — بریکی باش نیشانی نابێت. ناوەوەی شکاو دەبێت یەکسان و بێ گلۆر بێت.",lim:"نینۆک نابێت شوێنی لێ بهێڵێت"}]},
+block:{ku:"بلۆک (کۆنکریت)",en:"",intro:"بلۆک لە سیمێنت و بەرد و لم دروست دەکرێت، پڕ یان بۆش. بۆ دیوار، دیواری جیاکەرەوە و دیواری بارهەڵگر بەکاردێت؛ لە بریک خێراتر دەچنرێت.",
+ props:[["قەبارەی باو","400 × 200 × 200 mm"],["چڕی","ئاسایی ≥ 2000 / سووک < 1680 kg/m³"],["بارهەڵگر","≥ 13.1 MPa (ڕووبەری پوخت)"],["نەبارهەڵگر","≥ 4.1 MPa"],["جۆرەکان","بۆش، پڕ، سووک، کۆنکریتی هەواداو"],["ئاودان","≥ 7 ڕۆژ تەڕ"]],
+ tests:[
+ {n:"بەرگەگرتن لە گوشار",std:"ASTM C140 / EN 772-1",why:"توانای هەڵگرتنی بار دیاری دەکات.",how:"ڕووەکانی بە گەچ ڕێک دەکرێن و بار دەدرێت. بەرگە لەسەر ڕووبەری پوخت (ASTM) یان گشتی دەژمێردرێت.",lim:"بارهەڵگر ≥ 13.1 MPa (پوخت) · نەبارهەڵگر ≥ 4.1 MPa",calc:"comp"},
+ {n:"هەڵمژینی ئاو",std:"ASTM C140",why:"ڕێژەی شێ و بەردەوامی.",how:"وشک (Wd) → 24 کاتژمێر لە ئاودا (Ws) → Abs = (Ws − Wd)/Wd × 100.",lim:"ASTM C90: ئاسایی ≤ 208 kg/m³",calc:"absorb"},
+ {n:"چڕی / کێشی یەکە",std:"ASTM C140",why:"پۆلێنکردن (ئاسایی / مامناوەند / سووک) و بارە مردووەکە دیاری دەکات.",how:"کێش (kg) ÷ قەبارە (m³).",lim:"ئاسایی ≥ 2000 kg/m³",calc:"density"},
+ {n:"قەبارە",std:"ASTM C140 / EN 772-16",why:"دیواری ڕێک و بەستنی هاوتا.",how:"ڕووەکان بە پێوەری ورد دەپێورێن.",lim:"ڕێگەپێدراو ≈ ±3 mm"},
+ {n:"ڕێژەی شێ و کورتبوونەوە",std:"ASTM C426",why:"تەقینی دیوار دوای بنیاتنان کەم دەکاتەوە.",how:"گۆڕانی درێژی لە نێوان تەڕ و وشک.",lim:"کورتبوونەوەی هێڵی ≤ 0.065%"},
+ {n:"ئاگر و گەرمی (ئارەزوومەندانە)",std:"ASTM E119 / C177",why:"جیاکەرەوەی گەرمی و پلەی بەرگری لە ئاگر.",how:"تاقیکردنەوەی تایبەتی تاقیگە.",lim:"بەپێی ئەستووری و جۆر"}]},
+gypsum:{ku:"گیپس",en:"",intro:"گیپس کانزایەکی سروشتییە (CaSO₄·2H₂O). بە گەرمکردنی نزیکەی 150°C دەبێتە گەچی پاریس (CaSO₄·½H₂O) کە دووبارە لەگەڵ ئاو توند دەبێت. بۆ گەچکاری، تەختەی گیپس، سەقفی درۆ و وەک درەنگخەری سیمێنت بەکاردێت.",
+ props:[["فۆرمۆڵا","CaSO₄·2H₂O"],["کێشی تایبەتی","≈ 2.3"],["توندبوون","خێرا (10–30 min)"],["بەرگری لە ئاگر","باش (ئاوی ناو کریستاڵ)"],["لاوازی","بەرگەی شێ و ئاوی زۆر ناگرێت"],["بەکارهێنان","گەچکاری، تەختە، دەوروبەری سەقف، درەنگخەری سیمێنت"]],
+ tests:[
+ {n:"کاتی توندبوون",std:"ASTM C472 / EN 13279-2",why:"ئەو کاتەی بۆ گەچکاری هەیە.",how:"دەرزی ڤیکات یان گیلمۆر لەسەر پەستەیەکی نیمچە شل.",lim:"سەرەتا 8–25 min · کۆتایی ≤ 60 min"},
+ {n:"شلی ئاسایی",std:"ASTM C472",why:"ڕێژەی ئاو بۆ گیپس بۆ پەستەیەکی ئاسان دیاری دەکات.",how:"گۆڕەی ڤیکات یان تاقیکردنەوەی بڵاوبوونەوە.",lim:"ئاسایی: 60–80% ئاو (گەچی پاریس)"},
+ {n:"بەرگەگرتن لە گوشار",std:"ASTM C472 / EN 13279-2",why:"کوالیتی و بەردەوامی گەچ.",how:"کوتێی 50 mm یان شەتەکی 40×40×160؛ لە 40°C وشک دەکرێت تا کێش جێگیر دەبێت.",lim:"گەچی پوخت ≥ 6.9 MPa",calc:"comp"},
+ {n:"وردی (بە ئاخڵ)",std:"EN 13279-2",why:"وردتر = ڕووی نەرمتر.",how:"ماوە لەسەر ئاخڵی 0.2 mm.",lim:"ماوە ≤ 5–10%"},
+ {n:"پاکی (ئاوی تێکەڵ)",std:"EN 13279-1 / ASTM C471",why:"ڕێژەی CaSO₄·2H₂O دیاری دەکات.",how:"گەرم دەکرێت تا کێش جێگیر دەبێت؛ ئاوی تێکەڵ دیاری دەکرێت.",lim:"گیپسی پاک ≈ 20.9% ئاوی تێکەڵ"},
+ {n:"تەختە: بارە شکێنەر لە چەمانەوە و هەڵمژین",std:"ASTM C473 / EN 520",why:"کوالیتی تەختەی گیپس.",how:"چەمانەوەی سێ خاڵ، و 2 کاتژمێر لە ئاودا.",lim:"تەختەی بەرگەگری ئاو: هەڵمژین ≤ 5% (2 کاتژمێر)",calc:"absorb"}]},
+lime:{ku:"ئاهەک",en:"",intro:"ئاهەک لە سووتاندنی بەردی ئاهەک (CaCO₃ → CaO + CO₂ لە نزیکەی 900°C) دەست دەکەوێت. ئاهەکی زیندوو (CaO) بە ئاودان دەبێتە ئاهەکی ئاودراو Ca(OH)₂ (کاردانەوەی گەرم). بۆ مۆرتەر، گەچکاری، چاککردنی خاک و سپیکردنەوە بەکاردێت.",
+ props:[["ئاهەکی زیندوو","CaO"],["ئاهەکی ئاودراو","Ca(OH)₂"],["ڕەق بوون","کاربۆنبوون: Ca(OH)₂ + CO₂ → CaCO₃"],["جۆرەکان","بەرزکالسیۆم، مەگنیسیۆمی، ئاوی"],["کێشی تایبەتی","زیندوو ≈ 3.3 · ئاودراو ≈ 2.3"],["باشییەکان","نەرم، هەوا تێدەپەڕێت، خۆچاککەرەوە"]],
+ tests:[
+ {n:"ڕێژەی ئاهەکی بەردەست (CaO)",std:"ASTM C25 / EN 459-2",why:"پاکی و کوالیتی ئاهەک دەپێوێت.",how:"تایتراسیۆن بە HCl یان ڕێگای شەکر.",lim:"بەرزکالسیۆم: CaO ≥ 90%"},
+ {n:"خێرایی ئاودان و بەرزبوونەوەی گەرمی",std:"EN 459-2 / ASTM C110",why:"چالاکی ئاهەکی زیندوو دەپێوێت.",how:"ئاهەکی زیندوو + ئاو؛ بەرزبوونەوەی گەرمی و کات تۆمار دەکرێت.",lim:"کاتی کورتتر بۆ گەیشتن بە 60°C = چالاکتر"},
+ {n:"وردی",std:"ASTM C110 / EN 459-2",why:"وردتر = کاردانەوە و نەرمی باشتر.",how:"ماوە لەسەر ئاخڵی 90 µm و 200 µm.",lim:"ماوە (90 µm) ≤ 7%"},
+ {n:"جێگیری قەبارە",std:"ASTM C110 / EN 459-2",why:"دڵنیابوونەوە لەوەی ئۆکسیدی ئاو نەگرتوو نەماوە (دەرپەڕین).",how:"پارچەیەکی پەستەی ئاهەک لە ئۆتۆکلێڤ یان ئاوی کوڵاو.",lim:"فراوانبوون ≤ 2 mm"},
+ {n:"کاتی توندبوون / نەرمی",std:"ASTM C110",why:"ئاسانی کارپێکردنی مۆرتەر.",how:"دەرزی ڤیکات و تاقیکردنەوەی نەرمی.",lim:"ئاهەکی ئاوی: سەرەتا ≥ 1 کاتژمێر · کۆتایی ≤ 15 کاتژمێر"},
+ {n:"بەرگەگرتنی مۆرتەری ئاهەک",std:"EN 459-2 / EN 1015-11",why:"بەهێزی ئاهەکی ئاوی.",how:"مۆرتەری 1 : 3 (ئاهەک : لم)؛ 28 و 90 ڕۆژ.",lim:"پۆلی 2: 2–7 MPa · پۆلی 3.5: 3.5–10 · پۆلی 5: 5–15 (28 ڕۆژ)",calc:"comp"},
+ {n:"قووڵی کاربۆنبوون (فینۆلفتالین)",std:"EN 14630",why:"دەزانین مۆرتەرەکە تا چ ڕادەیەک ڕەق بووە.",how:"فینۆلفتالین دەکرێتە سەر ڕووی تازە شکاو؛ پەمەیی = هێشتا کاربۆن نەبووە.",lim:"ڕەنگی پەمەیی نەبوون = کاربۆنبوونی تەواو"}]},
+steel:{ku:"پۆڵا (تەسلیح)",en:"",intro:"پۆڵا لە کێشاندا بەهێز و نەرمە. لە کۆنکریتدا وەک تەسلیح بەکاردێت بۆ هەڵگرتنی گوشاری کێشان. شیشی پەراسوودار لەگەڵ کۆنکریت باشتر دەلکێت.",
+ props:[["پلەی 60 (ASTM A615)","fy ≥ 420 MPa · fu ≥ 620 MPa"],["B500B (EN 10080)","fy 500 MPa · fu/fy ≥ 1.08"],["مۆدولسی لاستیکی","Es ≈ 200 GPa"],["چڕی","7850 kg/m³"],["درێژبوونەوە","≥ 9–14% (بەپێی قەبارە)"],["کێش بۆ هەر مەترێک","W = d² / 162 (kg/m)، d بە mm"]],
+ tests:[
+ {n:"تاقیکردنەوەی کێشان (ڕاکشان، کۆتا، درێژبوونەوە)",std:"ASTM A370 / ISO 6892-1 / BS 4449",why:"گرنگترین تاقیکردنەوەیە؛ fy و fu و نەرمی دەدات.",how:"شیشەکە لە ئامێری کێشان ڕادەکێشرێت تا دەپسێت. درێژی پێوان 5d یان 200 mm. باری ڕاکشان، زۆرترین بار و Lf تۆمار دەکرێن.",lim:"پلەی 60: fy ≥ 420، fu ≥ 620 MPa · درێژبوونەوە ≥ 9–14%",calc:"tensile"},
+ {n:"گوشار و گۆڕانی شێوە و مۆدولس (E)",std:"ASTM E111",why:"تایبەتمەندییە لاستیکییەکانی پۆڵا.",how:"پێوەری درێژبوونەوە لەسەر بەشی لاستیکی؛ E = σ / ε.",lim:"E ≈ 200 GPa",calc:"stressE"},
+ {n:"چەماندن و دووبارە چەماندن",std:"ASTM A615 / ISO 15630-1",why:"نەرمی و بەرگری لە تەقین لە کاتی چەماندن دەپشکنێت.",how:"شیشەکە 180° دەچەمێنرێتەوە بە دەوری ئاسنێکی گەورە؛ ڕووی دەرەوەی چەمانەوەکە دەپشکنرێت.",lim:"تیرەی ئاسن ≈ 3.5–5 × d · هیچ تەقینێک ڕێگەپێدراو نییە"},
+ {n:"کێش بۆ هەر مەترێک",std:"ASTM A615 / BS 4449",why:"ڕووبەری ڕاستەقینەی بڕین دەسەلمێنێت.",how:"نموونەیەک بە درێژی لانیکەم 0.5 m دەپێورێت و کێش دەکرێت.",lim:"نابێت لە 94% ی ناوی کەمتر بێت",calc:"rebarW"},
+ {n:"پێکهاتەی کیمیایی و کاربۆنی هاوتا",std:"ASTM A706 / EN 10080",why:"بۆ بەستنی بە جۆش و نەرمی.",how:"ئامێری سپێکترۆمەتەر یان شیکاری تەڕ.",lim:"کاربۆنی هاوتا ≤ 0.50–0.55"},
+ {n:"شێوەی پەراسوو و لکان",std:"ISO 15630-1",why:"ژمارەی پەراسوو (fR) لکان لەگەڵ کۆنکریت دیاری دەکات.",how:"بەرزی، دووری و پانی پەراسوو دەپێورێن.",lim:"fR ≥ 0.056 (d ≤ 12 mm) بۆ B500B"}]},
+glass:{ku:"شووشە",en:"",intro:"شووشە ماددەیەکی بێ شێوەی کریستاڵە لە لمی سیلیکا (SiO₂)، سۆدا و ئاهەک. لە بیناسازیدا: ئاسایی، ڕەق کراو (تەمپەرد)، چەند چینی (لامینەیت)، دووقات و کەمگەرم. ڕەقە و دەشکێت، بۆیە شووشەی پارێزراو گرنگە.",
+ props:[["چڕی","≈ 2500 kg/m³"],["مۆدولسی لاستیکی","≈ 70 GPa"],["بەرگەی چەمانەوەی ئاسایی","≈ 40 MPa"],["تەمپەرد","≥ 120 MPa (≈ 4 هێندە)"],["تێپەڕینی ڕووناکی (6 mm ڕوون)","≈ 88–90%"],["جۆرەکان","ئاسایی، تەمپەرد، چەند چینی، نیمچە تەمپەرد، دووقات"]],
+ tests:[
+ {n:"بەرگەگرتن لە چەمانەوە",std:"EN 1288 / ASTM C158",why:"بەرگری لە چەمانەوە و فشاری با.",how:"تاقیکردنەوەی چەمانەوەی چوار خاڵ یان بازنە لەسەر بازنە.",lim:"ئاسایی ≈ 40 · نیمچە تەمپەرد ≈ 70 · تەمپەرد ≥ 120 MPa",calc:"flex"},
+ {n:"تاقیکردنەوەی پارچەپارچەبوون",std:"EN 12150-1 / ASTM C1048",why:"دەسەلمێنێت شووشەکە بە تەواوی تەمپەرد کراوە.",how:"شووشەکە دەشکێنرێت و پارچەکان لە 50×50 mm دەژمێردرێن.",lim:"≥ 40 پارچە لە 50×50 mm"},
+ {n:"گوشاری سەرڕوو",std:"ASTM C1279 / C1048",why:"ئاستی تەمپەردکردن.",how:"ئامێری ڕووناکی جیاکەرەوە.",lim:"تەمپەردی تەواو ≥ 69 MPa · نیمچە تەمپەرد 24–52 MPa"},
+ {n:"تێپەڕینی ڕووناکی و تیشکی خۆر",std:"EN 410 / ISO 9050",why:"ڕووناکی ڕۆژ و گەرمی خۆر (کاریگەری وزە).",how:"ئامێری ڕەنگپێوان.",lim:"ڕوونی 6 mm ≈ 88–90% تێپەڕینی ڕووناکی"},
+ {n:"تاقیکردنەوەی لێدان (پەندول)",std:"EN 12600",why:"پۆلی پاراستنی شووشە.",how:"پەندولێکی دوو تایە لە بەرزی جیاوازەوە.",lim:"پۆلی 1(B)1، 2(B)2، 3(B)3"},
+ {n:"ئەستووری و قەبارە",std:"EN 572-2 / ASTM C1036",why:"ڕێگەپێدراوی هەڵە و ئەستووری دەسەلمێنێت.",how:"پێوەری ورد (مایکرۆمەتەر).",lim:"شووشەی 6 mm: ±0.2 mm"},
+ {n:"شۆکی گەرمی",std:"EN 12150",why:"بەرگری لە گۆڕانی کتوپڕی پلەی گەرمی.",how:"گەرم دەکرێت و دەخرێتە ناو ئاوی سارد (ΔT).",lim:"تەمپەرد ΔT ≈ 200°C · ئاسایی ≈ 40°C"}]},
+timber:{ku:"دار",en:"",intro:"دار ماددەیەکی سروشتییە و بەهێزییەکەی بەپێی ئاراستەی دەزووەکانی دەگۆڕێت. دارە نەرمەکان (کاژ) و دارە ڕەقەکان (گەڵاپان). لە ستوونی سەقف، قاڵبی کۆنکریت، عەرز و بەرگەی بیناسازی بەکاردێت. ڕێژەی شێ کاریگەری گەورەی هەیە.",
+ props:[["چڕی","نەرم 350–600 · ڕەق 600–1000 kg/m³"],["خاڵی تێربوونی دەزووەکان","≈ 28–30% شێ"],["بەرگەی چەمانەوە","≈ 30–100 MPa"],["مۆدولسی E","≈ 8–14 GPa"],["ڕێژەی شێ بۆ بیناسازی / ناوەوە","≈ 12–18%"],["کورتبوونەوە","بازنەیی > تیرەیی > درێژی"]],
+ tests:[
+ {n:"ڕێژەی شێ",std:"ASTM D4442 / EN 13183-1",why:"بەهێزی، کورتبوونەوە و پووکانەوە پەیوەندییان بە شێوە هەیە.",how:"وشککردن لە 103±2°C تا کێش جێگیر دەبێت. شێ = (Mw−Md)/Md × 100. یان بە ئامێری شێ.",lim:"بیناسازی: ≤ 19% · ناوەوە: 8–12%",calc:"moist"},
+ {n:"چڕی / کێشی تایبەتی",std:"ASTM D2395",why:"چڕی بەهێزی پێشبینی دەکات.",how:"کێش ÷ قەبارە لە ڕێژەی شێیەکی دیاریکراودا.",lim:"دارە نەرم ≈ 350–600 kg/m³",calc:"density"},
+ {n:"چەمانەوەی ستاتیکی",std:"ASTM D143 / EN 408",why:"توانای بەرگەی شەتەک و پشتیوان.",how:"بار لە ناوەڕاست لەسەر نموونەی 50×50×760 mm.",lim:"fb = 3PL / 2bd²",calc:"flex"},
+ {n:"گوشار بە هاوتایی دەزووەکان",std:"ASTM D143 / EN 408",why:"بۆ کۆڵەکە و ستوون.",how:"پارچەی 50×50×200 mm.",lim:"≈ 20–60 MPa"},
+ {n:"بڕین بە هاوتایی دەزووەکان",std:"ASTM D143",why:"سەری شەتەک و بەستنەکان.",how:"تاقیکردنەوەی پارچەی بڕین.",lim:"≈ 5–12 MPa"},
+ {n:"ڕەقی (جانکا)",std:"ASTM D143",why:"عەرز و ساوان.",how:"گۆیەکی 11.3 mm بە نیوەی تیرەکەی دەچێتە ناو دارەکە.",lim:"کاژ ≈ 3 kN · بەڕوو ≈ 5–6 kN"},
+ {n:"کورتبوونەوە و بەردەوامی",std:"ASTM D143 / EN 350",why:"جێگیری قەبارە و بەرگری لە پووکانەوە.",how:"گۆڕانی قەبارە لە تەڕەوە بۆ وشکی تەواو.",lim:"بازنەیی ≈ 6–12%"}]},
+aggregate:{ku:"بەرد و لم (ئەگریگەیت)",en:"",intro:"بەرد و لم و چەو نزیکەی 70–75% ی قەبارەی کۆنکریت پێکدەهێنن. ورد (< 4.75 mm) و درشت (> 4.75 mm). شێوە، پۆلێنکردنی قەبارە و بەهێزییان کاریگەری گەورەیان لەسەر کۆنکریت هەیە.",
+ props:[["ژمارەی وردی لمی ورد","2.3 – 3.1"],["کێشی تایبەتی","2.6 – 2.7"],["چڕی کەڵەکە","1400 – 1700 kg/m³"],["هەڵمژینی ئاوی درشت","0.5 – 2%"],["گەورەترین قەبارەی ئاسایی","20 mm (بینا)"],["جۆرەکان","سروشتی، شکێنراو، بەکارهێنراوەوە، سووک"]],
+ tests:[
+ {n:"شیکاری بە ئاخڵ و ژمارەی وردی",std:"ASTM C136 / BS EN 933-1",why:"پۆلێنکردنی قەبارەی دانەکان و ژمارەی وردی.",how:"ئاخڵەکان (4.75 … 0.15 mm) لەسەر ڕاژەنەر؛ ماوەی هەر ئاخڵێک کێش دەکرێت.",lim:"لمی ورد: 2.3–3.1",calc:"fm"},
+ {n:"کێشی تایبەتی و هەڵمژینی ئاو",std:"ASTM C127 / C128",why:"بۆ دیزاینی تێکەڵە و ڕێکخستنی ئاو.",how:"دۆخی تێرئاوی ڕووی وشک، پاشان وشککردن لە فڕن.",lim:"2.6–2.7 · هەڵمژینی درشت ≤ 2%",calc:"absorb"},
+ {n:"ڕێژەی شێ",std:"ASTM C566",why:"ڕاستکردنەوەی ئاوی تێکەڵە.",how:"وشککردن و ژماردنی ڕێژەی ئاو.",lim:"—",calc:"moist"},
+ {n:"ساوانی لۆس ئەنجلس",std:"ASTM C131 / C535",why:"ڕەقی و بەرگری لە ساوان.",how:"تەپڵەک لەگەڵ گۆی پۆڵا؛ ڕێژەی تێپەڕیو لە ئاخڵی 1.7 mm زیانە.",lim:"زیان ≤ 40% (کۆنکریت) · ≤ 30% (ڕووی ڕێگا)"},
+ {n:"بەهای شکاندن (ACV)",std:"BS 812-110",why:"بەرگری لە بارێکی گوشار.",how:"ستوونە و گۆڕە؛ 400 kN.",lim:"ACV ≤ 30% (ڕێگا) · ≤ 45% (کۆنکریت)"},
+ {n:"بەهای لێدان (AIV)",std:"BS 812-112",why:"بەرگری لە شۆکی بار.",how:"چەکوشی 14 kg، 15 جار.",lim:"AIV ≤ 30–45%"},
+ {n:"پانی و درێژبوونی دانە",std:"BS 812-105 / EN 933-3",why:"شێوەی دانە؛ دانەی پان ئاسانی کارپێکردن کەم دەکات.",how:"پێوەری ئەستووری و پێوەری درێژی.",lim:"ژمارەی پانی ≤ 35%"},
+ {n:"جێگیری (سۆدیۆم سەلفات)",std:"ASTM C88",why:"بەرگری لە کاریگەری کەشوهەوا.",how:"5 خولی ئاودان لە Na₂SO₄ و وشککردنەوە.",lim:"زیان ≤ 12%"},
+ {n:"چڕی کەڵەکە و بۆشایی",std:"ASTM C29",why:"دیزاینی تێکەڵە و بڕی پەستە.",how:"قاپێکی قەبارە دیاریکراو.",lim:"1400–1700 kg/m³",calc:"density"}]}
+},
+Q:{
+cement:[
+["بەپێی ASTM C150، کەمترین کاتی دەستپێکی توندبوونی سیمێنت چەندە؟",["15 min","30 min","45 min","120 min"],2,"ASTM C150 داوا دەکات کاتی دەستپێک ≥ 45 min بێت."],
+["ئامێری ڤیکات بۆ چی بەکاردێت؟",["داچوون","شلی ئاسایی و کاتی توندبوون","ژمارەی وردی","بەرگەی کێشان"],1,"ڤیکات شلی ئاسایی و کاتی توندبوونی سیمێنت دەپێوێت."],
+["تاقیکردنەوەی لۆشاتلیە چ تایبەتمەندییەک دەپشکنێت؟",["بەهێزی","جێگیری قەبارە (فراوانبوون)","وردی","کێشی تایبەتی"],1,"فراوانبوونی لۆشاتلیە جێگیری قەبارە دەپشکنێت (≤ 10 mm)."],
+["کێشی تایبەتی سیمێنتی ئاسایی نزیکەی چەندە؟",["1.0","2.2","3.15","7.85"],2,"سیمێنتی پۆرتلاندی ≈ 3.15."],
+["تاقیکردنەوەی بلەین چی دەپێوێت؟",["کاتی توندبوون","جێگیری قەبارە","وردی (ڕووبەری تایبەتی)","گەرمی کاردانەوە"],2,"بلەین ڕووبەری تایبەتی (cm²/g) دەدات."],
+["زۆرترین کاتی کۆتایی توندبوونی سیمێنت بەپێی IS چەندە؟",["60 min","200 min","600 min","1200 min"],2,"IS 4031: کۆتایی ≤ 600 min (10 کاتژمێر)."],
+["لە تاقیکردنەوەی مۆرتەری ASTM C109 کوتێی چەند mm بەکاردێت؟",["25 mm","50 mm","100 mm","150 mm"],1,"کوتێی 50 mm."],
+["گیپس بۆ چی دەخرێتە سیمێنت؟",["بۆ کۆنترۆڵی توندبوون (درەنگخەر)","بۆ ڕەنگ","بۆ بەهێزی","بۆ وردی"],0,"گیپس ڕێگری لە توندبوونی کتوپڕی C3A دەکات."],
+["کام پێکهاتە زۆرترین ڕۆڵی لە بەهێزبوونی سەرەتادا هەیە؟",["C3S","C2S","C4AF","گیپس"],0,"C3S خێرا کاردانەوە دەکات."],
+["شلی ئاسایی بۆ چییە؟",["ئاوی پێویست بۆ پەستەی ستاندارد","بەهێزی","چڕی","وردی"],0,"پێش تاقیکردنەوەی توندبوون و جێگیری ئەنجام دەدرێت."]],
+concrete:[
+["تاقیکردنەوەی داچوون (سڵەمپ) چ تایبەتمەندییەکی کۆنکریتی تازە دەپێوێت؟",["بەهێزی","ئاسانی کارپێکردن","بەردەوامی","چڕی"],1,"داچوون = ئاسانی کارپێکردن."],
+["قەبارەی کوتێی ستاندارد لە BS EN بۆ تاقیکردنەوەی گوشار؟",["50 mm","100 mm","150 mm","300 mm"],2,"کوتێی 150 mm."],
+["تەمەنی ستاندارد بۆ بەرگەگرتنی کۆنکریت لە گوشار؟",["3 ڕۆژ","7 ڕۆژ","14 ڕۆژ","28 ڕۆژ"],3,"28 ڕۆژ پلەی کۆنکریت دیاری دەکات."],
+["ئەگەر ڕێژەی ئاو بۆ سیمێنت زیاد بکات، بەهێزی چی لێدێت؟",["زیاد دەبێت","کەم دەبێتەوە","نەگۆڕ","دوو هێندە"],1,"ئاوی زیاتر = کونکونیی زیاتر = بەهێزی کەمتر."],
+["چەکوشی گەڕانەوە چ جۆرە تاقیکردنەوەیەکە؟",["شکێنەر","بێ شکاندن","کیمیایی","گەرمی"],1,"پشکنینی بێ شکاندنە بۆ ڕەقی ڕوو."],
+["داچوونی کەم (25 mm) واتە؟",["ئاسانی کارپێکردن کەم","ئاسانی کارپێکردن زۆر","بەهێزی زۆر","هەوای زۆر"],0,"داچوونی کەم = تێکەڵەی ڕەق."],
+["ستوونەی 150×300 نزیکەی چەند % ی کوتێی 150 ە؟",["50%","80%","120%","150%"],1,"ستوونە ≈ 0.8 × کوتێ."],
+["ئاودان بۆ چییە؟",["مانەوەی شێ و گەرمی بۆ کاردانەوە","بەرزکردنەوەی داچوون","ڕەنگ","کەمکردنەوەی کێش"],0,"ئاودان = شێ + گەرمی."],
+["تاقیکردنەوەی کێشان بە دابەشکردن چی دەپێوێت؟",["بەرگەی کێشان (ناڕاستەوخۆ)","گوشار","بڕین","لکان"],0,"ڕێگای بەرازیلی."],
+["خێرایی شەپۆلی دەنگی کەمتر لە 3.0 km/s واتە؟",["کوالیتی خراپ (بۆشایی / درز)","نایاب","ئاسایی","پۆڵا هەیە"],0,"خێرایی کەم = بۆشایی لە ناوەوە."]],
+brick:[
+["بەپێی IS 3495، هەڵمژینی ئاوی بریک لە 24 کاتژمێردا نابێت لە چەند % زیاتر بێت؟",["5%","10%","20%","40%"],2,"پۆلی یەک ≤ 20%."],
+["سپیبوونەوەی سەرڕوو بەهۆی چییەوە دروست دەبێت؟",["خوێی توانەوە","تەنها هەوا","پۆڵا","لەرزین"],0,"خوێ لەگەڵ ئاو دەگوازرێتەوە و لەسەر ڕوو کریستاڵ دەبێت."],
+["دەنگی بریکی باش سووتاو کاتێک بە یەکتری دەدرێت؟",["کپ","ڕوون و وەک کانزا","هیچ","تەقین"],1,"دەنگی ڕوون = باش سووتاو."],
+["بەرگەی گوشاری بریک لەسەر کام ڕووبەر دەژمێردرێت؟",["پوخت","گشتی","ڕووبەری ناو","ڕووی لاتەنیشت"],1,"بەرگە = P / ڕووبەری گشتی."],
+["تاقیکردنەوەی قەبارە چۆن ئەنجام دەدرێت؟",["20 بریک بە ڕیز دەپێورێن","یەک بریک کێش دەکرێت","تەنها ڕەنگ","گوشار"],0,"20 بریک بە یەک ڕیزەوە."],
+["تاقیکردنەوەی کوڵاندنی 5 کاتژمێر بۆ چییە؟",["هەڵمژینی خێرا","بەهێزی","قەبارە","ڕەنگ"],0,"جێگرەوەی خێرای 24 کاتژمێر."],
+["سپیبوونەوەی «کەم» واتە؟",["< 10% ی ڕوو","> 50%","هیچ","وردبوون"],0,"کەم: کەمتر لە 10%."],
+["ناوچەی قووڵکراوە لە بریکدا بۆ چییە؟",["شوێنی گرتنی مۆرتەر","درز","کونی تەواو","لەکە"],0,"بۆ گرتنی مۆرتەر و سووککردنی کێش."],
+["بریکی زیاد سووتاو زۆرجار دەبێت…",["شێواو و ناڕێک","نەرم","سپی","زۆر ئاوهەڵمژ"],0,"زیاد سووتاو = شووشەیی و شێواو."],
+["بریکی کەم سووتاو…",["بەهێزی کەم و هەڵمژینی زۆر","بەهێزی زۆر","ئەستوورتر","کێشەی نییە"],0,"کەم سووتاو = لاواز."]],
+block:[
+["بەرگەی گوشاری بلۆکی بارهەڵگر بەپێی ASTM C140 لەسەر کام ڕووبەرە؟",["پوخت","گشتی","ناوەوە","تەنها ڕوو"],0,"ASTM C90 زیاتر ڕووبەری پوخت بەکاردێنێت."],
+["کونەکانی بلۆکی بۆش بۆ چین؟",["بەهێزی زیاد بکەن","کێش کەم بکەنەوە و جیاکەرەوەی گەرمی باشتر بکەن","ڕەنگ","تەنها جوانی"],1,"بۆش = سووکتر و جیاکەرەوەی باشتر."],
+["زۆرترین هەڵمژینی ئاوی بلۆکی ئاسایی بەپێی ASTM C90؟",["108 kg/m³","208 kg/m³","408 kg/m³","608 kg/m³"],1,"ئاسایی ≤ 208 kg/m³."],
+["ئاودانی باشی بلۆک دەبێتە هۆی…",["بەهێزی زیاتر و کورتبوونەوەی کەمتر","بەهێزی کەمتر","کێشی زیاتر","هیچ"],0,"ئاودان کاردانەوەی ئاوی باشتر دەکات."],
+["بلۆکی سووک زیاتر بۆ چی بەکاردێت؟",["بنەما","دیواری جیاکەرەوەی نەبارهەڵگر","بەنداو","پرد"],1,"سووک و جیاکەرەوەی باشە."],
+["دانانی گەچ لەسەر ڕووی بلۆک لە تاقیکردنەوەدا بۆ چییە؟",["ڕووی تەخت بۆ بار","جوانی","کێش","ئاودان"],0,"گەچ ڕووەکان تەخت دەکات."],
+["ASTM C129 بۆ کام بلۆکە؟",["نەبارهەڵگر","بارهەڵگر","شووشە","پۆڵا"],0,"C129 = نەبارهەڵگر."],
+["کۆنکریتی هەواداوی دەستکرد (AAC) چییە؟",["کۆنکریتی ئۆتۆکلێڤکراوی هەوادار","قیر","بەرد","قوفڵ"],0,"سووک و جیاکەرەوەی زۆر باشە."],
+["ڕووبەری پوخت لە بلۆکی بۆش بەراورد بە گشتی…",["کەمترە","زیاترە","یەکسانە","نەزانراوە"],0,"چونکە کونەکان بۆشایین."],
+["بلۆکی زۆر تەڕ دوای وشکبوونەوە دەبێتە هۆی…",["تەقینی کورتبوونەوە","بەهێزی زیاتر","کێشی زیاتر","هیچ"],0,"کورتبوونەوەی وشکبوون."]],
+gypsum:[
+["فۆرمۆڵای گەچی پاریس؟",["CaSO₄·2H₂O","CaSO₄·½H₂O","CaCO₃","Ca(OH)₂"],1,"نیوە ئاودار."],
+["لە توندبوونی گیپسدا چ کاردانەوەیەک ڕوو دەدات؟",["کاربۆنبوون","دووبارە ئاوگرتن","ئۆکسانی","پۆلیمەربوون"],1,"نیوە ئاودار + ئاو → دوو ئاودار."],
+["تەختەی گیپسی بەرگەگری شێ زۆرجار چ ڕەنگێکە؟",["سەوز","سوور","ڕەش","مۆر"],0,"سەوز."],
+["ڕێژەی ئاوی تێکەڵ لە گیپسی پاک نزیکەی؟",["5%","12%","20.9%","35%"],2,"CaSO₄·2H₂O ≈ 20.9% ئاو."],
+["ئەگەر ئاوی زۆر بخرێتە گەچ، بەهێزی…",["زیاد دەبێت","کەم دەبێتەوە","نەگۆڕ","دوو هێندە"],1,"ئاوی زیاتر = کونکونیی زیاتر."],
+["گیپس بۆ دروستکردنی گەچی پاریس لە نزیکەی چەند پلەدا گەرم دەکرێت؟",["≈ 50°C","≈ 150°C","≈ 900°C","≈ 1400°C"],1,"≈ 150–180°C."],
+["درەنگخەر لە گەچدا بۆ چییە؟",["توندبوون درەنگ بکات","خێرا بکات","ڕەنگ","بەهێزی"],0,"کاتی کارکردن زیاد دەکات."],
+["بۆچی تەختەی گیپس بۆ شوێنی زۆر تەڕ باش نییە؟",["ئاو هەڵدەمژێت و بەهێزی لەدەست دەدات","ئاگر","قورسە","ڕەنگ"],0,"گیپس بەرگەی ئاو ناگرێت."],
+["گیپس چۆن بەرگری لە ئاگر دەکات؟",["ئاوی ناو کریستاڵەکەی دەبێتە هەڵم","نایکات","کانزا","شووشە"],0,"ئاو دەبێتە هەڵم و گەرمی دەخوات."],
+["نموونەی گیپس لە چ پلەیەکدا وشک دەکرێتەوە بۆ تاقیکردنەوە؟",["≈ 40°C","100°C","300°C","500°C"],0,"40°C تا قۆناغی ماددەکە نەگۆڕێت."]],
+lime:[
+["فۆرمۆڵای ئاهەکی زیندوو؟",["CaO","Ca(OH)₂","CaCO₃","CaSO₄"],0,"CaO = ئاهەکی زیندوو."],
+["ئاودانی ئاهەک (سلەیکینگ) چییە؟",["CaO + H₂O → Ca(OH)₂ (گەرم)","CaCO₃ → CaO","Ca(OH)₂ + CO₂","وشکبوونەوە"],0,"کاردانەوەیەکی گەرمدەرە."],
+["مۆرتەری ئاهەک چۆن ڕەق دەبێت؟",["کاربۆنبوون","تەنها ئاوگرتن","ڕەقبوون","ژەنگ"],0,"Ca(OH)₂ + CO₂ → CaCO₃."],
+["ئاهەکی ئاوی بە چی جیاوازە؟",["لە ژێر ئاودا توند دەبێت","سپییە","تەنها وشک","بێ بەهێزی"],0,"لە ژێر ئاودا توند دەبێت."],
+["فینۆلفتالین لەسەر مۆرتەری ئاهەک بۆ چییە؟",["قووڵی کاربۆنبوون","بەهێزی","چڕی","وردی"],0,"پەمەیی = کاربۆن نەبووە."],
+["فۆرمۆڵای ئاهەکی ئاودراو؟",["Ca(OH)₂","CaO","CaCO₃","CaSO₄"],0,"ئاهەکی ئاودراو."],
+["مۆرتەری ئاهەک بەراورد بە سیمێنت…",["نەرم و هەوا تێدەپەڕێت","ڕەق تر","ئاوبەند","بەهێزتر"],0,"باشە بۆ بیناکانی مێژوویی."],
+["پۆلی 5 ی ئاهەکی ئاوی واتە؟",["5–15 MPa لە 28 ڕۆژدا","5 kg","5%","5 min"],0,"پۆلی 5: 5–15 MPa."],
+["پەستەی ئاهەک چییە؟",["ئاهەکی ئاودراو لەگەڵ ئاو","سیمێنت","لم","بەرد"],0,"ئاهەکی ئاودراو + ئاو."],
+["بۆچی جێگیری قەبارەی ئاهەک دەپشکنرێت؟",["بۆ دۆزینەوەی دەرپەڕین","ڕەنگ","کێش","نرخ"],0,"ئاهەکی ئاو نەگرتوو دواتر فراوان دەبێت."]],
+steel:[
+["کەمترین سنووری ڕاکشانی شیشی پلەی 60 (ASTM A615)؟",["240 MPa","420 MPa","620 MPa","800 MPa"],1,"پلەی 60 → 420 MPa."],
+["مۆدولسی لاستیکی پۆڵا؟",["20 GPa","70 GPa","200 GPa","500 GPa"],2,"Es ≈ 200 GPa."],
+["تاقیکردنەوەی چەماندن بۆ چییە؟",["نەرمی","چڕی","وردی","جێگیری"],0,"چەماندن = نەرمی و بێ تەقین."],
+["کێشی شیشی 16 mm بۆ هەر مەترێک (d²/162)؟",["0.99 kg","1.58 kg","2.47 kg","3.85 kg"],1,"16²/162 = 1.58 kg/m."],
+["درێژبوونەوە چۆن دەژمێردرێت؟",["ڕێژەی زیادبوونی درێژی پێوان","کێش","ڕاکشان ÷ کۆتا","گوشار"],0,"(Lf − L0)/L0 × 100."],
+["کەمترین fu/fy بۆ B500B؟",["1.00","1.08","1.5","2.0"],1,"≥ 1.08 (نەرمی)."],
+["شیشی پەراسوودار چ جیاوازییەکی لەگەڵ شیشی ساکار هەیە؟",["لکانی باشتر","نرخ","ڕەنگ","چڕی"],0,"پەراسووەکان لکان زیاد دەکەن."],
+["کاربۆنی هاوتای بەرز کاریگەری لەسەر چییە؟",["بەستنی بە جۆش","ڕەنگ","چڕی","نرخ"],0,"بەرزتر = جۆشدان سەختتر."],
+["خاڵی ڕاکشان لە هێڵکاری گوشار–گۆڕانی شێوە کوێیە؟",["دەستپێکی گۆڕانی نەگەڕاوە","شکان","سفر","کۆتایی لاستیکی"],0,"fy."],
+["ژەنگی پۆڵا لە کۆنکریتدا بەهۆی چییەوەیە؟",["کلۆرید و کاربۆنبوون","گیپس","لم","بریک"],0,"کلۆرید + CO₂ چینی پارێزەر دەشکێنن."]],
+glass:[
+["شووشەی تەمپەرد چۆن دروست دەکرێت؟",["گەرمکردن و ساردکردنەوەی خێرا","تەنها وشککردن","چەند چینی کردن","بڕین"],0,"گەرمکردن + ساردکردنەوەی خێرای هەوا."],
+["شووشەی تەمپەرد نزیکەی چەند هێندەی ئاسایی بەهێزترە؟",["1 هێندە","2 هێندە","4 هێندە","20 هێندە"],2,"≈ 4 هێندە."],
+["شووشەی تەمپەرد کاتێک دەشکێت…",["دانەی بچووکی کوند","پارچەی تیژ","نەشکاوە","تۆز"],0,"دانەی بچووکی کوند."],
+["لە ناوەڕاستی شووشەی چەند چینی چی هەیە؟",["هەوا","چینی PVB","پۆڵا","دار"],1,"PVB یان SGP."],
+["ئامانجی دەزووی کەمگەرم (Low-E) چییە؟",["کەمکردنەوەی گواستنەوەی گەرمی","ڕەنگ","بەهێزی","کێش"],0,"تیشکدانەوەی کەم."],
+["شووشەی ئاسایی کاتێک دەشکێت…",["پارچەی تیژ","دانە","نەشکاوە","تۆز"],0,"تیژ و مەترسیدار."],
+["شووشەی نیمچە تەمپەرد نزیکەی چەند بەرگەی چەمانەوە هەیە؟",["≈ 70 MPa","≈ 20 MPa","≈ 300 MPa","≈ 500 MPa"],0,"≈ 70 MPa."],
+["شووشەی دووقات بۆ چییە؟",["جیاکەرەوەی گەرمی و دەنگ","بەهێزی زیاتر","ڕەنگ","نەرمی"],0,"بۆشایی هەوا یان ئارگۆن."],
+["نیکڵ سەلفات لە شووشەی تەمپەرد دەبێتە هۆی…",["شکانی خۆبەخۆ","ڕەنگ","بەهێزی","ڕووناکی"],0,"گەرمکردنی دووبارە لایدەبات."],
+["ژمارەی پارچەکانی شووشەی تەمپەرد لە 50×50 mm؟",["≥ 40","≥ 5","≥ 400","0"],0,"EN 12150."]],
+timber:[
+["ڕێژەی شێی دار چۆن دەژمێردرێت؟",["(Mw−Md)/Md×100","(Md−Mw)/Mw×100","Mw/Md","Md×Mw"],0,"شێ = (Mw − Md) / Md × 100."],
+["خاڵی تێربوونی دەزووەکان نزیکەی؟",["5%","15%","28–30%","60%"],2,"≈ 28–30%."],
+["کورتبوونەوە لە کام ئاراستەدا زۆرترە؟",["بازنەیی","درێژی","تیرەیی","هەموو یەکسان"],0,"بازنەیی > تیرەیی > درێژی."],
+["ئامانجی وشککردنەوەی دار؟",["کەمکردنەوەی شێ","ڕەنگ","کێشی زیاتر","بەهێزی کەمتر"],0,"وشککردن بۆ شێی کەمتر."],
+["دارە نەرمەکان لە چ دارێکن؟",["کاژ","بەڕوو","ساج","هەڵۆ"],0,"کاژەکان = دارە نەرمەکان."],
+["هاوسەنگی شێی دار چییە؟",["شێیەک لەگەڵ دەوروبەر هاوسەنگ بێت","شێی سفر","شێی سەرەتا","تێربوون"],0,"دار لەگەڵ ژینگە هاوسەنگ دەبێت."],
+["شێی زیاتر (لە خوار خاڵی تێربوون) واتە بەهێزی…",["کەمتر","زیاتر","وەک خۆی","دوو هێندە"],0,"لە خوار خاڵی تێربوون بەهێزی کەم دەبێت."],
+["دڵی دار بەراورد بە ڕووی دار…",["بەردەوامتر","نەرمتر","سووکتر","تەڕتر"],0,"دڵی دار پووکانەوەی کەمترە."],
+["لار بوونی دەزووەکان لە دارێکی بیناسازیدا…",["بەهێزی کەم دەکات","زیادی دەکات","کاریگەری نییە","نرخ"],0,"دەزوو لار = لاوازتر."],
+["بۆچی دارتەختە لە هەندێک شوێن لە دارێکی ساکار باشترە؟",["هەموو لایەک هاوبەهێزترە و کەمتر دەچەمێتەوە","نەرمترە","ڕەنگ","قورسترە"],0,"چینە لەبەریەک چەسپاوەکان."]],
+aggregate:[
+["ژمارەی وردی ئاسایی بۆ لمی کۆنکریت؟",["0.5–1.0","1.0–2.0","2.3–3.1","5–7"],2,"لمی ورد: 2.3–3.1."],
+["تاقیکردنەوەی لۆس ئەنجلس بۆ چییە؟",["بەرگری لە ساوان","شێ","کێشی تایبەتی","پانی دانە"],0,"ڕەقی / ساوان."],
+["ئەگەر بەردەکە ئاوی زۆر هەڵبمژێت…",["ئاو لە تێکەڵە دەمژێت (ئاسانی کارپێکردن کەم)","بەهێزی زیاد","هیچ","چڕی کەم"],0,"ئاوی تێکەڵە دەمژێت."],
+["بەهای شکاندنی کەمتر واتە…",["بەردی بەهێزتر","لاوازتر","سووکتر","ڕەنگ"],0,"کەم = بەهێز."],
+["ژمارەی پانی بۆ چییە؟",["شێوەی دانە","بەهێزی","شێ","هەڵمژین"],0,"شێوەی دانە."],
+["ژمارەی وردی لمی مامناوەند نزیکەی؟",["≈ 2.6–2.9","0.5","5","10"],0,"لمی مامناوەند."],
+["هەڵتروشکانی لم لە دۆخی تەڕدا واتە…",["قەبارەی زیاد دەکات","کەم دەبێتەوە","نەگۆڕ","چڕی زیاد دەکات"],0,"چینێکی ئاو قەبارە زیاد دەکات."],
+["کام تاقیکردنەوە پیسی ڕووەکی لە لمدا دەپشکنێت؟",["ڕەنگپێوان (NaOH)","ئاخڵ","LA","ACV"],0,"ASTM C40: ڕەنگی تاریک = مەترسی."],
+["بەردی باش پۆلێنکراو واتە…",["هاوسەنگی قەبارەکان (بۆشایی کەم)","یەک قەبارە","پان","خری"],0,"سیمێنتی کەمتر پێویستە."],
+["گەورەتربوونی قەبارەی بەرد بەگشتی پێویستی بە…",["سیمێنتی کەمتر","سیمێنتی زیاتر","هەمان","نازانرێت"],0,"ڕووبەری کەمتر."]]
+}
+};
+
+</script>
+<script>
+window.L=window.L||{};
+L.en={
+ui:{dir:"ltr",lang:"en",tag:"Building Materials Pro",langBtn:"کوردی",nav:{home:"Materials",calc:"Calculator",quiz:"Quiz"},
+ heroH:"Know your building materials",heroP:"An introduction, key properties and every practical test for each material — plus an engineering calculator and multiple-choice quizzes to test yourself.",
+ bCalc:"🧮 Calculator",bQuiz:"📝 Quiz",materials:"Materials",tools:"Tools",
+ cc:"🧮 Smart Calculator",cd:"Water content · Absorption · Compressive · Tensile · Flexural · Elastic modulus · Efflorescence · Fineness modulus ...",cb:"Open",
+ qc:"📝 Multiple-Choice Quiz",qd:"A dedicated quiz for each material, plus a mixed quiz.",qb:"Start",
+ tests:"tests",back:"← Back to materials",arrow:"→",
+ tabs:{intro:"Introduction",props:"Properties",tests:"Practical Tests",quiz:"Quiz"},keyProps:"Key properties",seeTests:"See the tests →",
+ purpose:"Purpose",method:"Test method",limit:"Typical value / limit",calcBtn:"🧮 Calculator for this test",
+ quizOf:"Quiz",questions:"questions",start:"Start →",best:"Best",mix:"Mixed quiz",mixN:"15 questions",
+ pickMat:"Choose a material:",exit:"← Exit",qn:"Question",of:"of",next:"Next question →",finish:"See result →",again:"Try again",other:"Other quizzes",readTests:"Review the tests",
+ r:["Perfect! 🏆","Very good 👏","Fair — practise again 💪","Needs more study 📚"],
+ foot:"Building Materials Pro — for civil engineers and engineering students<br>Values are guidance only; always use your project's standard (ASTM / EN / BS / IS)",
+ ok:"✔",bad:"✖",warn:"⚠"},
+w:{nil:"Nil",slight:"Slight",moderate:"Moderate",heavy:"Heavy",serious:"Serious",fine:"Fine sand",medium:"Medium sand",coarse:"Coarse sand",tooFine:"Too fine",tooCoarse:"Too coarse"},
+msg:{negMw:"Wet mass must be larger than dry mass",aboveFSP:"Above fibre saturation point (≈ 28%) — for timber",wetTimber:"Too wet for structural timber (> 19%)",moistOk:"Moisture content is normal",
+ negWs:"Saturated mass must be larger than dry mass",absOk:"Acceptable (≤ {L}%)",absBad:"Exceeds the allowed limit ({L}%)",reachT:"Meets the target ({T} MPa)",belowT:"Below the target ({T} MPa)",
+ eOk:"E is close to steel (≈ 200 GPa)",eFar:"E is far from ≈ 200 GPa — check readings / extensometer",tOk:"fy and fu meet the requirement",tBad:"fy or fu is below the requirement",
+ rwOk:"Acceptable (≥ 94% — ASTM A615)",rwBad:"Below 94% — reject",efOk:"Acceptable",efBad:"Not suitable for facing work",stOk:"Acceptable",stBad:"Outside the limits",
+ fmOk:"{z} — within 2.3–3.1",fmOut:"{z} — outside 2.3–3.1"},
+C:{
+ moist:{t:"Moisture / Water Content",d:"w = (Mw − Md) / Md × 100",ins:{Mw:"Wet mass (g)",Md:"Dry mass (g)"},rows:{w:"Water content w"}},
+ absorb:{t:"Water Absorption",d:"Abs = (Ws − Wd) / Wd × 100",ins:{Wd:"Dry mass (g)",Ws:"Saturated mass (g)",L:"Allowed limit (%)"},rows:{abs:"Water absorption"}},
+ comp:{t:"Compressive Strength",d:"fc = P / A (N/mm² = MPa)",ins:{P:"Failure load (kN)",sh:"Shape",b:"Side / diameter b (mm)",w:"Width w (mm) — rectangle only",T:"Target strength (MPa) — optional"},sel:{sh:{cube:"Cube / square (b × b)",cyl:"Cylinder (circle)",rect:"Rectangle (b × w)"}},rows:{A:"Area A",fc:"fc",eqCube:"Equivalent cube ≈ fc / 0.8",eqCyl:"Equivalent cylinder ≈ 0.8 × fc"}},
+ split:{t:"Splitting Tensile Strength",d:"fsp = 2P / (π L D)",ins:{P:"Max load (kN)",L:"Cylinder length L (mm)",D:"Diameter D (mm)"},rows:{fsp:"fsp",fc:"fsp ≈ 0.55√f'c ⇒ f'c ≈"}},
+ flex:{t:"Flexural Strength (MOR)",d:"Centre: fb = 3PL / 2bd² · Third-point: fb = PL / bd²",ins:{ty:"Loading type",P:"Max load (kN)",L:"Span L (mm)",b:"Width b (mm)",d:"Depth d (mm)"},sel:{ty:{c:"Centre-point (3-point)",t:"Third-point (4-point)"}},rows:{fb:"fb (MOR)",fc:"Estimated f'c ≈ (fb / 0.62)² (concrete)"}},
+ stressE:{t:"Stress · Strain · Young's Modulus",d:"σ = F/A · ε = ΔL/L₀ · E = σ/ε",ins:{F:"Load F (kN)",d:"Bar diameter d (mm)",L0:"Gauge length L₀ (mm)",dL:"Extension ΔL (mm)"},rows:{A:"Area A",s:"Stress σ",e:"Strain ε",E:"Modulus E"}},
+ tensile:{t:"Steel Tensile Test",d:"fy = Py/A · fu = Pu/A · Elongation = (Lf − L0)/L0",ins:{d:"Nominal d (mm)",Py:"Yield load (kN)",Pu:"Ultimate load (kN)",L0:"Original gauge L₀ (mm)",Lf:"Final length Lf (mm)",fyR:"Required fy (MPa)",fuR:"Required fu (MPa)"},rows:{A:"Area A",fy:"Yield fy",fu:"Ultimate fu",r:"fu / fy",el:"Elongation"}},
+ rebarW:{t:"Rebar Weight per Metre",d:"W = d² / 162.2 (kg/m)",ins:{d:"Nominal d (mm)",m:"Measured mass (kg/m)"},rows:{W:"Theoretical W",p:"Measured / nominal"}},
+ effl:{t:"Efflorescence Rating",d:"Rating by % of surface covered by salts (IS 3495)",ins:{p:"Surface covered by salts (%)",pw:"Powdering / flaking?"},sel:{pw:{n:"No",y:"Yes"}},rows:{c:"Class"}},
+ setting:{t:"Cement Setting Time Check",d:"Compare Vicat results to the standard",ins:{i:"Initial (min)",fn:"Final (min)",st:"Standard"},sel:{st:{a:"ASTM C150 (≥ 45 / ≤ 375)",e:"EN 197-1, 42.5 (≥ 60 / ≤ 600)"}},rows:{lo:"Min initial",hi:"Max final",df:"Final − Initial"}},
+ density:{t:"Density & Specific Gravity",d:"ρ = m / V",ins:{m:"Mass m (kg)",V:"Volume V (L = dm³)"},rows:{r:"Density ρ",sg:"Specific gravity"}},
+ fm:{t:"Sieve Analysis & Fineness Modulus",d:"FM = Σ cumulative % retained / 100",ins:{s1:"Retained on 4.75 mm (g)",s2:"2.36 mm (g)",s3:"1.18 mm (g)",s4:"0.6 mm (g)",s5:"0.3 mm (g)",s6:"0.15 mm (g)",pan:"Pan (g)"},rows:{T:"Total mass",cs:"Cum. % retained",fm:"Fineness modulus"}}
+},
+M:{
+cement:{ku:"Cement",en:"",intro:"Cement is a hydraulic binder: it reacts with water (hydration), sets and hardens — even underwater. The most common type is Ordinary Portland Cement (OPC), made from clinker plus gypsum (to control setting). It is the binder in concrete, mortar and plaster.",
+ props:[["Main compounds","C3S, C2S, C3A, C4AF"],["Specific gravity","≈ 3.15"],["Bulk density","≈ 1440 kg/m³"],["Types","OPC, PPC, SRC, White, Rapid hardening"],["Grades","32.5 / 42.5 / 52.5 MPa (EN)"],["Storage","Dry place away from moisture; use first-in, first-out"]],
+ tests:[
+ {n:"Fineness (Blaine)",std:"ASTM C204 / EN 196-6",why:"Fineness affects the rate of hydration and strength gain.",how:"A cement sample is placed in a Blaine air-permeability apparatus; the time for air to pass through gives the specific surface.",lim:"Specific surface ≥ 2800 cm²/g (ASTM C150 Type I)"},
+ {n:"Normal (Standard) Consistency",std:"ASTM C187 / EN 196-3",why:"Finds the water content of the standard paste before setting time and soundness tests.",how:"Vicat apparatus with a 10 mm plunger. Water is adjusted until the plunger stops 5–7 mm above the mould base.",lim:"Typically 26–33% water by mass of cement"},
+ {n:"Setting Time (Initial & Final)",std:"ASTM C191 / EN 196-3",why:"Shows how long you have to mix, transport and place the material.",how:"Vicat needle (1 mm) for initial set, and a ring-needle for final set. Initial set: needle penetration reaches 25 mm (ASTM), or stops 6 mm from the base (EN).",lim:"Initial ≥ 45 min (ASTM) / ≥ 60 min (EN 42.5). Final ≤ 375 min (ASTM) / ≤ 600 min (IS)",calc:"setting"},
+ {n:"Soundness (Le Chatelier)",std:"EN 196-3 / ASTM C151 (autoclave)",why:"Confirms the cement will not expand and crack after setting (free lime / MgO).",how:"Paste in a Le Chatelier mould, 24 h curing, 3 h boiling; the change in distance between the indicator tips is measured.",lim:"Expansion ≤ 10 mm (Le Chatelier) / autoclave ≤ 0.80%"},
+ {n:"Compressive Strength of Mortar",std:"ASTM C109 (50 mm cube) / EN 196-1 (40×40×160 prism)",why:"The main quality measure; defines the cement grade.",how:"Mortar 1 : 2.75 (cement : sand), w/c = 0.485. Cured in water, crushed at 3, 7 and 28 days.",lim:"28 d: CEM 42.5 ≥ 42.5 MPa · 3 d (ASTM Type I) ≥ 12 MPa · 7 d ≥ 19 MPa",calc:"comp"},
+ {n:"Specific Gravity",std:"ASTM C188",why:"Needed for mix design and absolute-volume calculations.",how:"Le Chatelier flask with kerosene; add 64 g cement and measure the rise in liquid level.",lim:"≈ 3.10 – 3.15",calc:"density"}]},
+concrete:{ku:"Concrete",en:"",intro:"Concrete is a mix of cement, water, aggregates (fine and coarse) and often admixtures. It is strong in compression but weak in tension, so it is reinforced with steel (reinforced concrete). Quality depends on the w/c ratio, compaction and curing.",
+ props:[["Compressive strength","20 – 60 MPa (typical)"],["Tensile strength","≈ 8–12% of compressive"],["Density","2300 – 2500 kg/m³"],["Modulus of elasticity","≈ 4700√f'c (MPa)"],["Standard curing","28 days at 20±2°C"],["w/c ratio","0.40 – 0.55 typical"]],
+ tests:[
+ {n:"Slump Test",std:"ASTM C143 / EN 12350-2",why:"Measures workability of fresh concrete.",how:"A 300 mm cone is filled in 3 layers, each rodded 25 times; the cone is lifted and the slump (drop in height) is measured.",lim:"Typical slump for beams/slabs: 50–100 mm · pumped: 100–150 mm"},
+ {n:"Compressive Strength (Cube / Cylinder)",std:"ASTM C39 / BS EN 12390-3",why:"The key acceptance test; defines the grade (C25, C30 …).",how:"150 mm cube or 150×300 mm cylinder, cured 28 days, loaded at 0.25 MPa/s to failure.",lim:"Cylinder ≈ 0.8 × cube · Acceptance: average ≥ f'c + margin",calc:"comp"},
+ {n:"Splitting Tensile Strength",std:"ASTM C496 / EN 12390-6",why:"An indirect measure of tensile strength (cracking resistance).",how:"The cylinder lies on its side and a line load is applied along its length.",lim:"fsp ≈ 0.5–0.6 √f'c (MPa)",calc:"split"},
+ {n:"Flexural Strength (Modulus of Rupture)",std:"ASTM C78 / C293",why:"Important for pavements and slabs on grade.",how:"150×150×500 mm beam with third-point or centre-point loading.",lim:"MR ≈ 0.62 √f'c (MPa)",calc:"flex"},
+ {n:"Air Content",std:"ASTM C231 (pressure) / C173",why:"Air-entrained concrete resists freeze–thaw.",how:"Pressure meter: pressure is applied to a sample and the air % is read.",lim:"4–7% for air-entrained (depends on exposure)"},
+ {n:"Rebound Hammer (Schmidt)",std:"ASTM C805 / EN 12504-2",why:"A non-destructive check of uniformity and approximate in-place strength.",how:"Hammer on the concrete surface; the rebound number (R) is read — take 10 readings.",lim:"R ≈ 20–50; higher = harder (use a calibration curve)"},
+ {n:"Ultrasonic Pulse Velocity (UPV)",std:"ASTM C597 / EN 12504-4",why:"Detects voids, cracks and non-uniformity without damaging the member.",how:"Transducers on opposite faces; V = L / t.",lim:"> 4.5 km/s excellent · 3.5–4.5 good · 3.0–3.5 medium · < 3.0 poor"},
+ {n:"Water Absorption / Permeability",std:"BS 1881-122 / EN 12390-8",why:"Durability: resistance to water and chloride ingress.",how:"The specimen is soaked and its mass before and after is compared.",lim:"Absorption < 3% indicates good quality",calc:"absorb"}]},
+brick:{ku:"Clay Brick",en:"",intro:"Bricks are made of fired clay and used for walls, load-bearing masonry and facades. Quality depends on the clay and on the degree of burning.",
+ props:[["Standard size","215 × 102.5 × 65 mm (IS/BS)"],["Density","1600 – 2000 kg/m³"],["Compressive strength","3.5 – 35+ MPa by class"],["Thermal conductivity","≈ 0.6–1.0 W/m·K"],["Fire resistance","Good"],["Types","Common, Facing, Engineering, Fly-ash"]],
+ tests:[
+ {n:"Compressive Strength",std:"ASTM C67 / IS 3495 / EN 772-1",why:"Decides load-bearing suitability and class.",how:"The brick is bedded (frog filled with mortar), soaked 24 h and crushed. Strength = P / gross area.",lim:"IS class: min 3.5 MPa · Engineering brick ≥ 50 MPa (BS)",calc:"comp"},
+ {n:"Water Absorption",std:"ASTM C67 / IS 3495",why:"An indicator of porosity and durability.",how:"Dry the brick (Wd) → 24 h cold soak → mass (Ws) → Abs = (Ws − Wd)/Wd × 100.",lim:"≤ 20% for class 1 (24 h) · 5 h boiling ≤ 24%",calc:"absorb"},
+ {n:"Efflorescence",std:"IS 3495 Part 3 / ASTM C67",why:"Salts appearing on the wall surface spoil its look.",how:"The brick stands in distilled water for 24 h; after drying, the % of surface covered by salts is assessed.",lim:"Acceptable: Nil or Slight (< 10% of surface)",calc:"effl"},
+ {n:"Dimensions & Tolerance",std:"IS 1077 / EN 772-16",why:"Uniform size ensures straight walls and even mortar joints.",how:"20 bricks are laid in a row and length / width / height are measured.",lim:"Tolerance ≈ ±3% (length)"},
+ {n:"Soundness (Ringing Test)",std:"Field test",why:"Quick check for well-burnt bricks.",how:"Strike two bricks together and listen to the sound.",lim:"Clear metallic ring = good · dull sound = under-burnt / cracked"},
+ {n:"Hardness & Structure",std:"Field test",why:"Identifies uniform, void-free bricks.",how:"Scratch with a fingernail — a good brick leaves no mark. A broken face should be uniform with no lumps.",lim:"No scratch should be left by a fingernail"}]},
+block:{ku:"Concrete Block (CMU)",en:"",intro:"Concrete masonry units (CMU) are made of cement and aggregate, solid or hollow. Used for walls, partitions and load-bearing masonry; they build faster than bricks.",
+ props:[["Typical size","400 × 200 × 200 mm"],["Density","Normal ≥ 2000 / lightweight < 1680 kg/m³"],["Load-bearing strength","≥ 13.1 MPa (net area, ASTM C90)"],["Non-load-bearing","≥ 4.1 MPa (ASTM C129)"],["Types","Hollow, Solid, Lightweight, AAC"],["Curing","≥ 7 days moist"]],
+ tests:[
+ {n:"Compressive Strength",std:"ASTM C140 / EN 772-1",why:"Determines load-carrying capacity.",how:"Capped with gypsum, then loaded. Strength is on net area (ASTM) or gross area.",lim:"Load-bearing avg ≥ 13.1 MPa (net) · Non-load ≥ 4.1 MPa",calc:"comp"},
+ {n:"Water Absorption",std:"ASTM C140",why:"Moisture content and durability.",how:"Dry (Wd) → 24 h soak (Ws) → Abs = (Ws − Wd)/Wd × 100.",lim:"ASTM C90: normal weight ≤ 208 kg/m³ (avg)",calc:"absorb"},
+ {n:"Density / Unit Weight",std:"ASTM C140",why:"Classifies the block (normal / medium / lightweight) and gives dead load.",how:"Mass (kg) ÷ volume (m³).",lim:"Normal weight ≥ 2000 kg/m³",calc:"density"},
+ {n:"Dimensions",std:"ASTM C140 / EN 772-16",why:"Straight walls and consistent mortar joints.",how:"Measure faces with a caliper.",lim:"Tolerance ≈ ±3 mm"},
+ {n:"Moisture Content & Shrinkage",std:"ASTM C426",why:"Reduces cracking in walls after construction.",how:"Change in length between wet and dry (linear shrinkage).",lim:"Linear shrinkage ≤ 0.065%"},
+ {n:"Fire & Thermal (optional)",std:"ASTM E119 / C177",why:"Insulation and fire rating.",how:"Specialised laboratory test.",lim:"Depends on thickness and type"}]},
+gypsum:{ku:"Gypsum",en:"",intro:"Gypsum is a natural mineral (CaSO₄·2H₂O). Heated to about 150°C it becomes plaster of Paris (CaSO₄·½H₂O), which sets again when mixed with water. Used for plaster, gypsum board, false ceilings and as a cement retarder.",
+ props:[["Formula","CaSO₄·2H₂O"],["Specific gravity","≈ 2.3"],["Setting","Fast (10–30 min)"],["Fire resistance","Good (crystalline water)"],["Weakness","Poor resistance to moisture and excess water"],["Uses","Plaster, Board, Cornice, Cement retarder"]],
+ tests:[
+ {n:"Setting Time",std:"ASTM C472 / EN 13279-2",why:"The working time available for plastering.",how:"Vicat / Gillmore needle on a semi-fluid paste.",lim:"Initial 8–25 min · Final ≤ 60 min (by type)"},
+ {n:"Normal Consistency",std:"ASTM C472",why:"Finds the water : gypsum ratio for a workable paste.",how:"Vicat plunger or flow test.",lim:"Typically 60–80% water (plaster of Paris)"},
+ {n:"Compressive Strength",std:"ASTM C472 / EN 13279-2",why:"Quality and durability of the plaster.",how:"50 mm cube or 40×40×160 prism; dried at 40°C to constant mass.",lim:"Neat gypsum plaster ≥ 6.9 MPa (ASTM C28)",calc:"comp"},
+ {n:"Fineness (Sieve)",std:"EN 13279-2",why:"Finer = smoother surface.",how:"Residue on a 0.2 mm sieve.",lim:"Residue ≤ 5–10%"},
+ {n:"Purity (Combined Water)",std:"EN 13279-1 / ASTM C471",why:"Confirms the CaSO₄·2H₂O content.",how:"Heat to constant mass; the combined water is determined.",lim:"Pure gypsum ≈ 20.9% combined water"},
+ {n:"Board: Flexural Breaking Load & Absorption",std:"ASTM C473 / EN 520",why:"Quality of gypsum board.",how:"Three-point bending, and 2 h immersion in water.",lim:"Water-resistant board absorption ≤ 5% (2 h)",calc:"absorb"}]},
+lime:{ku:"Lime",en:"",intro:"Lime is produced by burning limestone (CaCO₃ → CaO + CO₂ at about 900°C). Quicklime (CaO) slakes with water into hydrated lime Ca(OH)₂ (an exothermic reaction). Used for mortar, plaster, soil stabilisation and whitewash.",
+ props:[["Quicklime","CaO"],["Hydrated lime","Ca(OH)₂"],["Hardening","Carbonation: Ca(OH)₂ + CO₂ → CaCO₃"],["Types","Fat / high-calcium, Magnesian, Hydraulic"],["Specific gravity","Quicklime ≈ 3.3 · Hydrated ≈ 2.3"],["Advantages","Flexible, breathable, self-healing"]],
+ tests:[
+ {n:"Available Lime (CaO) Content",std:"ASTM C25 / EN 459-2",why:"Measures purity and quality of the lime.",how:"Titration with HCl or the sucrose method.",lim:"High-calcium: CaO ≥ 90% (EN CL90)"},
+ {n:"Slaking Rate & Temperature Rise",std:"EN 459-2 / ASTM C110",why:"Measures the reactivity of quicklime.",how:"Quicklime + water; temperature rise and time are recorded.",lim:"Shorter t60 (time to reach 60°C) = more reactive"},
+ {n:"Fineness",std:"ASTM C110 / EN 459-2",why:"Finer = better reactivity and plasticity.",how:"Residue on 90 µm and 200 µm sieves.",lim:"Residue (90 µm) ≤ 7%"},
+ {n:"Soundness (Pat / Autoclave)",std:"ASTM C110 / EN 459-2",why:"Ensures no unhydrated oxide (popping).",how:"A pat of lime paste in an autoclave or boiling water.",lim:"Expansion ≤ 2 mm (Le Chatelier)"},
+ {n:"Setting Time / Plasticity",std:"ASTM C110",why:"Workability of the mortar.",how:"Vicat needle and the Emley plasticity test.",lim:"Hydraulic lime: initial ≥ 1 h · final ≤ 15 h"},
+ {n:"Compressive Strength of Lime Mortar",std:"EN 459-2 / EN 1015-11",why:"Strength of hydraulic lime (NHL).",how:"Mortar 1 : 3 (lime : sand); 28 and 90 days.",lim:"NHL 2: 2–7 MPa · NHL 3.5: 3.5–10 · NHL 5: 5–15 (28 d)",calc:"comp"},
+ {n:"Carbonation Depth (Phenolphthalein)",std:"Field / EN 14630",why:"Assesses how far the mortar has hardened.",how:"Phenolphthalein is sprayed on a fresh broken face; pink = still uncarbonated (alkaline).",lim:"No pink colour = fully carbonated"}]},
+steel:{ku:"Reinforcing Steel",en:"",intro:"Steel is strong in tension and ductile. In concrete it is used as reinforcement (rebar) to carry tensile stress. Deformed (ribbed) bars bond better with concrete.",
+ props:[["Grade 60 (ASTM A615)","fy ≥ 420 MPa · fu ≥ 620 MPa"],["B500B (EN 10080)","fy 500 MPa · fu/fy ≥ 1.08"],["Modulus of elasticity","Es ≈ 200 GPa"],["Density","7850 kg/m³"],["Elongation","≥ 9–14% (by size)"],["Weight per metre","W = d² / 162 (kg/m), d in mm"]],
+ tests:[
+ {n:"Tensile Test (Yield, Ultimate, Elongation)",std:"ASTM A370 / ISO 6892-1 / BS 4449",why:"The most important test; gives fy, fu and ductility.",how:"The bar is pulled in a Universal Testing Machine until it breaks. Gauge length 5d or 200 mm. Yield load, maximum load and Lf are recorded.",lim:"Grade 60: fy ≥ 420, fu ≥ 620 MPa · elongation ≥ 9–14%",calc:"tensile"},
+ {n:"Stress–Strain & Modulus (E)",std:"ASTM E111",why:"The elastic properties of the steel.",how:"An extensometer on the elastic range; E = σ / ε.",lim:"E ≈ 200 GPa",calc:"stressE"},
+ {n:"Bend & Re-bend Test",std:"ASTM A615 / ISO 15630-1",why:"Checks ductility and resistance to cracking when bent.",how:"The bar is bent 180° around a mandrel; the outside of the bend is inspected.",lim:"Mandrel ≈ 3.5–5 × d · no cracks allowed"},
+ {n:"Weight per Metre (Mass Test)",std:"ASTM A615 / BS 4449",why:"Confirms the actual cross-section area.",how:"A sample at least 0.5 m long is measured and weighed.",lim:"Must not be below 94% of nominal (ASTM A615)",calc:"rebarW"},
+ {n:"Chemical Composition & Carbon Equivalent",std:"ASTM A706 / EN 10080",why:"Weldability and ductility.",how:"Spectrometer or wet analysis.",lim:"CE ≤ 0.50–0.55 (weldable)"},
+ {n:"Rib Geometry & Bond",std:"ISO 15630-1",why:"Rib index (fR) governs bond with concrete.",how:"Measure rib height, spacing and width.",lim:"fR ≥ 0.056 (d ≤ 12 mm) for B500B"}]},
+glass:{ku:"Glass",en:"",intro:"Glass is an amorphous material made from silica (SiO₂), soda and lime. In construction: annealed, tempered, laminated, insulated (IGU) and Low-E. It is brittle, so safety glass matters.",
+ props:[["Density","≈ 2500 kg/m³"],["Modulus of elasticity","≈ 70 GPa"],["Annealed flexural strength","≈ 40 MPa"],["Tempered","≥ 120 MPa (≈ 4×)"],["Light transmission (6 mm clear)","≈ 88–90%"],["Types","Annealed, Tempered, Laminated, Heat-strengthened, IGU"]],
+ tests:[
+ {n:"Flexural (Bending) Strength",std:"EN 1288 / ASTM C158",why:"Resistance to bending and wind load.",how:"Four-point or ring-on-ring bending test.",lim:"Annealed ≈ 40 · HS ≈ 70 · Tempered ≥ 120 MPa",calc:"flex"},
+ {n:"Fragmentation Test",std:"EN 12150-1 / ASTM C1048",why:"Proves the glass is fully tempered.",how:"The glass is broken and fragments are counted in a 50×50 mm area.",lim:"≥ 40 fragments in 50×50 mm (EN 12150)"},
+ {n:"Surface Compressive Stress",std:"ASTM C1279 / C1048",why:"The degree of tempering.",how:"Polarimeter / strain meter.",lim:"Fully tempered ≥ 69 MPa · Heat-strengthened 24–52 MPa"},
+ {n:"Visible Light & Solar Transmittance",std:"EN 410 / ISO 9050",why:"Daylight and solar heat gain (energy efficiency).",how:"Spectrophotometer.",lim:"Clear 6 mm ≈ 88–90% light transmission"},
+ {n:"Impact Test (Pendulum)",std:"EN 12600",why:"Safety class of the glass.",how:"Twin-tyre pendulum from different drop heights.",lim:"Class 1(B)1, 2(B)2, 3(B)3"},
+ {n:"Thickness & Dimensions",std:"EN 572-2 / ASTM C1036",why:"Confirms tolerance and thickness.",how:"Micrometer.",lim:"6 mm glass: ±0.2 mm"},
+ {n:"Thermal Shock",std:"EN 12150",why:"Resistance to sudden temperature change.",how:"Heat, then plunge into cold water (ΔT).",lim:"Tempered ΔT ≈ 200°C · annealed ≈ 40°C"}]},
+timber:{ku:"Timber",en:"",intro:"Timber is a natural, anisotropic material (strength depends on grain direction). Softwood (conifer) and hardwood (broadleaf). Used for roof trusses, formwork, flooring and structural beams. Moisture content has a big effect on its behaviour.",
+ props:[["Density","Softwood 350–600 · Hardwood 600–1000 kg/m³"],["Fibre saturation point","≈ 28–30% MC"],["Bending MOR","≈ 30–100 MPa"],["Modulus E","≈ 8–14 GPa"],["MC for structural / interior","≈ 12–18%"],["Shrinkage","Tangential > Radial > Longitudinal"]],
+ tests:[
+ {n:"Moisture Content",std:"ASTM D4442 / EN 13183-1",why:"Strength, shrinkage and decay all depend on MC.",how:"Oven-dry method: dry at 103±2°C to constant mass. MC = (Mw − Md)/Md × 100. Or use a moisture meter.",lim:"Structural: ≤ 19% · Interior: 8–12%",calc:"moist"},
+ {n:"Density / Specific Gravity",std:"ASTM D2395",why:"Density predicts strength.",how:"Mass ÷ volume at a stated MC.",lim:"Softwood ≈ 350–600 kg/m³",calc:"density"},
+ {n:"Static Bending (MOR & MOE)",std:"ASTM D143 / EN 408",why:"Beam and joist capacity.",how:"Centre-point loading on a 50×50×760 mm specimen.",lim:"MOR = 3PL / 2bd²",calc:"flex"},
+ {n:"Compression Parallel to Grain",std:"ASTM D143 / EN 408",why:"For columns and posts.",how:"50×50×200 mm block.",lim:"≈ 20–60 MPa"},
+ {n:"Shear Parallel to Grain",std:"ASTM D143",why:"Beam ends and connections.",how:"Shear block test.",lim:"≈ 5–12 MPa"},
+ {n:"Hardness (Janka)",std:"ASTM D143",why:"Flooring and wear.",how:"An 11.3 mm ball is pressed half its diameter into the wood.",lim:"Pine ≈ 3 kN · Oak ≈ 5–6 kN"},
+ {n:"Shrinkage & Durability",std:"ASTM D143 / EN 350",why:"Dimensional stability and decay resistance.",how:"Change in dimensions from green to oven-dry.",lim:"Tangential ≈ 6–12%"}]},
+aggregate:{ku:"Aggregates",en:"",intro:"Aggregates (sand, crushed stone, gravel) make up about 70–75% of concrete volume. Fine (< 4.75 mm) and coarse (> 4.75 mm). Their shape, grading and strength strongly affect concrete.",
+ props:[["Fine aggregate FM","2.3 – 3.1"],["Specific gravity","2.6 – 2.7"],["Bulk density","1400 – 1700 kg/m³"],["Coarse water absorption","0.5 – 2%"],["Typical max size","20 mm (buildings)"],["Types","Natural, Crushed, Recycled, Lightweight"]],
+ tests:[
+ {n:"Sieve Analysis & Fineness Modulus",std:"ASTM C136 / BS EN 933-1",why:"Grading of the particles and FM.",how:"Sieve stack (4.75 … 0.15 mm) on a shaker; mass retained on each sieve is weighed.",lim:"Sand FM: 2.3–3.1",calc:"fm"},
+ {n:"Specific Gravity & Water Absorption",std:"ASTM C127 / C128",why:"Needed for mix design and water adjustment.",how:"Saturated-surface-dry condition, then oven-dry.",lim:"SG 2.6–2.7 · coarse absorption ≤ 2%",calc:"absorb"},
+ {n:"Moisture Content",std:"ASTM C566",why:"Correcting the water in the mix.",how:"Oven-dry and compute the water %.",lim:"—",calc:"moist"},
+ {n:"Los Angeles Abrasion",std:"ASTM C131 / C535",why:"Hardness and resistance to wear.",how:"Drum with steel balls; % passing the 1.7 mm sieve is the loss.",lim:"Loss ≤ 40% (concrete) · ≤ 30% (wearing course)"},
+ {n:"Aggregate Crushing Value (ACV)",std:"BS 812-110",why:"Resistance to compressive load.",how:"Cylinder and plunger; 400 kN.",lim:"ACV ≤ 30% (wearing) · ≤ 45% (concrete)"},
+ {n:"Impact Value (AIV)",std:"BS 812-112",why:"Resistance to shock load.",how:"14 kg hammer, 15 blows.",lim:"AIV ≤ 30–45%"},
+ {n:"Flakiness & Elongation Index",std:"BS 812-105 / EN 933-3",why:"Particle shape; flaky particles hurt workability.",how:"Thickness gauge and length gauge.",lim:"FI ≤ 35%"},
+ {n:"Soundness (Sodium Sulfate)",std:"ASTM C88",why:"Resistance to weathering.",how:"5 cycles of Na₂SO₄ soaking and drying.",lim:"Loss ≤ 12% (sodium sulfate)"},
+ {n:"Bulk Density & Voids",std:"ASTM C29",why:"Mix design and paste quantity.",how:"A container of known volume.",lim:"1400–1700 kg/m³",calc:"density"}]}
+},
+Q:{
+cement:[
+["Per ASTM C150, what is the minimum initial setting time of cement?",["15 min","30 min","45 min","120 min"],2,"ASTM C150 requires initial setting time ≥ 45 min (Vicat)."],
+["What is the Vicat apparatus used for?",["Slump","Normal consistency and setting time","Fineness modulus","Tensile strength"],1,"The Vicat apparatus measures consistency and setting time of cement."],
+["What property does the Le Chatelier test check?",["Strength","Soundness (expansion)","Fineness","Specific gravity"],1,"Le Chatelier expansion checks soundness (≤ 10 mm)."],
+["Approximate specific gravity of OPC?",["1.0","2.2","3.15","7.85"],2,"Portland cement ≈ 3.15."],
+["What does the Blaine test measure?",["Setting time","Soundness","Fineness (specific surface)","Heat of hydration"],2,"Blaine air permeability gives specific surface (cm²/g)."],
+["Maximum final setting time of OPC per IS?",["60 min","200 min","600 min","1200 min"],2,"IS 4031: final ≤ 600 min (10 h)."],
+["Cube size in the ASTM C109 mortar test?",["25 mm","50 mm","100 mm","150 mm"],1,"50 mm cube."],
+["Why is gypsum added to cement?",["To control setting (retarder)","For colour","For strength","For fineness"],0,"Gypsum stops flash set of C3A."],
+["Which compound contributes most to early strength?",["C3S","C2S","C4AF","Gypsum"],0,"C3S (alite) hydrates fast."],
+["What is normal consistency for?",["Water needed for a standard paste","Strength","Density","Fineness"],0,"It is done before setting time and soundness tests."]],
+concrete:[
+["Which property of fresh concrete does the slump test measure?",["Strength","Workability","Durability","Density"],1,"Slump = workability / consistency."],
+["Standard cube size for compressive testing in BS EN?",["50 mm","100 mm","150 mm","300 mm"],2,"150 mm cube (or 100 mm for small aggregate)."],
+["Standard age for concrete compressive strength?",["3 days","7 days","14 days","28 days"],3,"28 days defines the grade."],
+["If the w/c ratio increases, strength…",["increases","decreases","stays the same","doubles"],1,"Higher w/c = more porosity = lower strength (Abrams' law)."],
+["The rebound hammer is what kind of test?",["Destructive","Non-destructive","Chemical","Thermal"],1,"An NDT for surface hardness."],
+["A low slump (25 mm) means…",["Low workability","High workability","High strength","High air"],0,"Low slump = stiff mix."],
+["A 150×300 cylinder strength is about what % of a 150 cube?",["50%","80%","120%","150%"],1,"fc,cyl ≈ 0.8 fc,cube."],
+["What is curing for?",["Keeping moisture and temperature for hydration","Raising slump","Colour","Reducing weight"],0,"Curing = moisture + temperature."],
+["The splitting tensile test measures…",["Tensile strength (indirect)","Compressive strength","Shear","Bond"],0,"The Brazilian test."],
+["UPV below 3.0 km/s means…",["Poor quality (voids / cracks)","Excellent","Normal","Steel present"],0,"Low UPV = internal voids."]],
+brick:[
+["Per IS 3495, 24 h water absorption of brick must not exceed…",["5%","10%","20%","40%"],2,"Class 1 brick ≤ 20%."],
+["What causes efflorescence?",["Soluble salts","Air alone","Steel","Vibration"],0,"Soluble salts migrate with water and crystallise on the surface."],
+["A well-burnt brick, when struck against another, sounds…",["Dull","Clear and metallic","Silent","Cracked"],1,"Ringing sound = well burnt."],
+["Brick compressive strength is calculated on which area?",["Net area","Gross area","Frog area","Side area"],1,"Strength = P / gross area."],
+["How is the dimension tolerance test done?",["Measure 20 bricks in a row","Weigh one brick","Check colour only","Compression"],0,"20 bricks are measured in a row."],
+["What is the 5-hour boiling test for?",["Quick water absorption","Strength","Dimensions","Colour"],0,"A fast substitute for 24 h absorption."],
+["“Slight” efflorescence means…",["< 10% of the surface","> 50%","None","Powdering"],0,"Slight: under 10%."],
+["What is the frog in a brick?",["A depression in the face","A crack","A through hole","A stain"],0,"It gives a mortar key and reduces weight."],
+["An over-burnt brick is usually…",["Distorted and misshapen","Soft","White","Very absorbent"],0,"Over-burnt = vitrified and distorted."],
+["An under-burnt brick has…",["Low strength, high absorption","High strength","Greater thickness","No problem"],0,"Under-burnt = weak."]],
+block:[
+["ASTM C140 compressive strength of load-bearing block is based on…",["Net area","Gross area","Core area","Face only"],0,"ASTM C90 mostly uses net area."],
+["What is the purpose of the cores in a hollow block?",["Increase strength","Reduce weight and improve insulation","Colour","Looks only"],1,"Hollow = lighter, better insulation."],
+["ASTM C90 max water absorption (avg) of normal-weight block?",["108 kg/m³","208 kg/m³","408 kg/m³","608 kg/m³"],1,"ASTM C90: normal weight ≤ 208 kg/m³."],
+["Good curing of blocks results in…",["Higher strength and less shrinkage","Lower strength","More weight","Nothing"],0,"Curing improves hydration."],
+["Lightweight block is mainly used for…",["Foundations","Non-load-bearing partitions","Dams","Bridges"],1,"Light and well insulating — good for partitions."],
+["Why is capping used in the block compression test?",["To give a flat bearing surface","Looks","Weight","Curing"],0,"Gypsum capping levels the faces."],
+["ASTM C129 covers which blocks?",["Non-load-bearing","Load-bearing","Glass","Steel"],0,"C129 = non-load-bearing."],
+["What is AAC block?",["Autoclaved Aerated Concrete","Asphalt","Aggregate","Anchor"],0,"Light and highly insulating."],
+["The net area of a hollow block compared to gross area is…",["Smaller","Larger","Equal","Unknown"],0,"Because of the cores."],
+["A very wet block drying out leads to…",["Shrinkage cracks","Higher strength","More weight","Nothing"],0,"Drying shrinkage."]],
+gypsum:[
+["Formula of plaster of Paris?",["CaSO₄·2H₂O","CaSO₄·½H₂O","CaCO₃","Ca(OH)₂"],1,"Hemihydrate."],
+["What reaction occurs when gypsum sets?",["Carbonation","Rehydration","Oxidation","Polymerisation"],1,"Hemihydrate + water → dihydrate."],
+["Moisture-resistant gypsum board is usually which colour?",["Green","Red","Black","Purple"],0,"Green board."],
+["Combined water in pure gypsum is about…",["5%","12%","20.9%","35%"],2,"CaSO₄·2H₂O ≈ 20.9% water."],
+["If too much water is added to gypsum plaster, strength…",["increases","decreases","stays","doubles"],1,"More water = more porosity."],
+["Gypsum is heated to about what temperature to make plaster of Paris?",["≈ 50°C","≈ 150°C","≈ 900°C","≈ 1400°C"],1,"≈ 150–180°C."],
+["What is a retarder in gypsum plaster for?",["Slow the set","Speed the set","Colour","Strength"],0,"It lengthens working time."],
+["Why is gypsum board unsuitable for very wet areas?",["It absorbs water and loses strength","Fire","Heavy","Colour"],0,"Gypsum does not resist water."],
+["How does gypsum help fire resistance?",["Its crystalline water turns to steam","It doesn't","Metal","Glass"],0,"Water evaporates and absorbs heat."],
+["Gypsum specimens are dried at what temperature for testing?",["≈ 40°C","100°C","300°C","500°C"],0,"40°C avoids changing the phase."]],
+lime:[
+["Formula of quicklime?",["CaO","Ca(OH)₂","CaCO₃","CaSO₄"],0,"CaO = quicklime."],
+["What is slaking?",["CaO + H₂O → Ca(OH)₂ (heat)","CaCO₃ → CaO","Ca(OH)₂ + CO₂","Drying"],0,"Slaking is exothermic."],
+["How does lime mortar harden?",["Carbonation","Hydration only","Freezing","Rusting"],0,"Ca(OH)₂ + CO₂ → CaCO₃."],
+["What is special about hydraulic lime?",["It sets underwater","It is white","It sets only dry","It has no strength"],0,"Hydraulic lime sets even under water."],
+["What is phenolphthalein used for on lime mortar?",["Carbonation depth","Strength","Density","Fineness"],0,"Pink = uncarbonated."],
+["Formula of hydrated lime?",["Ca(OH)₂","CaO","CaCO₃","CaSO₄"],0,"Slaked lime."],
+["Compared with cement mortar, lime mortar is…",["Flexible and breathable","More rigid","Waterproof","Stronger"],0,"Good for historic masonry."],
+["NHL 5 means…",["5–15 MPa at 28 days","5 kg","5%","5 min"],0,"NHL 5: 5–15 MPa."],
+["What is lime putty?",["Slaked lime with water","Cement","Sand","Stone"],0,"Hydrated lime + water."],
+["Why test the soundness of lime?",["To detect popping / pitting","Colour","Weight","Cost"],0,"Unslaked CaO expands later."]],
+steel:[
+["Minimum yield strength of Grade 60 rebar (ASTM A615)?",["240 MPa","420 MPa","620 MPa","800 MPa"],1,"Grade 60 → 420 MPa."],
+["Modulus of elasticity of steel?",["20 GPa","70 GPa","200 GPa","500 GPa"],2,"Es ≈ 200 GPa."],
+["What is the bend test for?",["Ductility","Density","Fineness","Soundness"],0,"Bend = ductility and no cracking."],
+["Weight per metre of a 16 mm bar (d²/162)?",["0.99 kg","1.58 kg","2.47 kg","3.85 kg"],1,"16²/162 = 1.58 kg/m."],
+["How is elongation calculated?",["% increase in gauge length","Mass","Yield ÷ ultimate","Stress"],0,"(Lf − L0)/L0 × 100."],
+["Minimum fu/fy for B500B?",["1.00","1.08","1.5","2.0"],1,"≥ 1.08 (ductility)."],
+["How do deformed bars differ from plain bars?",["Better bond","Price","Colour","Density"],0,"Ribs give more bond."],
+["A high carbon equivalent mainly affects…",["Weldability","Colour","Density","Price"],0,"High CE = harder to weld."],
+["What is the yield point on a stress–strain curve?",["Where plastic deformation starts","Fracture","Zero","End of elastic range"],0,"fy."],
+["Steel in concrete corrodes mainly due to…",["Chloride and carbonation","Gypsum","Sand","Brick"],0,"Chloride + CO₂ break down the passive layer."]],
+glass:[
+["How is tempered glass made?",["Heating then rapid cooling","Only drying","Laminating","Cutting"],0,"Heating + rapid air cooling."],
+["Tempered glass is about how many times stronger than annealed?",["1×","2×","4×","20×"],2,"≈ 4× (≥ 120 vs ~40 MPa)."],
+["When tempered glass breaks, it forms…",["Small blunt granules","Sharp shards","Nothing","Powder"],0,"Small blunt granules."],
+["What is in the middle of laminated glass?",["Air","PVB interlayer","Steel","Wood"],1,"PVB or SGP."],
+["What is the aim of Low-E coating?",["Reduce heat transfer","Colour","Strength","Weight"],0,"Low emissivity."],
+["Annealed glass breaks into…",["Sharp shards","Granules","Doesn't break","Dust"],0,"Sharp and dangerous."],
+["Heat-strengthened glass has about what flexural strength?",["≈ 70 MPa","≈ 20 MPa","≈ 300 MPa","≈ 500 MPa"],0,"HS ≈ 70 MPa."],
+["What is double glazing (IGU) for?",["Thermal / sound insulation","More strength","Colour","Softness"],0,"Air / argon gap."],
+["Nickel sulphide inclusions in tempered glass cause…",["Spontaneous breakage","Colour","Strength","Light"],0,"Heat-soak testing removes them."],
+["Fragmentation count for tempered glass?",["≥ 40 / 50×50 mm","≥ 5","≥ 400","0"],0,"EN 12150."]],
+timber:[
+["How is moisture content (MC) calculated?",["(Mw−Md)/Md×100","(Md−Mw)/Mw×100","Mw/Md","Md×Mw"],0,"MC = (Mw − Md) / Md × 100."],
+["Fibre saturation point is about…",["5%","15%","28–30%","60%"],2,"≈ 28–30% MC."],
+["Shrinkage is greatest in which direction?",["Tangential","Longitudinal","Radial","All equal"],0,"Tangential > radial > longitudinal."],
+["What is the aim of seasoning?",["Reduce MC","Colour","Add weight","Lower strength"],0,"Dry to a lower MC."],
+["Softwood comes from…",["Conifers (pine)","Oak","Teak","Maple"],0,"Conifers = softwood."],
+["Equilibrium moisture content (EMC) is…",["MC in balance with the surroundings","Zero MC","Starting MC","Saturation"],0,"Timber balances with its environment."],
+["Higher MC (below FSP) means strength…",["Lower","Higher","Same","Doubles"],0,"Below FSP, strength drops as MC rises."],
+["Heartwood compared with sapwood is…",["More durable","Softer","Lighter","Wetter"],0,"Heartwood resists decay better."],
+["Sloping grain in structural timber…",["Reduces strength","Increases","No effect","Cost"],0,"Cross grain is weaker."],
+["Why is plywood better than plain timber in some uses?",["More isotropic, less warping","Softer","Colour","Heavier"],0,"Cross-laminated veneers."]],
+aggregate:[
+["Typical FM of sand for concrete?",["0.5–1.0","1.0–2.0","2.3–3.1","5–7"],2,"Fine aggregate FM: 2.3–3.1."],
+["What is the Los Angeles test for?",["Abrasion resistance","Moisture","Specific gravity","Flakiness"],0,"Hardness / wear."],
+["If aggregate absorption is high…",["It takes water from the mix (less workability)","Strength rises","Nothing","Density falls"],0,"It absorbs mix water."],
+["A lower ACV means…",["Stronger aggregate","Weaker","Lighter","Colour"],0,"Low ACV = strong."],
+["What is the flakiness index for?",["Particle shape","Strength","Moisture","Absorption"],0,"Particle shape."],
+["FM of medium sand (Zone II) is about…",["≈ 2.6–2.9","0.5","5","10"],0,"Medium sand."],
+["Bulking of sand in moist condition means…",["Volume increases","Decreases","No change","Density rises"],0,"A water film increases volume."],
+["Which test checks organic impurities in sand?",["Colorimetric (NaOH)","Sieve","LA","ACV"],0,"ASTM C40: dark colour = risk."],
+["Well-graded aggregate means…",["A balanced range of sizes (few voids)","One size","Flaky","Round"],0,"Needs less cement paste."],
+["Larger max aggregate size generally needs…",["Less cement","More cement","The same","Unknown"],0,"Less surface area."]]
+}
+};
+
+</script>
+<script>
+L.ku.X={
+cement:[
+{ap:"ئامێری تێپەڕینی هەوای بلەین (قاپ، دیسکی کونکونی، گۆڕە، بۆریی U ی پێوەری گوشار)، کاغەزی پاڵێو، تەرازوو (0.001 g)، کاتژمێری وەستان، سیمێنتی سەرچاوە کە ڕووبەری تایبەتییەکەی دیارە.",
+ st:["ئامێرەکە بە سیمێنتی سەرچاوە ڕێک بخە و قەبارەی قاپەکە دیاری بکە.","کێشی نموونەکە دیاری بکە: m = ρ × V × (1 − e)، کە کونکونی e = 0.500.","دیسک و کاغەزی پاڵێو لە قاپەکەدا دابنێ، سیمێنتەکە بخە ناوی و بە گۆڕەکە توند بکەرەوە.","قاپەکە بە بۆریی پێوەری گوشارەوە ببەستە و شلەکە تا نیشانەی سەرەوە بکێشە.","کاتی دابەزینی شلەکە لە نیشانەی دووەمەوە بۆ سێیەم بپێوە.","لەسەر نموونەیەکی تازە دووبارەی بکەرەوە و ناوەندی بگرە."],
+ cl:"S = S₀ × √t / √t₀ (هەمان گەرمی و کونکونی) — S بە cm²/g. S₀ و t₀ نرخی سیمێنتی سەرچاوەن.",
+ rs:"S زیاتر = سیمێنتی وردتر: بەهێزبوونی سەرەتایی خێراتر، بەڵام گەرمی و کورتبوونەوە و پێویستی ئاو زیاتر. سیمێنتی ئاسایی ≈ 3000–4000 cm²/g.",
+ tp:"هەر جارێک هەمان توندکردن، گەرمی جێگیر (±3°C)، هەوا لە لکاندنەکاندا نەچێت، نموونەکە وشک و بێ گلۆر بێت."},
+{ap:"ئامێری ڤیکات بە گۆڕەی 10 mm (300 g)، تێکەڵکەر، قاڵبی قیفی، پارچە شووشە، تەرازوو، قاپی پێوانی ئاو.",
+ st:["400 g سیمێنت کێش بکە (650 g بۆ ASTM) و بڕێکی تاقیکاری ئاو ئامادە بکە (بۆ نموونە 28%).","3–5 خولەک تێکەڵی بکە و کاتژمێر لە کاتی گەیشتنی ئاو بە سیمێنت دەست پێبکە.","قاڵبەکە پڕ بکە، زیادەکە لابەرە و سەرەوەکەی تەخت بکە.","گۆڕەکە بگەیەنە ڕووی پەستەکە، بەربیدە و دوای 30 چرکە ڕۆچوونەکەی بخوێنەوە.","بە ئاوی جیاواز دووبارەی بکەرەوە تا گۆڕەکە 5–7 mm لە بنەوە دەوەستێت (IS) یان 10 ± 1 mm ڕۆدەچێت (ASTM)."],
+ cl:"P (%) = (کێشی ئاو ÷ کێشی سیمێنت) × 100.",
+ rs:"ئاسایی P = 26–33%. نرخی بەرز واتە پێویستی ئاوی زۆر (سیمێنتی زۆر ورد یان تێکەڵ)؛ نرخی زۆر کەم نائاساییە و دەبێت دووبارە بپشکنرێت.",
+ tp:"لەماوەی 5 خولەک دوای تێکەڵکردن تاقیکردنەوەکە تەواو بکە. ژوورەکە لە 27 ± 2°C و دوور لە با بێت."},
+{ap:"ئامێری ڤیکات بە دەرزی 1 mm (300 g) و بازنەی لکاو، قاڵب، پارچە شووشە، ژووری شێدار، کاتژمێری وەستان.",
+ st:["پەستە بە ئاوی شلی ئاسایی ئامادە بکە (IS: 0.85 P). کاتژمێر لە کاتی زیادکردنی ئاو دەست پێبکە.","قاڵبەکە پڕ بکە و لە ژووری شێداردا بیهێڵەرەوە.","هەر 10 خولەک (ASTM: 15 خولەک) دەرزییەکە بە ئارامی دابەزێنە؛ هەر جارێک پاکی بکەرەوە.","دەستپێکی توندبوون: دەرزییەکە 5 ± 0.5 mm لە بنەوە دەوەستێت (IS) / 25 mm ڕۆدەچێت (ASTM).","کۆتایی توندبوون: دەرزییەکە نیشان دەکات بەڵام بازنەکە نیشان ناکات."],
+ cl:"کاتی توندبوون = ماوەی نێوان زیادکردنی ئاو و خوێندنەوەکە (min).",
+ rs:"دەستپێک ≥ 45 min و کۆتایی ≤ 375 min (ASTM) یان ≤ 600 min (IS). کاتی دەستپێکی زۆر کورت (توندبوونی کتوپڕ) واتە گیپس کەمە یان سیمێنتەکە گەرم / کۆنە.",
+ tp:"لەرزین دوور بخەرەوە، گەرمی و شێ جێگیر بهێڵەرەوە، و دەرزییەکی پاک و ڕاست بەکاربهێنە."},
+{ap:"قاڵبی لۆشاتلیە (ستوونەی لەتکراو 30 mm × 30 mm بە دوو دەستی نیشاندەر)، پارچە شووشە، حەوزی ئاوی گەرم، خەتکێش.",
+ st:["پەستە بە 0.78 P (IS) یان ئاوی شلی ئاسایی ئامادە بکە.","قاڵبەکە لەسەر پارچە شووشە دابنێ، پڕی بکە و بە پارچەیەکی تر داپۆشە.","24 کاتژمێر لە شێی ≥ 90% بیهێڵەرەوە، پاشان دووری A ی نێوان سەرەکانی نیشاندەر بپێوە.","قاڵبەکە لە ئاو دابنێ و لە 25–30 خولەکدا بیگەیەنە کوڵان؛ 3 کاتژمێر بیکوڵێنە.","ساردی بکەرەوە، دەریبهێنە و دووری B بپێوە."],
+ cl:"فراوانبوون = B − A (mm).",
+ rs:"فراوانبوون ≤ 10 mm → جێگیر. زیاتر لە 10 mm → ناجێگیر (ئاهەکی ئازاد). لۆشاتلیە تەنها ئاهەکی ئازاد دەدۆزێتەوە؛ MgO پێویستی بە ئۆتۆکلێڤ هەیە (ASTM C151).",
+ tp:"لە کاتی پڕکردندا قاڵبەکە داخراو بهێڵەرەوە، دەستی نیشاندەر بە زۆر مەجوڵێنە، و ئاوی تازە بەکاربهێنە."},
+{ap:"تێکەڵکەری مۆرتەر، لمی ستانداردی پۆلێنکراو، قاڵبی کوتێی 50 mm (یان شەتەکی 40×40×160)، خوانی ڕژان، کوتەر، حەوزی ئاودانی 23 ± 2°C، ئامێری گوشار.",
+ st:["1 بەش سیمێنت : 2.75 بەش لمی ستاندارد تێکەڵ بکە، ڕێژەی ئاو بۆ سیمێنت 0.485.","قاڵبەکان بە دوو چین پڕ بکە و هەر چینێک بکوتە.","24 کاتژمێر لە ژووری شێداردا بیهێڵەرەوە، پاشان قاڵبەکە لابە و لە ئاودا ئاوی بدە.","لە 3، 7 و 28 ڕۆژدا سێ کوتێ دەربهێنە، ڕووەکەی وشک بکەرەوە و بە 900–1800 N/s بیشکێنە.","زۆرترین باری هەر کوتێیەک تۆمار بکە و ناوەندی بگرە."],
+ cl:"fc = P / A، کە A = 50 × 50 = 2500 mm². (حاسیبەکە بەکاربهێنە.)",
+ rs:"بەراوردی بکە بە داواکراو (بۆ نموونە ≥ 42.5 MPa لە 28 ڕۆژ بۆ پلەی 42.5). ئەنجامی ±10% ی ناوەند پەسەندە؛ نرخی دوور فڕێ بدە.",
+ tp:"هەمان گەرمی ئاودان، خێرایی باری ڕاست، ڕووی ئامێری گوشار تەخت و پاک، و کوتێ لە دۆخی تێرئاوی ڕووی وشک تاقی بکرێتەوە.",calc:"comp"},
+{ap:"قاپی لۆشاتلیە (250 ml)، نەوت (هەرگیز ئاو نا)، تەرازووی ورد، حەوزی گەرمی جێگیر، قیف.",
+ st:["قاپەکە بە نەوت پڕ بکە تا نیشانەی نێوان 0 و 1 ml و V₁ تۆمار بکە.","64 g سیمێنت کێش بکە.","سیمێنتەکە بە بڕی بچووک بخەرە ناو بەبێ ڕژان؛ قاپەکە بسوڕێنە بۆ دەرچوونی هەوا.","دوای گەڕانەوەی بۆ گەرمی حەوز، ئاستی نوێ V₂ تۆمار بکە."],
+ cl:"SG = m ÷ (V₂ − V₁) (m بە g و قەبارەکان بە ml).",
+ rs:"سیمێنتی ئاسایی ≈ 3.10–3.15. نرخی کەمتر واتە سیمێنتەکە تێکەڵ، ئاوگرتوو یان پیس (کۆن) ە.",
+ tp:"ئاو بە تەواوی دوور بخرێتەوە، گەرمی جێگیر بێت، و سیمێنت بە ملی قاپەکەوە نەلکێت.",calc:"density"}],
+concrete:[
+{ap:"قیفی داچوون (بەرزی 300 mm، بنی 200 mm، سەری 100 mm)، گۆڕەی کوتان 16 mm، تەختەی بنەڕەت، خەتکێش.",
+ st:["قیف و تەختە بە شێ بکە و قیفەکە لەسەر تەختەکە دابنێ و ڕایبگرە.","بە 3 چینی هاوقەبارە پڕی بکە؛ هەر چینێک 25 جار بکوتە.","سەرەوەکەی تەخت بکە و قیفەکە بە ڕاستی لە ماوەی 5–10 چرکە بەرز بکەرەوە.","قیفەکە لەتەنیشت نموونەکە دابنێ و دابەزینی بەرزترین خاڵ بپێوە."],
+ cl:"داچوون = بەرزی قیف − بەرزی کۆنکریتی دانیشتوو (mm). جۆر: ڕاست / بڕین / ڕووخان.",
+ rs:"10–40 mm زۆر کەم · 50–90 mm کەم–مامناوەند · 100–150 mm بەرز · > 180 mm ڕژاو. داچوونی بڕین یان ڕووخان واتە تێکەڵەکە ڕەق یان زۆر تەڕە؛ دووبارەی بکەرەوە.",
+ tp:"لە 2.5 خولەکدا تەواوی بکە، تەختەکە مەلەرزێنە، قیفەکە ڕاست بەرز بکەرەوە، و ئەگەر داچوونی بڕین ڕوویدا نموونەی تازە بەکاربهێنە."},
+{ap:"قاڵبی کوتێی 150 mm (یان ستوونەی 150×300)، گۆڕە / لەرێنەر، حەوزی ئاودان 20 ± 2°C، ئامێری گوشار، ماددەی سەرپۆش بۆ ستوونە.",
+ st:["قاڵبەکان بە 3 چین پڕ بکە و هەر چینێک بە تەواوی توند بکە.","داپۆشە و 24 ± 1 کاتژمێر بیهێڵەرەوە، پاشان قاڵبەکە لابە و نیشانە بکە.","لە ئاوی 20 ± 2°C دا ئاوی بدە تا تەمەنی تاقیکردنەوە (7 و 28 ڕۆژ).","دەریبهێنە، ڕووی وشک بکەرەوە و لە ناوەڕاستی ئامێرەکەدا دایبنێ.","بار بە 0.25 MPa/s بدە تا دەشکێت و باری زۆرترین تۆمار بکە."],
+ cl:"fc = P ÷ A، کە A = 150 × 150 = 22500 mm² (کوتێ) یان π d²/4 (ستوونە). ستوونە ≈ 0.8 × کوتێ.",
+ rs:"ناوەندی 3 نموونە بەراورد بکە بە پلەکە (بۆ نموونە C30 → ≥ 30 MPa ستوونە / 37 MPa کوتێ). شێوەی شکانەکە بپشکنە — شکانی قیفی پەسەندە.",
+ tp:"توندکردنی خراپ، ئاودانی هەڵە و ڕووی ناتەخت ئەنجامی کەم دەدەن. هەرگیز نموونەی وشک ئاودراو بەراورد مەکە بە ئاودراوی ئاو.",calc:"comp"},
+{ap:"ستوونەی 150×300 mm، پارچەی دەستگری (دارتەختە)، ئامێری گوشار، پێوەری ورد.",
+ st:["درێژی و تیرەی ستوونەکە بپێوە.","دوو هێڵی بەرامبەر بە درێژی نیشانە بکە.","لە لای خۆیدا دایبنێ و پارچەی دارتەختە لە سەرەوە و خوارەوە لەسەر هێڵەکان دابنێ.","بار بە 0.7–1.4 MPa/min بدە تا دەلەتێت."],
+ cl:"fsp = 2P ÷ (π × L × D) (MPa، P بە N).",
+ rs:"fsp ≈ 0.5–0.6 √f'c. نرخی کەمتر واتە لکانی پەستە و بەردەکە لاوازە یان درزی بچووک هەیە.",
+ tp:"پارچەکان بە ڕێکی دابنێ؛ ئەگەر بار لەسەر تیرەکە نەبوو، تاقیکردنەوەکە فڕێ بدە.",calc:"split"},
+{ap:"قاڵبی شەتەکی 150×150×500 mm، چوارچێوەی چەمانەوە بە غلێنەرەوە، پێوەری بار، پێوەری ورد.",
+ st:["شەتەکەکە دروست بکە و 28 ڕۆژ لە ئاودا ئاوی بدە.","لە کاتی تەڕیدا، 90° لەسەر لای خۆی بیخە.","لەسەر غلێنەرەکان دایبنێ (نێوان دوو پشتیوان 450 mm) و بار لە سێیەکەکان (یان ناوەڕاست) بدە.","بار بە ئارامی زیاد بکە (≈ 1 MPa/min) تا دەشکێت.","شوێنی تەقینەکە تۆمار بکە (سێیەکی ناوەڕاست یان دەرەوە)."],
+ cl:"سێیەکەکان: fb = P·L ÷ (b·d²). ناوەڕاست: fb = 3P·L ÷ (2·b·d²).",
+ rs:"fb ≈ 0.62 √f'c. بۆ ڕێگا زۆرجار پێویستی بە fb ≥ 4–5 MPa هەیە. ئەگەر تەقین لە دەرەوەی سێیەکی ناوەڕاست بوو، هاوکێشەی تر بەکاربهێنە.",
+ tp:"پەیوەندی غلێنەرەکان بپشکنە؛ شەتەکی پێچراو ئەنجامی کەم دەدات.",calc:"flex"},
+{ap:"ئامێری گوشاری هەوا جۆری B بە مەنجەڵی 7 L، گۆڕەی کوتان، ئاو، چەکوشی بچووک.",
+ st:["ئامێرەکە ڕێک بخە و مەنجەڵەکە بە 3 چین پڕ بکە و هەر چینێک بکوتە.","لای مەنجەڵەکە بکێشە بۆ داخستنی بۆشایی، سەرەوە تەخت بکە و لێوارەکەی پاک بکەرەوە.","سەرپۆشەکە ببەستە و ئاو بدە بۆ دەرکردنی هەوا.","تا گوشاری سەرەتا پەمپ بکە، پاشان دەستکێشەکە دابگرە و ڕێژەی هەوا بخوێنەوە."],
+ cl:"ڕێژەی هەوا (%) = خوێندنەوە − فاکتەری ڕاستکردنەوەی بەرد و لم.",
+ rs:"4–7% بۆ کۆنکریتی ڕووبەڕووی ڕەقبوون. هەر 1% هەوای زیادە نزیکەی 5% بەهێزی کەم دەکات.",
+ tp:"فاکتەری ڕاستکردنەوەی بەرد و لم دەبێت پێشتر دیاری بکرێت، و هەوا لە ژێر سەرپۆشەکە نەمێنێتەوە."},
+{ap:"چەکوشی گەڕانەوەی شمیت، کەلوپەلی ڕێکخستن، بەردی ساوان.",
+ st:["لەسەر کەلوپەلی ڕێکخستن ڕێکی بخە.","ڕووی تەخت هەڵبژێرە (شوێنی ناتەخت بساوە)، لە تەسلیح و لێوارەکان دوور بکەوەرەوە.","چەکوشەکە بە ڕاستی بگرە و دایگرە تا گۆڕەکەی ئازاد دەبێت.","10 خوێندنەوە بکە بە دووری لانیکەم 20 mm؛ ئەوانەی لە ±6 زیاتر دوورن لابەرە.","ئەگەر چەکوشەکە ئاسۆیی نەبوو بۆ لار بوونەکەی ڕاستی بکەرەوە."],
+ cl:"R = ناوەندی خوێندنەوە پەسەندەکان → چەمکی کارخانە بەکاربهێنە بۆ خەمڵاندنی f'c (وردی ±25%).",
+ rs:"R ≈ 20 لاواز · 30 مامناوەند · 40 باش · 50+ زۆر ڕەق. کاربۆنبوونی ڕوو R بەرز دەکات؛ تەڕی کەمی دەکات.",
+ tp:"تەنها چینی نزیک ڕوو دەنوێنێت؛ بۆ خەمڵاندنی بەهێزی هەمیشە بە کۆر (نموونەی کۆنکریت) ڕێکی بخە."},
+{ap:"ئامێری UPV (گۆڕەی 54 kHz)، ژێلی بەستنەوە، شیشی ڕێکخستن.",
+ st:["سفر بە شیشی سەرچاوە بپشکنە.","ژێل بدە و گۆڕەکان لەسەر دوو ڕووی بەرامبەر (ڕاستەوخۆ) بنێ.","کاتی تێپەڕین t بخوێنەوە و درێژی ڕێگا L بپێوە.","لەسەر تۆڕ دووبارە بکەرەوە بۆ نەخشەی یەکسانی."],
+ cl:"V = L ÷ t (km/s).",
+ rs:"> 4.5 نایاب · 3.5–4.5 باش · 3.0–3.5 گومانلێکراو · < 3.0 خراپ. V کەم واتە بۆشایی، درز یان توندکردنی خراپ.",
+ tp:"لە تەسلیحی لەسەر ڕێگا دوور بکەوەرەوە (V بەرز دەکات)؛ بەستنەوەی باش دڵنیا بکەرەوە."},
+{ap:"فڕنی وشککردن، حەوزی ئاو، تەرازوو، سەبەتەی ڕیسی.",
+ st:["نموونەیەک ببڕە یان کۆر بکە و لە 105°C وشکی بکەرەوە تا کێش جێگیر دەبێت (Wd).","لە ئاودا بیخە (24 کاتژمێر یان تا جێگیر بوون) و دەریبهێنە، ڕووی وشک بکەرەوە (Ws).","هەڵمژینەکە بژمێرە."],
+ cl:"Abs = (Ws − Wd) ÷ Wd × 100 (%).",
+ rs:"< 3% زۆر بەردەوام · 3–5% باش · > 6% کون کون / کوالیتی کەم.",
+ tp:"هەر جارێک بە هەمان شێوە وشک بکەرەوە؛ پێش کێشکردن نموونەکە لە هەوادا مەهێڵەرەوە.",calc:"absorb"}],
+brick:[
+{ap:"ئامێری گوشار، ماددەی دانان (مۆرتەری سیمێنت 1 : 1 یان گەچ)، حەوزی ئاو، پێوەری ورد، دوو پلاتی تەخت.",
+ st:["5 بریک بە هەڵکەوت هەڵبژێرە؛ درێژی و پانییان بپێوە.","ناوچەی قووڵکراوە بە مۆرتەر پڕ بکە و 24 کاتژمێر لە ئاو دایبنێ؛ تەڕی بهێڵەرەوە.","ڕووەکانی بە سەرپۆش تەخت و هاوتا بکە.","لە نێوان دوو پلاتی ئامێرەکەدا دایبنێ (ناوچەی قووڵ بەرەو سەرەوە) و بار بە 14 N/mm²/min بدە.","باری شکانی هەر بریکێک تۆمار بکە."],
+ cl:"fc = P ÷ A (ڕووبەری گشتی، MPa). ناوەندی 5 و کەمترین نرخ تۆمار بکە.",
+ rs:"بەراوردی بکە بە پۆلەکە (بۆ نموونە IS پۆلی 3.5 → ناوەند ≥ 3.5 MPa). جیاوازی زۆر واتە سووتانی ناهاوتا.",
+ tp:"سەرپۆش دەبێت تەخت بێت و بریکەکە بەپێی ستانداردی بەکارهاتوو تەڕ یان وشک بێت.",calc:"comp"},
+{ap:"فڕن، حەوز، تەرازوو، تەشت.",
+ st:["بریکەکان لە 105–115°C وشک بکەرەوە تا کێش جێگیر دەبێت؛ ساردی بکەرەوە و کێشی بکە (Wd).","بە تەواوی لە ئاوی پاکی 27 ± 2°C بۆ 24 کاتژمێر دایبنێ.","دەریبهێنە و لە 3 خولەکدا ڕووی بە قوماشی تەڕ وشک بکەرەوە و کێشی بکە (Ws).","بۆ کوڵاندنی 5 کاتژمێر: 5 کاتژمێر بیکوڵێنە، ساردی بکەرەوە و کێشی بکە."],
+ cl:"Abs = (Ws − Wd) ÷ Wd × 100.",
+ rs:"≤ 20% (پۆلی یەک) · کوڵاندنی 5 کاتژمێر ≤ 24%. هەڵمژینی زۆر = بەهێزی کەمتر و زیانی ڕەقبوون.",
+ tp:"بە خێرایی کێشی بکە بۆ ئەوەی ئاو نەڕژێت و هەڵم نەبێت.",calc:"absorb"},
+{ap:"قاپی کەم قووڵ، ئاوی پاک، فڕن، 5 بریک.",
+ st:["هەر بریکێک لەسەر سەری لە 25 mm ئاوی پاک دابنێ.","ڕێگە بدە هەموو ئاوەکە هەڵبمژرێت و لە ژووری هەواداردا هەڵم بێت.","دووبارە لە هەمان ئاو دایبنێ و دووبارەی بکەرەوە تا وشک دەبێت.","ڕووەکە بۆ خوێ بپشکنە و ڕووبەری داپۆشراو هەڵبسەنگێنە."],
+ cl:"ڕێژەی ڕووبەری داپۆشراو → پۆل: هیچ 0 · کەم < 10% · مامناوەند 10–50% · زۆر > 50% · زۆر خراپ: لەگەڵ داڕزان.",
+ rs:"بۆ ڕووکار هیچ یان کەم پەسەندە. زۆر و زۆر خراپ ڕووکار تێکدەدات و دەکرێت زیان بە بریکەکە بگەیەنێت.",
+ tp:"ئاوی پاک بەکاربهێنە؛ ژوورەکە وشک و هەوادار بێت؛ بریکەکان لە یەکتر دوور بهێڵەرەوە.",calc:"effl"},
+{ap:"ڕووی تەخت، مەتری پێوان، پێوەری ورد.",
+ st:["20 بریک بە هەڵکەوت هەڵبژێرە.","بە ڕیز بە درێژییان دایانبنێ و بیپێوە؛ بۆ پانی و بەرزیش دووبارە بکەرەوە.","بە 20 دابەشی بکە بۆ ناوەند."],
+ cl:"ناوەندی قەبارە = کۆ ÷ 20؛ جیاوازی لە ناوی بە %.",
+ rs:"ڕێگەپێدراو ≈ ±3% لە درێژیدا. جیاوازی زۆر دەبێتە هۆی بەستنی ناهاوتا و مۆرتەری زیاتر.",
+ tp:"بریکەکان بە توندی لە یەکتر بنێ بێ بۆشایی."},
+{ap:"دوو بریک، شوێنێکی ئارام.",
+ st:["بریکێک بە دەستێک بگرە.","بریکی دووەم بە ئارامی بدە بەسەریدا.","گوێ لە دەنگەکە بگرە."],
+ cl:"تاقیکردنەوەیەکی چۆنایەتییە.",
+ rs:"دەنگی ڕوون وەک کانزا → باش سووتاو و ساغ. دەنگی کپ → کەم سووتاو یان تەقیو.",
+ tp:"تەنها پشکنینێکی خێرای شوێنی کارە — جێگرەوەی تاقیکردنەوەی گوشار و هەڵمژین نییە."},
+{ap:"نینۆک یان چەقۆ، چەکوش.",
+ st:["ڕووی بریکەکە بە نینۆک خەت بدە.","بریکێک بشکێنە و ڕووی شکاوەکە ببینە.","شێوە، ڕەنگ و بوونی گلۆری ئاهەک بپشکنە."],
+ cl:"تاقیکردنەوەیەکی چۆنایەتییە.",
+ rs:"بریکی باش بەرگەی خەت دەگرێت و ڕووی شکاوی چڕ و یەکسانە. گلۆری ئاهەک لە کاتی تەڕبوون دەتەقێتەوە.",
+ tp:"زەڕەی ئاهەک لە قوڕدا دوای تەڕبوون «دەرپەڕین» دروست دەکات — ئەو بریکانە ڕەت بکەرەوە."}],
+block:[
+{ap:"ئامێری گوشار، سەرپۆشی گەچ-سیمێنت، پێوەری ورد، تەرازوو.",
+ st:["3 بلۆک بگرە و قەبارەکانیان بپێوە بۆ ڕووبەری گشتی.","ڕووەکانی بە سەرپۆش تەخت بکە.","بلۆکەکە کێش بکە و ڕووبەری پوخت لە قەبارە و چڕی بژمێرە.","بار بە خێراییەکی جێگیر (≈ 1 N/mm²/min) بدە تا دەشکێت."],
+ cl:"fc(پوخت) = P ÷ A_پوخت · fc(گشتی) = P ÷ A_گشتی (A_پوخت = 0.5–0.65 × A_گشتی بۆ بلۆکی بۆش).",
+ rs:"بارهەڵگر: ناوەند ≥ 13.1 MPa (پوخت). نەبارهەڵگر: ناوەند ≥ 4.1 MPa (گشتی). ئەنجامی بلۆکی وشک کەمترە.",
+ tp:"ڕووەکان تەخت و هاوتا بکە؛ بلۆکی زۆر تەڕ یان زۆر وشک تاقی مەکەرەوە مەگەر ستانداردەکە بیخوازێت.",calc:"comp"},
+{ap:"فڕن، حەوزی ئاو، تەرازوو، سەبەتەی ڕیسی.",
+ st:["بلۆکەکە لە ژێر ئاودا کێش بکە (Wi) و کێشی تێرئاوی ڕووی وشک (Ws).","لە 100–115°C وشک بکەرەوە تا کێش جێگیر دەبێت (Wd).","هەڵمژینەکە بژمێرە."],
+ cl:"Abs (kg/m³) = (Ws − Wd) ÷ (Ws − Wi) × 1000.",
+ rs:"ئاسایی ≤ 208 kg/m³ · مامناوەند ≤ 240 · سووک ≤ 288. هەڵمژینی زۆر بەردەوامی کەم دەکات.",
+ tp:"تەرازووی جێگیر و هەمان گەرمی وشککردن بەکاربهێنە.",calc:"absorb"},
+{ap:"تەرازوو، خەتکێش، حەوزی ئاو.",
+ st:["قەبارەکان بپێوە و قەبارە بژمێرە (یان لە ئاودا کێش بکە).","یەکە وشکەکە کێش بکە.","چڕی بژمێرە."],
+ cl:"ρ = M ÷ V (kg/m³).",
+ rs:"≥ 2000 ئاسایی · 1680–2000 مامناوەند · < 1680 سووک.",
+ tp:"بۆ پۆلێنکردن کێشی وشک بەکاربهێنە.",calc:"density"},
+{ap:"پێوەری ورد (0.1 mm)، خەتکێشی پۆڵا، مێزی تەخت.",
+ st:["درێژی، پانی و بەرزی لە سێ شوێن بپێوە.","بەراوردی بکە بە قەبارەی ناو."],
+ cl:"جیاوازی (mm) = پێوراو − ناو.",
+ rs:"ڕێگەپێدراو ±3 mm. جیاوازی زیاتر دیواری ناڕێک دروست دەکات.",
+ tp:"لێوارە ناتەخت و تیژەکان مەپێوە."},
+{ap:"پێوەری درێژی، فڕنی وشککردن، ژووری شێدار.",
+ st:["بلۆکەکە تێر ئاو بکە و درێژییەکەی بپێوە.","لە 50°C پاشان 105°C وشک بکەرەوە تا کێش جێگیر دەبێت.","دووبارە درێژییەکەی بپێوە."],
+ cl:"کورتبوونەوە (%) = (L_تەڕ − L_وشک) ÷ L_وشک × 100.",
+ rs:"≤ 0.065%. کورتبوونەوەی زۆر تەقینی دیوار و لاوازبوونی لکان دەدات.",
+ tp:"هەمیشە لە هەمان شوێن و هەمان گەرمی بپێوە."},
+{ap:"کورەی ئاگر، گەرمیپێوەر، ئامێری ڕەوتی گەرمی (بەپێی پێویست).",
+ st:["دیوارێکی بچووک لە بلۆکەکان دروست بکە.","لایەکی بخە ژێر چەمکی ئاگری ستاندارد و گەرمی لایەکەی تر تۆمار بکە.","بۆ تاقیکردنەوەی گەرمی، λ بە ئامێری ڕەوتی گەرمی بدۆزەرەوە."],
+ cl:"بەرگری ئاگر = ماوە (min) پێش گەیشتن بە سنوور؛ U = λ ÷ ئەستووری.",
+ rs:"پلەی ئاگری بەرزتر باشترە. λ کەمتر = جیاکەرەوەی باشتر.",
+ tp:"تەنها لە تاقیگەی تایبەت ئەنجام دەدرێت."}],
+gypsum:[
+{ap:"دەرزی ڤیکات یان گیلمۆر، قاپی تێکەڵکردن، کەوچک، کاتژمێری وەستان، تەرازوو.",
+ st:["گیپس و ئاو بە ڕێژەی ستاندارد تێکەڵ بکە و کاتژمێر دەست پێبکە.","قاڵبەکە پڕ بکە و تەخت بکە.","دەرزییەکە بە ڕێکی دابەزێنە؛ دەستپێک = دەرزی بە تەواوی ناچێتە خوارەوە.","کۆتایی = دەرزی هیچ شوێنەوارێک جێناهێڵێت."],
+ cl:"کات لە یەکەم پەیوەندی بە ئاو (min).",
+ rs:"دەستپێک 8–25 min و کۆتایی ≤ 60 min بۆ گەچی ئاسایی. درەنگخەر دەتوانێت زیادی بکات.",
+ tp:"دوای دەستپێکردنی خەستبوون دووبارە تێکەڵی مەکە؛ ئاوی پاکی 20°C بەکاربهێنە."},
+{ap:"بازنەی ڕژان یان گۆڕەی ڤیکات، پارچە شووشە، تەرازوو.",
+ st:["گیپس بە هێواشی بخە ناو بڕێکی دیاریکراوی ئاو.","تێکەڵی بکە و بازنەی ڕژان پڕ بکە؛ بەرزی بکەرەوە و بڵاوبوونەوەکە بپێوە.","بە ئاوی جیاواز دووبارە بکەرەوە بۆ گەیشتن بە بڵاوبوونەوەی ستاندارد (بۆ نموونە 180 mm)."],
+ cl:"شلی = کێشی ئاو ÷ کێشی گیپس × 100.",
+ rs:"60–80% بۆ گەچی پاریس. ئاوی زیاتر = بەهێزی کەمتر و کونکونیی زیاتر.",
+ tp:"هەمیشە گیپس بخە ناو ئاو نەک ئاو بخە سەر گیپس بۆ ئەوەی گلۆر دروست نەبێت."},
+{ap:"قاڵبی کوتێی 50 mm، فڕنی 40°C، ئامێری گوشار.",
+ st:["کوتێ لە شلی ستاندارد دروست بکە و دوای توندبوون قاڵبەکە لابە.","لە 40°C وشک بکەرەوە تا کێش جێگیر دەبێت.","بە خێراییەکی جێگیری بار بیشکێنە."],
+ cl:"fc = P ÷ A (MPa).",
+ rs:"گەچی پوخت ≥ 6.9 MPa (1000 psi). هەمیشە بەهێزی وشک بەراورد بکە نەک تەڕ.",
+ tp:"گەرمی وشککردنی بەرزتر گیپس ئاو لەدەست دەدات و ئەنجامی هەڵە دەدات.",calc:"comp"},
+{ap:"ئاخڵی 0.2 mm، فرچە، تەرازوو.",
+ st:["50 g لە نموونەی وشک کێش بکە.","بە ئاخڵەکەدا بیڕاژێنە تا هیچی تر نەڕوات.","ماوەکە کێش بکە."],
+ cl:"ماوە (%) = کێشی ماوە ÷ نموونە × 100.",
+ rs:"ماوە ≤ 5–10%. ماوەی زۆر ڕووی زبر جێدەهێڵێت.",
+ tp:"ئاو بەکار مەهێنە و گلۆر بوون ڕێگری لێبکە."},
+{ap:"فڕن یان کورە (200°C)، قاپی تواندنەوە، وشککەرەوە، تەرازووی شیکاری.",
+ st:["1 g لە نموونە کێش بکە (m₁).","لە 200–230°C گەرم بکە تا کێش جێگیر دەبێت (m₂).","لە وشککەرەوەدا ساردی بکەرەوە و کێشی بکە."],
+ cl:"ئاوی تێکەڵ (%) = (m₁ − m₂) ÷ m₁ × 100؛ ڕێژەی گیپس = ئاو ÷ 20.93 × 100.",
+ rs:"گیپسی پاک ≈ 20.9% ئاو. ئاوی کەمتر واتە پیسی یان ئاو لەدەستدانی بەشێک.",
+ tp:"لە 230°C زیاتر گەرمی مەکە چونکە ئەنهیدریت دروست دەبێت و ئاوی تریش لەدەست دەچێت."},
+{ap:"ئامێری چەمانەوەی سێ خاڵ، پێوەری بار، حەوزی ئاو، تەرازوو.",
+ st:["لە تەختەکە نموونەی 300 × 400 mm ببڕە.","لەسەر دوو شیش دایبنێ (نێوان 350 mm) و بار لە ناوەڕاست بدە تا دەشکێت.","بۆ هەڵمژین: نموونەی وشک کێش بکە، 2 کاتژمێر لە ئاودا بیخە، ڕووی وشک بکەرەوە و دووبارە کێشی بکە."],
+ cl:"هەڵمژین (%) = (Ws − Wd) ÷ Wd × 100.",
+ rs:"تەختەی بەرگەگری ئاو ≤ 5%؛ تەختەی ئاسایی زۆر زیاتر هەڵدەمژێت. باری شکان بەراورد بکە بە ستاندارد.",
+ tp:"هەمان ئاراستەی تەختە (بە درێژی / بە پانی) بەکاربهێنە.",calc:"absorb"}],
+lime:[
+{ap:"بیۆرێت، قاپ، تێزابی خوێی (HCl) ستاندارد 1 N، فینۆلفتالین، تەرازوو.",
+ st:["1–2 g ئاهەک کێش بکە و لە شلەی شەکر (ڕێگای شەکر) یان HCl ستاندارد بیتوێنەرەوە.","3 دڵۆپ فینۆلفتالین زیاد بکە.","بە HCl تایتەر بکە تا ڕەنگی پەمەیی نامێنێت.","بڕی HCl تۆمار بکە."],
+ cl:"CaO (%) = V × N × 28.04 ÷ (10 × m) — V بە ml، N ئاستی ئاسایی HCl، m کێشی نموونە بە g.",
+ rs:"CaO ≥ 90% = ئاهەکی بەرزکالسیۆم؛ نرخی کەمتر واتە پیسی (قوڕ، مەگنیسیا، کاربۆنات).",
+ tp:"شلەی شەکری تازە بەکاربهێنە؛ نموونەکە دابخە بۆ ئەوەی CO₂ هەڵنەمژێت."},
+{ap:"قاپی جیاکەرەوەی گەرمی، گەرمیپێوەر، کاتژمێری وەستان، تەرازوو.",
+ st:["150 ml ئاوی 20°C بخەرە قاپەکە.","50 g ئاهەکی زیندوو زیاد بکە و بەردەوام بیهێنە و بیبە.","هەر 30 چرکە گەرمی تۆمار بکە تا بەرزترین خاڵ."],
+ cl:"t₆₀ = کاتی گەیشتن بە 60°C؛ ΔT = بەرزترین گەرمی − گەرمی سەرەتا.",
+ rs:"t₆₀ی کورت (≤ 10 min) = ئاهەکی زۆر چالاک (کەم سووتاو). t₆₀ی درێژ = زۆر سووتاو و هێواش.",
+ tp:"قاپەکە هەمیشە جیا بکەرەوە و چاویلکە بەکاربهێنە — کاردانەوەکە توندە."},
+{ap:"ئاخڵەکانی 90 µm و 200 µm، کەلوپەلی شتن، تەرازوو، فڕن.",
+ st:["100 g ئاهەکی وشک کێش بکە.","بە ئاو بیشۆرە بەسەر ئاخڵەکاندا.","ماوەکە وشک بکەرەوە و کێشی بکە."],
+ cl:"ماوە (%) = کێشی ماوە ÷ کێشی نموونە × 100.",
+ rs:"ماوە (90 µm) ≤ 7%. ئاهەکی درشتتر هێواش کاردانەوە دەکات و نەرمی کەم دەکات.",
+ tp:"بە ئارامی بیشۆرە بۆ ئەوەی دانەکان بە زۆر نەچنە خوارەوە."},
+{ap:"ئۆتۆکلێڤ یان حەوزی ئاوی کوڵاو، قاڵب، پەستەی ئاهەک، خەتکێش.",
+ st:["پەستەی ستاندارد دروست بکە و پارچەیەک 100 mm × 10 mm شێوە بکە.","24 کاتژمێر لە ژووری شێدار ئاوی بدە.","3 کاتژمێر بیکوڵێنە یان لە ئۆتۆکلێڤ دایبنێ.","بۆ درز، دەرپەڕین یان شێواندن بپشکنە."],
+ cl:"هەڵسەنگاندنی بینراو و فراوانبوون (mm).",
+ rs:"بێ درز / فراوانبوون ≤ 2 mm = جێگیر. دەرپەڕین واتە زەڕەی ئاهەکی ئاو نەگرتوو هەیە.",
+ tp:"ساردکردنەوەی هێواشی پارچەکە پێویستە بۆ ڕێگری لە درزی گەرمی."},
+{ap:"ئامێری ڤیکات، گۆڕەی نەرمی، کەلوپەلی تێکەڵکردن.",
+ st:["پەستە بە شلی ئاسایی ئامادە بکە.","کاتی توندبوون وەک سیمێنت تاقی بکەرەوە.","بۆ نەرمی، هێزی پێویست بۆ شێواندنی پەستەکە بپێوە."],
+ cl:"کاتی توندبوون (min یان h)؛ ژمارەی نەرمی.",
+ rs:"ئاهەکی ئاوی: دەستپێک ≥ 1 کاتژمێر و کۆتایی ≤ 15 کاتژمێر. نەرمی زیاتر = لێدانی ئاسانتر.",
+ tp:"ڕێگە بدە پەستەکە بەپێی ستاندارد پێ بگات (≥ 16 کاتژمێر)."},
+{ap:"تێکەڵکەری مۆرتەر، قاڵبی 40×40×160 mm، ژووری ئاودانی شێدار، ئامێری گوشار.",
+ st:["ئاهەک : لم 1 : 3 لەگەڵ ئاو تێکەڵ بکە تا ڕژانی داواکراو.","شەتەک دروست بکە و 2–5 ڕۆژ لە قاڵبدا لە شێدا بهێڵەرەوە تا بەهێز دەبێت.","قاڵبەکە لابە و لە 20°C و شێی ≥ 90% ئاوی بدە (کاربۆنبوون لە هەوادا).","لە 28 و 90 ڕۆژ تاقی بکەرەوە."],
+ cl:"fc = P ÷ A (MPa).",
+ rs:"پۆلی 2: 2–7 MPa · پۆلی 3.5: 3.5–10 · پۆلی 5: 5–15 MPa لە 28 ڕۆژ. ئاهەک بە کاربۆنبوون هێواش بەهێز دەبێت.",
+ tp:"ماوەیەکی درێژ شێ بهێڵەرەوە؛ ئاودانی وشکی زۆر کاردانەوە دەوەستێنێت.",calc:"comp"},
+{ap:"فینۆلفتالینی 1% لە ئەتانۆڵ، شووشەی پژاندن، خەتکێش.",
+ st:["نموونەی مۆرتەر بشکێنە تا ڕووێکی تازە دەردەکەوێت.","دەستبەجێ شلەی فینۆلفتالین بپژێنە سەری.","قووڵی ناوچەی بێ ڕەنگ لە ڕووەوە بپێوە."],
+ cl:"قووڵی کاربۆنبوون (mm) = قووڵی ناوچەی بێ ڕەنگ.",
+ rs:"پەمەیی = ئاڵکالی، هێشتا کاربۆن نەبووە. بێ ڕەنگ = کاربۆن بووە. قووڵییەکە نیشانی دەدات تا کوێ ڕەق بووە.",
+ tp:"دەستبەجێ دوای شکاندن ئەنجامی بدە چونکە ڕووی تازە لە چەند خولەکدا کاربۆن دەبێت."}],
+steel:[
+{ap:"ئامێری گشتیی کێشان (UTM)، پێوەری درێژبوونەوە، پێوەری ورد، نیشانکەری درێژی پێوان، تەرازوو.",
+ st:["نموونەیەک (≥ 500 mm) ببڕە و درێژی پێوان نیشانە بکە (5d یان 200 mm).","کێشی بکە و درێژی بپێوە بۆ ڕووبەری ڕاستەقینە.","لە ئامێرەکەدا بیبەستە و بە خێراییەکی جێگیر ڕایبکێشە تا دەپسێت.","باری ڕاکشان (Py)، زۆرترین بار (Pu) و درێژی کۆتایی Lf تۆمار بکە دوای بەیەکەوەنانی دوو پارچەکە."],
+ cl:"fy = Py ÷ A · fu = Pu ÷ A · درێژبوونەوە = (Lf − L0) ÷ L0 × 100 · ڕێژەی fu/fy.",
+ rs:"پلەی 60: fy ≥ 420، fu ≥ 620 MPa، درێژبوونەوە ≥ 9–14%. fu/fy ≥ 1.08 نەرمی باش نیشان دەدات. پسان لە دەرەوەی درێژی پێوان لەوانەیە پێویستی بە دووبارە هەبێت.",
+ tp:"ڕێکی گرتنەکان گرنگە؛ بۆ شیشی پەراسوودار ڕووبەری ڕاستەقینە لە کێشەوە بەکاربهێنە نەک ناوی.",calc:"tensile"},
+{ap:"ئامێری کێشان، پێوەری درێژبوونەوەی بە وردی بەرز، تۆمارکەری داتا.",
+ st:["پێوەری درێژبوونەوە لەسەر درێژی پێوان دابنێ.","بە نەرمی لە ناوچەی لاستیکیدا بار بدە (تا ≈ 50% fy).","جووتی گوشار و گۆڕانی شێوە تۆمار بکە.","هێڵێک بە بەشی ڕاستدا بکێشە بۆ E."],
+ cl:"σ = F ÷ A · ε = ΔL ÷ L₀ · E = σ ÷ ε (GPa).",
+ rs:"E ≈ 200 GPa بۆ پۆڵا. نرخی زۆر جیاواز واتە خلیسکان یان هەڵەی خوێندنەوە.",
+ tp:"پێش خاڵی ڕاکشان پێوەری درێژبوونەوە لابەرە بۆ ئەوەی زیانی نەگات.",calc:"stressE"},
+{ap:"ئامێری چەماندن بە ئاسنی گەورە، قاڵبی چەماندن.",
+ st:["شیشێک و تیرەی ئاسنەکە هەڵبژێرە (بۆ نموونە 4d).","شیشەکە 180° بە دەوری ئاسنەکەدا بچەمێنەوە بە خێرایی هێواش.","بۆ دووبارە چەماندن، 30 خولەک لە 100°C بیهێڵەرەوە و 20° بگەڕێنەوە.","ڕووی دەرەوەی چەمانەوەکە بە گەورەکەرەوە بپشکنە."],
+ cl:"پەسەند / ڕەتکراو (بێ درز).",
+ rs:"نەبوونی درزی بینراو واتە نەرمی تەواو و کوالیتی پۆڵای باش.",
+ tp:"قەبارەی ئاسنەکە ڕاست بێت؛ چەماندنی خێرا درز دروست دەکات."},
+{ap:"تەرازوو (0.1 g)، خەتکێشی پۆڵا، بڕەر.",
+ st:["نموونەیەک (≥ 0.5 m) بە دوو سەری ڕاست ببڕە.","درێژییەکەی بە وردی بپێوە.","کێشی بکە و کێشی بۆ هەر مەترێک بژمێرە."],
+ cl:"m = کێش ÷ درێژی (kg/m)؛ تیۆری = d² ÷ 162.2؛ % = پێوراو ÷ تیۆری × 100.",
+ rs:"دەبێت ≥ 94% ی ناو بێت (ASTM A615). شیشی کەم کێش ڕووبەری کەمتر لە دیزاین هەیە.",
+ tp:"پێش کێشکردن ژەنگ و پێستی کارخانە لابەرە.",calc:"rebarW"},
+{ap:"سپێکترۆمەتەری تیشکدان یان تاقیگەی شیکاری کیمیایی.",
+ st:["نموونەیەکی تەخت و پاک ئامادە بکە.","بۆ C, Mn, Si, S, P و هەد شیکاری بکە.","کاربۆنی هاوتا بژمێرە."],
+ cl:"CE = C + Mn/6 + (Cr + Mo + V)/5 + (Ni + Cu)/15.",
+ rs:"CE ≤ 0.50–0.55 بە جۆشدەر دادەنرێت. S و P ی بەرز پۆڵا ڕەق و شکاو دەکات.",
+ tp:"پێستی ڕوو دەبێت ساوان بکرێت."},
+{ap:"پێوەری ورد، پێوەری پەراسوو، پڕۆجێکتەری پڕۆفایل.",
+ st:["بەرزی پەراسوو لە چارەکەکان و ناوەڕاست بپێوە.","دووری و پانی پەراسوو بپێوە.","ڕووبەری پەراسووی گونجاو بژمێرە."],
+ cl:"fR = (ڕووبەری پەراسووی گونجاو).",
+ rs:"fR ≥ 0.056 بۆ d ≤ 12 mm لە B500B. fR زیاتر = لکانی بەهێزتر لەگەڵ کۆنکریت.",
+ tp:"چەند پەراسوویەک بپێوە و ناوەند بگرە."}],
+glass:[
+{ap:"چوارچێوەی چەمانەوەی چوار خاڵ یان دوو بازنەی هاوتەریب، پێوەری بار، پێوەری ورد.",
+ st:["ئەستووری و پانی نموونە بپێوە.","دایبنێ و بار بە خێراییەکی جێگیری گوشار (2 MPa/s) بدە.","باری لە کاتی شکان تۆمار بکە."],
+ cl:"σ = 3F(L − L_i) ÷ (2 b d²) بۆ چەمانەوەی چوار خاڵ (MPa).",
+ rs:"ئاسایی ≈ 40 MPa · نیمچە تەمپەرد ≈ 70 · تەمپەرد ≥ 120. لێوار و خەشی ڕوو کەمی دەکەنەوە.",
+ tp:"بەلایەنی کەمەوە 10 نموونە تاقی بکەرەوە چونکە بەهێزی شووشە زۆر جیاوازە.",calc:"flex"},
+{ap:"چەکوش / سەری تیژ، فیلمی پلاستیک، کەلوپەلی 50×50 mm.",
+ st:["فیلمێک بخەرە سەر نموونەکە بۆ ڕاگرتنی پارچەکان.","لە 13 mm ی لێوارەوە بە سەری تیژ بیشکێنە.","3 خولەک چاوەڕێ بکە؛ ئەو ناوچەیە هەڵبژێرە کە پارچەکانی دڕشتترن.","پارچەکان لە 50×50 mm بژمێرە."],
+ cl:"ژمارەی پارچەکان لە ناوچەی 50×50 mm.",
+ rs:"≥ 40 → تەمپەردی تەواو (EN 12150). کەمتر → تەمپەردی کەم.",
+ tp:"چاویلکەی پاراستن بەکاربهێنە و پارچەکان لەگەڵ خۆت بهێڵەرەوە."},
+{ap:"پۆلارمیتەر (ڕووناکی پەرش)، ئامێری گوشاری ڕوو.",
+ st:["ڕووی شووشە پاک بکەرەوە.","ئامێرەکە لە چەند شوێن دابنێ.","ژمارەی هێڵە ڕووناکییەکان بخوێنەوە و گوشار بژمێرە."],
+ cl:"σ_ڕوو (MPa) لە ئامێرەکەوە.",
+ rs:"تەمپەردی تەواو ≥ 69 MPa؛ نیمچە تەمپەرد 24–52 MPa.",
+ tp:"ئامێرەکە بە ڕاستی بەرامبەر لای قەڵەی ڕاست بکەرەوە."},
+{ap:"ڕەنگپێوانی بە گۆی تێکەڵکەر.",
+ st:["بە سەرچاوە ڕێکی بخە.","نموونەکە لە 300–2500 nm سکان بکە.","تێپەڕینی ڕووناکی و تیشکی خۆر بژمێرە."],
+ cl:"T_v و g لە سپێکترەمەوە.",
+ rs:"ڕوونی 6 mm ≈ 88–90% تێپەڕینی ڕووناکی. داپۆشەرەکان گەرمی خۆر کەم دەکەنەوە.",
+ tp:"نموونەکە پاک و تەخت و بێ فیلم بێت."},
+{ap:"پەندولی دوو تایە، چوارچێوە، پێوەری بەرزی کەوتن.",
+ st:["شووشەکە لە چوارچێوەدا ببەستە.","پەندولەکە لە 190، 450 و 1200 mm بەرەڵا بکە.","ببینە ئایا شووشەکە دەشکێت و چۆن."],
+ cl:"پۆل = 3(B)3، 2(B)2، 1(B)1 بەپێی بەرزترین کەوتنی ڕەتبووە.",
+ rs:"پۆلی 1 بەرزترین پاراستنە. شکان دەبێت پارچەی بچووکی سەلامەت دروست بکات.",
+ tp:"بۆ هەر کەوتنێک شووشەی نوێ بەکاربهێنە."},
+{ap:"مایکرۆمەتەر، خەتکێشی پۆڵا.",
+ st:["ئەستووری لە چوار ناوەڕاستی لێوارەکان بپێوە.","درێژی و پانی بپێوە.","بەراوردی بکە بە ناو."],
+ cl:"جیاوازی = پێوراو − ناو.",
+ rs:"شووشەی 6 mm: ئەستووری ±0.2 mm.",
+ tp:"لە قۆژبنەی شکاو دوور بپێوە."},
+{ap:"فڕن، حەوزی ئاوی سارد، گەرمیپێوەر.",
+ st:["نموونەکان بگەیەنە گەرمی تاقیکردنەوە.","دەیانخەرە ناو ئاوی 20°C.","بە ΔT ی بەرزتر دووبارە بکەرەوە بۆ دۆزینەوەی خاڵی شکان."],
+ cl:"ΔT (°C) = گەرمی فڕن − گەرمی ئاو.",
+ rs:"تەمپەرد نزیکەی 200°C بەرگە دەگرێت. ئاسایی ≈ 40°C.",
+ tp:"پاراستن بەکاربهێنە؛ شووشە دەتوانێت بتەقێتەوە."}],
+timber:[
+{ap:"فڕنی وشککردن 103 ± 2°C، تەرازووی 0.01 g، ئامێری شێ، وشککەرەوە.",
+ st:["پارچەیەک 25 mm لە دوور لە سەرەکانەوە ببڕە و دەستبەجێ کێشی بکە (Mw).","لە فڕندا وشکی بکەرەوە تا کێش نەگۆڕێت (Md).","پێش کێشکردن لە وشککەرەوەدا ساردی بکەرەوە.","یان بە ئامێری شێی دەرزیدار بیپێوە."],
+ cl:"شێ (%) = (Mw − Md) ÷ Md × 100.",
+ rs:"بیناسازی ≤ 19% · ناوەوە 8–12%. لە سەرووی خاڵی تێربوونی دەزووەکان (≈ 28%) دار پڕە لە ئاوی ئازاد.",
+ tp:"نموونە لە دوور لە سەرەکانەوە بگرە و بە خێرایی کێشی بکە؛ ئامێری شێ پێویستی بە ڕاستکردنەوەی گەرمی و جۆری دار هەیە.",calc:"moist"},
+{ap:"تەرازوو، پێوەری ورد یان قاپی گۆڕینی ئاو، فڕن.",
+ st:["قەبارەی پارچەیەکی بچووک (20×20×20 mm) بپێوە و کێشی بکە.","قەبارە بژمێرە یان بە ئاو بیپێوە.","ڕێژەی شێیەکەی کە پێی پێوراوە بنووسە."],
+ cl:"ρ = M ÷ V (kg/m³)؛ کێشی تایبەتی = ρ ÷ 1000.",
+ rs:"دارە نەرم ≈ 350–600 · دارە ڕەق ≈ 600–1000 kg/m³. چڕی زیاتر زۆرجار بەهێزی زیاتر.",
+ tp:"هەمیشە ڕێژەی شێ بنووسە؛ چڕی زۆر پەیوەندی پێوەیە.",calc:"density"},
+{ap:"ئامێری کێشان، چوارچێوەی چەمانەوە، پێوەری لار بوون.",
+ st:["نموونەیەکی 50×50×760 mm بێ گرێ ئامادە بکە.","لەسەر دوو پشتیوان (700 mm) دایبنێ و بار لە ناوەڕاست بدە بە خێراییەکی جێگیر.","بار و لار بوون تۆمار بکە تا شکان."],
+ cl:"MOR = 3PL ÷ (2bd²) · MOE = PL³ ÷ (4bd³Δ).",
+ rs:"MOR ≈ 30–100 MPa، MOE ≈ 8–14 GPa. گرێ، لار بوونی دەزوو و شێی زۆر نرخەکان کەم دەکەنەوە.",
+ tp:"بار لەسەر ڕووی بازنەیی بدە؛ بۆ شێی 12% ڕاستی بکەرەوە.",calc:"flex"},
+{ap:"ئامێری کێشان، بلۆکی گۆیی.",
+ st:["بلۆکێکی 50×50×200 mm ئامادە بکە.","بە درێژی دەزووەکان بار بدە بە خێراییەکی جێگیر.","زۆرترین بار تۆمار بکە."],
+ cl:"σ = P ÷ A (MPa).",
+ rs:"≈ 20–60 MPa. بەهێزی بە زیادبوونی شێ بە خێرایی کەم دەبێتەوە.",
+ tp:"نموونەکە ڕاست و بە هاوتایی دەزووەکان بڕدرابێت."},
+{ap:"ئامرازی بڕین، ئامێری کێشان.",
+ st:["بلۆکێکی بڕین 50 × 50 × 63 mm ئامادە بکە.","لە ئامرازەکەدا دایبنێ.","بار بدە تا بلۆکەکە بە درێژی دەزووەکان دەبڕێت."],
+ cl:"τ = P ÷ (ڕووبەری بڕین).",
+ rs:"≈ 5–12 MPa. نرخی کەم واتە دار لەتبوو یان تەقیوە.",
+ tp:"بلۆکی بێ درز بەکاربهێنە."},
+{ap:"ئامێری جانکا بە گۆی پۆڵای 11.28 mm.",
+ st:["گۆیەکە بە خێراییەکی جێگیر بچەقێنە ناو ڕووی دار.","کاتێک نیوەی گۆیەکە دەچێتە ناو بوەستە.","بارەکە تۆمار بکە."],
+ cl:"ڕەقی = بار بە kN (یان lbf).",
+ rs:"کاژ ≈ 3 kN · بەڕوو ≈ 5–6 kN. بۆ عەرز باشە کاتێک بەرزە.",
+ tp:"بەلایەنی کەمەوە 6 شوێن لەسەر ڕووی بازنەیی و تیرەیی تاقی بکەرەوە."},
+{ap:"پێوەری ورد، فڕن، تەرازوو.",
+ st:["قەبارەی تەڕ لە سێ ئاراستە بپێوە.","نموونەکە وشک بکەرەوە تا کێش جێگیر دەبێت و دووبارە بیپێوە.","بۆ بەرگری لە پووکانەوە تاقیکردنەوەی کەوایی (EN 350) ئەنجام بدە ئەگەر پێویست بوو."],
+ cl:"کورتبوونەوە (%) = (D_تەڕ − D_وشک) ÷ D_تەڕ × 100.",
+ rs:"بازنەیی 6–12% · تیرەیی 3–6% · درێژی < 0.5%. کورتبوونەوەی ناهاوتا دەبێتە هۆی چەماندنەوە.",
+ tp:"خاڵەکانی پێوان نیشانە بکە بۆ ئەوەی هەمان شوێن بخوێنرێتەوە."}],
+aggregate:[
+{ap:"کۆمەڵە ئاخڵ (4.75، 2.36، 1.18، 0.6، 0.3، 0.15 mm)، تەشت، ڕاژەنەری میکانیکی، تەرازوو، فڕن.",
+ st:["500–1000 g لمی وشک کێش بکە.","ئاخڵەکان لەسەر یەک دابنێ، گەورەترین لە سەرەوە و تەشت لە خوارەوە.","10 خولەک بیڕاژێنە.","کێشی ماوە لەسەر هەر ئاخڵێک بکە.","ڕێژەی ماوە، ڕێژەی کۆبووەوە و ژمارەی وردی بژمێرە."],
+ cl:"FM = کۆی ڕێژەی کۆبووەوەی ماوە ÷ 100. کۆی کێشەکان دەبێت لە 0.3% ی کێشی سەرەتا نزیک بێت.",
+ rs:"FM 2.3–3.1 بۆ لمی کۆنکریت. هێڵکاری پۆلێنکردن بەراورد بکە بە سنوورەکان (ناوچەی I–IV).",
+ tp:"ئاخڵەکان زۆر پڕ مەکە؛ دانە گیرکراوەکان لە تۆڕەکە پاک بکەرەوە.",calc:"fm"},
+{ap:"پیکنۆمەتەر، قیفی SSD و کوتەر (ورد)، سەبەتەی ڕیسی (درشت)، تەرازوو، فڕن.",
+ st:["بەرد و لم 24 کاتژمێر لە ئاودا بخەرە و بیگەیەنە دۆخی تێرئاوی ڕووی وشک.","لە هەوادا کێش بکە (B) و لە ئاودا (C)؛ لە فڕندا وشکی بکەرەوە و کێشی بکە (A).","بۆ لمی ورد پیکنۆمەتەر بەکاربهێنە."],
+ cl:"SG(وشک) = A ÷ (B − C) · هەڵمژین = (B − A) ÷ A × 100.",
+ rs:"SG 2.6–2.7. هەڵمژین: درشت ≤ 2%. هەڵمژینی زۆر واتە دانەی کونکون و پێویستی ئاوی زیاتر لە تێکەڵە.",
+ tp:"دۆخی SSD دەبێت ڕاست بێت؛ چینی ئاوی بینراو لابەرە.",calc:"absorb"},
+{ap:"فڕن، تەرازوو، تەشت.",
+ st:["نموونەیەکی نوێنەر کێش بکە (Mw).","لە 110°C وشک بکەرەوە تا کێش جێگیر دەبێت (Md).","شێ بژمێرە."],
+ cl:"شێ (%) = (Mw − Md) ÷ Md × 100 — ئاوی تێکەڵە بەپێی ئەوە ڕاست بکەرەوە.",
+ rs:"شێی ڕوو ئاو زیاد دەکات، ئاوی هەڵمژراو نا. تێکەڵە ڕاست بکەرەوە.",
+ tp:"لە ڕۆژی دانانی کۆنکریت ئەنجامی بدە.",calc:"moist"},
+{ap:"تەپڵەکی لۆس ئەنجلس، 6–12 گۆی پۆڵا (بەپێی پۆلێن)، ئاخڵی 1.7 mm، تەرازوو.",
+ st:["5000 g بەرد بەپێی پۆلێنی دیاریکراو (A, B, C یان D) ببە.","لەگەڵ گۆی پۆڵاکان بیخە ناو تەپڵەکەکە.","500 خولان بە 30–33 rpm بسوڕێنە.","بە ئاخڵی 1.7 mm بیڕاژێنە و ماوەکە کێش بکە."],
+ cl:"زیان (%) = (کێشی سەرەتا − ماوە) ÷ کێشی سەرەتا × 100.",
+ rs:"≤ 40% بۆ کۆنکریت، ≤ 30% بۆ ڕووی ڕێگا. زیانی کەمتر = بەردی ڕەقتر.",
+ tp:"ژمارەی ڕاستی گۆی پۆڵا بۆ هەر پۆلێنێک بەکاربهێنە."},
+{ap:"ستوونەی پۆڵا (150 mm)، گۆڕە، ئامێری گوشار، ئاخڵی 2.36 mm.",
+ st:["بەردی 10–14 mm بە سێ چین پڕ بکە.","بە 40 kN/min تا 400 kN گوشار بدە.","شکێنراوەکە بە ئاخڵی 2.36 mm بیڕاژێنە."],
+ cl:"ACV (%) = تێپەڕیو لە 2.36 mm ÷ کێشی گشتی × 100.",
+ rs:"≤ 30% بۆ ڕووی ڕێگا و ≤ 45% بۆ کۆنکریت.",
+ tp:"نموونەی وشک بەکاربهێنە و هەمان شێوازی پڕکردن بەکاربهێنە."},
+{ap:"ئامێری لێدان بە چەکوشی 14 kg، قاپ، ئاخڵی 2.36 mm.",
+ st:["قاپەکە بە بەردی 10–14 mm بە 3 چین پڕ بکە.","چەکوشەکە 15 جار لە 380 mm بەرەڵا بکە.","بە ئاخڵی 2.36 mm بیڕاژێنە."],
+ cl:"AIV (%) = تێپەڕیو لە 2.36 mm ÷ کێشی گشتی × 100.",
+ rs:"≤ 30% (ڕووی ڕێگا)، ≤ 45% (کۆنکریت). بەرگری لە شۆک نیشان دەدات.",
+ tp:"دڵنیابە ئامێرەکە ئاسۆیییە."},
+{ap:"کۆمەڵە پێوەری ئەستووری، پێوەری درێژی، تەرازوو.",
+ st:["نموونەکە بە ئاخڵ بکە بە چەند بەش.","هەر دانەیەک بە کونی پێوەری ئەستووریدا تێپەڕێنە.","ئەوانەی دەچنە ناو (پان) کێش بکە.","بۆ درێژبوون هەمان کار بە پێوەری درێژی بکە."],
+ cl:"FI (%) = کێشی تێپەڕیو لە پێوەری ئەستووری ÷ کێشی گشتی × 100.",
+ rs:"FI ≤ 35% بۆ کۆنکریت. دانەی پان ئاسانی کارپێکردن و بەهێزی کەم دەکات.",
+ tp:"دانەکان بە زۆر مەخەرە ناو کونەکە."},
+{ap:"شلەی سۆدیۆم سەلفات، ئاخڵ، فڕن، قاپ.",
+ st:["نموونەکە 16–18 کاتژمێر لە شلەی تێرئاوی سۆدیۆم سەلفات بخەرە.","لە فڕندا وشکی بکەرەوە.","5 جار دووبارە بکەرەوە و بە ئاخڵی سەرەتا بیڕاژێنە."],
+ cl:"زیان (%) = (کێشی سەرەتا − کۆتایی) ÷ کێشی سەرەتا × 100.",
+ rs:"≤ 12% بۆ سۆدیۆم سەلفات. زیانی زۆر لاوازی لە بەرامبەر کەشوهەوا نیشان دەدات.",
+ tp:"گەرمی شلەکە جێگیر بهێڵەرەوە و بە باشی بشۆرە."},
+{ap:"قاپی ئەستوانەیی بە قەبارەی دیاریکراو، گۆڕەی کوتان، تەرازوو.",
+ st:["قاپی بەتاڵ کێش بکە.","بە سێ چین پڕی بکە، هەر چینێک بکوتە (چڕی کوتراو) یان بێ کوتان (شل).","سەرەوە تەخت بکە و کێشی بکە."],
+ cl:"چڕی کەڵەکە = (M₂ − M₁) ÷ V · بۆشایی (%) = (1 − کەڵەکە ÷ (SG × 1000)) × 100.",
+ rs:"1400–1700 kg/m³ بۆ بەرد و لمی ئاسایی. بۆشایی 30–45% بڕی پەستەی سیمێنت دیاری دەکات.",
+ tp:"بە ئارامی پڕی بکە و ڕووی هەرگیز مەگوشە.",calc:"density"}]
+};
+
+</script>
+<script>
+L.en.X={
+cement:[
+{ap:"Blaine air-permeability apparatus (cell, perforated disc, plunger, U-tube manometer), filter paper, balance (0.001 g), stopwatch, reference cement of known surface area.",
+ st:["Calibrate the apparatus with the reference cement and find the cell's bulk volume.","Weigh the sample: m = ρ × V × (1 − e), with porosity e = 0.500.","Place disc and filter paper in the cell, add the cement, and compact with the plunger.","Fit the cell to the manometer and draw the liquid up to the top mark.","Time the liquid as it falls from the second mark to the third mark.","Repeat on a fresh sample and take the average."],
+ cl:"S = S₀ × √t / √t₀ (same temperature and porosity) — S in cm²/g (or m²/kg). S₀, t₀ are the reference cement values.",
+ rs:"Higher S = finer cement: faster early strength gain but more heat, shrinkage and water demand. Normal OPC ≈ 3000–4000 cm²/g.",
+ tp:"Same compaction every time, constant temperature (±3°C), no air leaks at the joints, sample must be dry and free of lumps."},
+{ap:"Vicat apparatus with 10 mm plunger (300 g), paste mixer, conical mould, glass plate, balance, measuring cylinder.",
+ st:["Weigh 400 g cement (650 g for ASTM) and measure a trial amount of water (e.g. 28%).","Mix the paste for 3–5 minutes, starting the clock when water touches cement.","Fill the mould, strike off the excess and level the top.","Bring the plunger to the paste surface, release it and read the penetration after 30 seconds.","Repeat with different water contents until the plunger stops 5–7 mm above the base (IS) or penetrates 10 ± 1 mm (ASTM)."],
+ cl:"P (%) = (mass of water ÷ mass of cement) × 100.",
+ rs:"Typical P = 26–33%. A high value means high water demand (very fine or blended cement); a low value is unusual and should be re-checked.",
+ tp:"Finish the test within 5 minutes of the end of mixing. Keep the room at 27 ± 2°C and the paste away from drafts."},
+{ap:"Vicat apparatus with 1 mm needle (300 g) and annular attachment, mould, glass plate, humid cabinet, stopwatch.",
+ st:["Prepare paste with the normal-consistency water (IS: 0.85 P). Start the timer when water is added.","Fill the mould and keep it in a humid cabinet.","Lower the needle gently every 10 min (ASTM: 15 min); clean it after each drop.","Initial set: the needle stops 5 ± 0.5 mm above the base (IS) / penetrates 25 mm (ASTM).","Final set: the needle leaves an impression but the annular ring does not."],
+ cl:"Setting time = time from adding water to the reading (min).",
+ rs:"Initial ≥ 45 min and final ≤ 375 min (ASTM) or ≤ 600 min (IS). Very short initial time (flash set) means gypsum deficiency or hot / old cement.",
+ tp:"Avoid vibration, keep temperature and humidity steady, and use a clean, straight needle."},
+{ap:"Le Chatelier mould (split cylinder 30 mm × 30 mm with two indicator arms), glass plates, water bath with heater, ruler.",
+ st:["Mix paste with 0.78 P (IS) or normal-consistency water.","Place the mould on a glass plate, fill it and cover with another plate.","Store 24 h at ≥ 90% humidity, then measure the distance A between the indicator tips.","Submerge the mould and bring the water to boiling in 25–30 min; keep boiling for 3 hours.","Cool, take it out and measure the distance B."],
+ cl:"Expansion = B − A (mm).",
+ rs:"Expansion ≤ 10 mm → sound. Above 10 mm → unsound (free CaO). Le Chatelier detects free lime only; MgO needs the autoclave test (ASTM C151).",
+ tp:"Hold the mould closed while filling, never force the indicator arms, and use fresh water."},
+{ap:"Mortar mixer, standard graded sand, 50 mm cube moulds (or 40×40×160 prisms), flow table, tamper, curing tank at 23 ± 2°C, compression machine.",
+ st:["Mix 1 part cement : 2.75 parts standard sand with w/c = 0.485 (OPC).","Fill the moulds in two layers, tamping each layer.","Keep in a moist cabinet for 24 h, then demould and cure in water.","At 3, 7 and 28 days, take out three cubes, wipe the surface dry and crush at 900–1800 N/s.","Record the maximum load of each cube and average."],
+ cl:"fc = P / A, with A = 50 × 50 = 2500 mm². (Use the calculator.)",
+ rs:"Compare with the requirement (e.g. ≥ 42.5 MPa at 28 d for CEM 42.5). Results within ±10% of the mean are acceptable; discard an outlier.",
+ tp:"Same curing temperature, correct loading rate, level and clean machine platens, and cubes tested in saturated-surface-dry condition.",calc:"comp"},
+{ap:"Le Chatelier flask (250 ml), kerosene (never water), analytical balance, constant-temperature water bath, funnel.",
+ st:["Fill the flask with kerosene to the mark between 0 and 1 ml and record V₁.","Weigh 64 g of cement.","Add the cement in small portions without splashing; roll the flask to release air.","Record the new level V₂ after the flask returns to bath temperature."],
+ cl:"SG = m ÷ (V₂ − V₁) (m in g, volumes in ml).",
+ rs:"OPC ≈ 3.10–3.15. A lower value suggests blended, hydrated or contaminated (old) cement.",
+ tp:"Water must be completely excluded, temperature must be constant, and no cement should stick to the neck of the flask."}],
+concrete:[
+{ap:"Slump cone (300 mm high, 200 mm base, 100 mm top), 16 mm tamping rod, base plate, ruler.",
+ st:["Dampen the cone and plate and stand the cone on the plate, held down.","Fill in 3 layers of equal volume; rod each layer 25 times.","Strike off the top level and remove the cone vertically in 5–10 s.","Place the cone beside the sample and measure the drop of the highest point."],
+ cl:"Slump = height of cone − height of the settled concrete (mm). Type: true / shear / collapse.",
+ rs:"10–40 mm very low · 50–90 mm low–medium · 100–150 mm high · > 180 mm flowing. A shear or collapse slump means a harsh or too wet mix; repeat the test.",
+ tp:"Finish within 2.5 minutes, no vibration of the plate, cone lifted straight, and a fresh sample if shear slump occurs."},
+{ap:"Cube moulds 150 mm (or cylinders 150×300), tamping rod / vibrator, curing tank 20 ± 2°C, compression machine, capping materials for cylinders.",
+ st:["Fill moulds in 3 layers, compact each layer fully (rod or vibrator).","Cover and leave 24 ± 1 h, then demould and mark.","Cure in water at 20 ± 2°C until test age (7 and 28 d).","Remove, wipe the surface, and place the specimen centrally in the machine.","Apply load at 0.25 MPa/s (cube) until failure and record the peak load."],
+ cl:"fc = P ÷ A, where A = 150 × 150 = 22500 mm² (cube) or π d²/4 (cylinder). Cylinder ≈ 0.8 × cube.",
+ rs:"Compare the average of 3 specimens with the grade (e.g. C30 → ≥ 30 MPa cylinder / 37 MPa cube). Check the failure shape — a cone-shaped failure is satisfactory.",
+ tp:"Poor compaction, wrong curing and uneven platens cause low results. Never test dry-cured specimens and compare them with water-cured ones.",calc:"comp"},
+{ap:"150×300 mm cylinder, bearing strips (plywood), compression machine, calipers.",
+ st:["Measure length and diameter of the cylinder.","Mark the two opposite lines along the length.","Place it on its side with strips above and below, aligned with the lines.","Apply load at 0.7–1.4 MPa/min until it splits."],
+ cl:"fsp = 2P ÷ (π × L × D) (MPa, P in N).",
+ rs:"fsp ≈ 0.5–0.6 √f'c. Lower values mean weak paste–aggregate bond or micro-cracking.",
+ tp:"Align the strips exactly; discard if the specimen was not loaded along its diameter.",calc:"split"},
+{ap:"150×150×500 mm beam mould, flexure frame with rollers, load cell, caliper.",
+ st:["Cast and cure the beam in water for 28 days.","Test it while still wet, turned 90° on its side.","Support on rollers (span 450 mm) and load at the third points (or centre).","Increase load steadily (≈ 1 MPa/min) until the beam fails.","Note where the crack formed (middle third or outside)."],
+ cl:"Third-point: fb = P·L ÷ (b·d²). Centre-point: fb = 3P·L ÷ (2·b·d²).",
+ rs:"MR ≈ 0.62 √f'c. For pavements, design usually needs fb ≥ 4–5 MPa. Cracks outside the middle third need the other formula.",
+ tp:"Check the roller contact; twisted beams give low values.",calc:"flex"},
+{ap:"Type-B pressure air meter with a 7 L bowl, tamping rod, water, small mallet.",
+ st:["Calibrate the meter and fill the bowl in 3 layers, rodding each.","Tap the sides to close voids, strike off the top and clean the rim.","Clamp the cover, inject water through the petcocks to remove air.","Pump to the initial pressure, then press the lever and read the air %."],
+ cl:"Air content (%) = reading − aggregate correction factor.",
+ rs:"4–7% for frost-exposed concrete. Each 1% extra air lowers strength by about 5%.",
+ tp:"Aggregate correction factor must be determined first, and no air must be trapped under the cover."},
+{ap:"Schmidt rebound hammer, calibration anvil, abrasive stone.",
+ st:["Calibrate on the test anvil.","Choose a smooth surface (grind rough areas), avoid reinforcement and edges.","Hold the hammer perpendicular and press until the plunger releases.","Take 10 readings spaced at least 20 mm apart; discard outliers beyond ±6.","Correct for the angle if the hammer is not horizontal."],
+ cl:"R = average of valid readings → use the manufacturer's curve to estimate f'c (accuracy ±25%).",
+ rs:"R ≈ 20 weak · 30 fair · 40 good · 50+ very hard. Surface carbonation raises R; wetness lowers it.",
+ tp:"It only represents the near-surface layer; always calibrate with cores for strength predictions."},
+{ap:"UPV tester (transducers 54 kHz), coupling gel, calibration bar.",
+ st:["Check the zero with the reference bar.","Apply gel and press the transducers on opposite (direct) faces.","Read the transit time t and measure the path length L.","Repeat on a grid for a uniformity map."],
+ cl:"V = L ÷ t (km/s).",
+ rs:"> 4.5 excellent · 3.5–4.5 good · 3.0–3.5 doubtful · < 3.0 poor. Low V means voids, cracks or poor compaction.",
+ tp:"Avoid reinforcing bars along the path (they raise V); ensure good coupling."},
+{ap:"Drying oven, water tank, balance, wire basket.",
+ st:["Cut or core a specimen and dry it at 105°C to constant mass (Wd).","Immerse in water (24 h or until constant) and take out, wipe the surface (Ws).","Compute the absorption."],
+ cl:"Abs = (Ws − Wd) ÷ Wd × 100 (%).",
+ rs:"< 3% very durable · 3–5% good · > 6% porous / low quality.",
+ tp:"Wipe each time in the same way; do not leave the specimens exposed to air before weighing.",calc:"absorb"}],
+brick:[
+{ap:"Compression machine, bedding material (cement mortar 1 : 1 or plaster), water tank, caliper, flat plates.",
+ st:["Choose 5 bricks at random; measure length and width.","Fill the frog with mortar and soak 24 h; keep wet.","Cap the surfaces to give a flat, parallel bearing.","Place flat (frog up) between machine plates and apply load at 14 N/mm²/min.","Note the failure load of each brick."],
+ cl:"fc = P ÷ A (gross area, MPa). Report the average of 5 and the lowest value.",
+ rs:"Compare with the class (e.g. IS class 3.5 → avg ≥ 3.5 MPa). A big scatter indicates uneven burning.",
+ tp:"Capping must be level and the brick wet-saturated (or dry according to the specification used).",calc:"comp"},
+{ap:"Oven, tank, balance, tray.",
+ st:["Dry the bricks at 105–115°C to constant mass; cool and weigh (Wd).","Immerse fully in clean water at 27 ± 2°C for 24 h.","Take out, wipe the surface with a damp cloth within 3 min and weigh (Ws).","For 5 h boiling: boil 5 h, cool, then weigh."],
+ cl:"Abs = (Ws − Wd) ÷ Wd × 100.",
+ rs:"≤ 20% (class 1) · 5 h boiling ≤ 24%. High absorption = lower strength and frost damage.",
+ tp:"Weigh quickly so water does not drip away or evaporate.",calc:"absorb"},
+{ap:"Shallow dish, distilled water, oven, 5 bricks.",
+ st:["Stand each brick on end in 25 mm of distilled water.","Allow all the water to be absorbed and evaporate in a ventilated room.","Place again in the same water and repeat to dry.","Examine the surface for salt deposits and estimate the covered area."],
+ cl:"% covered area → class: Nil 0 · Slight < 10% · Moderate 10–50% · Heavy > 50% · Serious: also flaking.",
+ rs:"Accept Nil or Slight for facing work. Heavy/serious salts ruin finishing and may damage the bricks.",
+ tp:"Use distilled water; room dry and well ventilated; keep the bricks apart.",calc:"effl"},
+{ap:"Flat level surface, measuring tape, caliper.",
+ st:["Take 20 bricks at random.","Lay them in a row along their length and measure; repeat for width and height.","Divide by 20 for the average."],
+ cl:"Average dimension = total ÷ 20; deviation from nominal in %.",
+ rs:"Tolerance ≈ ±3% on length. Large deviation causes uneven joints and extra mortar.",
+ tp:"Keep the bricks tight against each other without gaps."},
+{ap:"Two bricks, a quiet place.",
+ st:["Hold one brick in one hand.","Strike the second brick against it lightly.","Listen to the sound."],
+ cl:"Qualitative test.",
+ rs:"A clear metallic ring → well burnt and sound. A dull sound → under-burnt or cracked.",
+ tp:"Only a quick field check — not a replacement for compression and absorption tests."},
+{ap:"Fingernail or knife, hammer.",
+ st:["Scratch the surface with a fingernail.","Break one brick and look at the fracture face.","Check the shape, colour and any lime lumps."],
+ cl:"Qualitative test.",
+ rs:"A good brick resists scratching and has a uniform, dense fracture. Lime lumps will blow when wet.",
+ tp:"Lime particles in the clay can cause 'popping' after wetting — reject such bricks."}],
+block:[
+{ap:"Compression machine, gypsum-cement capping, caliper, balance.",
+ st:["Take 3 blocks and measure dimensions to find gross area.","Cap the bearing faces for a flat bed.","Weigh the block and calculate the net area (from volume and density).","Load at constant rate (≈ 1 N/mm²/min) to failure."],
+ cl:"fc(net) = P ÷ A_net · fc(gross) = P ÷ A_gross (A_net = 0.5–0.65 × A_gross for hollow blocks).",
+ rs:"Load-bearing: avg ≥ 13.1 MPa (net). Non-load-bearing: avg ≥ 4.1 MPa (gross). Results are lower for blocks tested dry.",
+ tp:"Cap faces flat and parallel; avoid testing blocks that are too wet or too dry unless specified.",calc:"comp"},
+{ap:"Oven, immersion tank, balance, wire cradle.",
+ st:["Weigh the block while submerged (Wi) and the saturated surface-dry mass (Ws).","Oven-dry at 100–115°C to constant mass (Wd).","Compute absorption."],
+ cl:"Abs (kg/m³) = (Ws − Wd) ÷ (Ws − Wi) × 1000.",
+ rs:"Normal weight ≤ 208 kg/m³ · medium ≤ 240 · light ≤ 288. High absorption lowers durability.",
+ tp:"Use a stable balance and the same drying temperature each time.",calc:"absorb"},
+{ap:"Balance, ruler, water tank.",
+ st:["Measure the dimensions and calculate volume (or weigh in water).","Weigh the oven-dry unit.","Compute density."],
+ cl:"ρ = M ÷ V (kg/m³).",
+ rs:"≥ 2000 normal weight · 1680–2000 medium weight · < 1680 lightweight.",
+ tp:"Use dry mass for classification.",calc:"density"},
+{ap:"Caliper (0.1 mm), steel rule, flat table.",
+ st:["Measure length, width and height at three positions each.","Compare with the nominal dimensions."],
+ cl:"Deviation (mm) = measured − nominal.",
+ rs:"Tolerance ±3 mm. Bigger deviations create uneven walls.",
+ tp:"Do not measure the rough burrs at the edges."},
+{ap:"Length-comparator, drying oven, humid chamber.",
+ st:["Soak the unit to saturation and measure its length.","Dry at 50°C then at 105°C to constant mass.","Measure the length again."],
+ cl:"Shrinkage (%) = (L_wet − L_dry) ÷ L_dry × 100.",
+ rs:"≤ 0.065%. High shrinkage causes wall cracks and loss of adhesion.",
+ tp:"Always measure at the same position and temperature."},
+{ap:"Fire furnace, thermocouples, heat-flow meter (as appropriate).",
+ st:["Build a wall panel from the blocks.","Expose one side to a standard fire curve and record the temperature of the other side.","For thermal tests, find λ with a heat-flow meter."],
+ cl:"Fire resistance = time (min) before limits are exceeded; U = λ ÷ thickness.",
+ rs:"The higher the fire rating, the better. Lower λ gives better insulation.",
+ tp:"Done only in specialised laboratories."}],
+gypsum:[
+{ap:"Vicat or Gillmore needle, mixing bowl, spatula, stopwatch, balance.",
+ st:["Mix gypsum and water at the standard ratio, start the clock.","Fill the mould and level it.","Lower the needle regularly; initial set = needle no longer sinks fully.","Final set = needle leaves no visible impression."],
+ cl:"Time from the first contact with water (min).",
+ rs:"Initial 8–25 min and final ≤ 60 min for ordinary plaster. Retarders can extend this.",
+ tp:"Do not remix once it has started to thicken; use clean water at 20°C."},
+{ap:"Flow ring or Vicat plunger, glass plate, balance.",
+ st:["Add gypsum gradually into a measured amount of water.","Mix and fill the flow ring; lift it and measure the spread.","Repeat with different water to reach the standard spread (e.g. 180 mm)."],
+ cl:"Consistency = mass of water ÷ mass of gypsum × 100.",
+ rs:"60–80% for plaster of Paris. More water = lower strength and more porosity.",
+ tp:"Always add gypsum to water, not water to gypsum, to avoid lumps."},
+{ap:"Cube moulds 50 mm, oven at 40°C, compression machine.",
+ st:["Cast cubes at standard consistency and demould when set.","Dry at 40°C until constant mass.","Crush at a constant load rate."],
+ cl:"fc = P ÷ A (MPa).",
+ rs:"Neat plaster ≥ 6.9 MPa (1000 psi). Always compare with dry strength, not wet.",
+ tp:"Higher drying temperatures dehydrate the gypsum and give false results.",calc:"comp"},
+{ap:"Sieve 0.2 mm, brush, balance.",
+ st:["Weigh 50 g of dry sample.","Shake through the sieve until nothing more passes.","Weigh the residue."],
+ cl:"Residue (%) = retained mass ÷ sample × 100.",
+ rs:"Residue ≤ 5–10%. A high residue leaves a rough surface.",
+ tp:"Do not use water and avoid clumping."},
+{ap:"Furnace or oven (200°C), crucible, desiccator, analytical balance.",
+ st:["Weigh 1 g of sample (m₁).","Heat at 200–230°C to constant mass (m₂).","Cool in a desiccator and weigh."],
+ cl:"Combined water (%) = (m₁ − m₂) ÷ m₁ × 100; Gypsum content = water ÷ 20.93 × 100.",
+ rs:"Pure gypsum ≈ 20.9% water. Less water means impurities or partial dehydration.",
+ tp:"Do not overheat beyond 230°C as anhydrite forms and other water can be lost."},
+{ap:"Three-point bending rig, load cell, water bath, balance.",
+ st:["Cut 300 × 400 mm specimens from the board.","Support on two rods (span 350 mm) and load at mid-span until break.","For absorption: weigh the dry specimen, immerse for 2 h, wipe and weigh again."],
+ cl:"Absorption (%) = (Ws − Wd) ÷ Wd × 100.",
+ rs:"Water-resistant board ≤ 5%; ordinary board absorbs much more. Check breaking load against standard.",
+ tp:"Keep the same board orientation (along/across).",calc:"absorb"}],
+lime:[
+{ap:"Burette, flask, standard HCl (1 N), phenolphthalein, balance.",
+ st:["Weigh 1–2 g of lime and dissolve in sucrose solution (sucrose method) or standard HCl.","Add 3 drops of phenolphthalein.","Titrate with HCl until the pink disappears.","Record the volume."],
+ cl:"CaO (%) = V × N × 28.04 ÷ (10 × m) — V in ml, N = normality of the HCl, m = sample mass in g.",
+ rs:"CaO ≥ 90% = high-calcium lime; lower values indicate impurities (clay, magnesia, carbonates).",
+ tp:"Work with fresh sucrose solution; avoid CO₂ pick-up by sealing the sample."},
+{ap:"Insulated flask, thermometer, stopwatch, balance.",
+ st:["Add 150 ml of water at 20°C to the flask.","Add 50 g of quicklime and stir continuously.","Record the temperature every 30 s until the peak."],
+ cl:"t₆₀ = time to reach 60°C; ΔT = maximum temperature − initial.",
+ rs:"Short t₆₀ (≤ 10 min) = highly reactive (soft-burnt) lime. Long t₆₀ = hard-burnt, sluggish.",
+ tp:"Always keep the flask insulated and use eye protection — the reaction is vigorous."},
+{ap:"Sieves 90 µm and 200 µm, washing equipment, balance, oven.",
+ st:["Weigh 100 g of dry lime.","Wash through the sieves using water.","Dry the residue and weigh it."],
+ cl:"Residue (%) = residue mass ÷ sample mass × 100.",
+ rs:"Residue (90 µm) ≤ 7%. Coarser lime reacts slowly and lowers plasticity.",
+ tp:"Wash gently to avoid forcing grains through."},
+{ap:"Autoclave or boiling water bath, mould, lime paste, ruler.",
+ st:["Make a standard paste and shape a pat 100 mm × 10 mm.","Cure 24 h in a humid cabinet.","Boil or autoclave for 3 hours.","Inspect for cracks, popping or distortion."],
+ cl:"Visual rating and expansion (mm).",
+ rs:"No cracks / expansion ≤ 2 mm = sound. Popping means free unslaked particles.",
+ tp:"Slow cooling of the pat is necessary to prevent thermal cracks."},
+{ap:"Vicat apparatus, Emley plasticity plunger, mixing equipment.",
+ st:["Prepare paste at normal consistency.","Test setting time like for cement.","For plasticity, measure the force required to deform the putty."],
+ cl:"Setting time (min or h); plasticity number (Emley).",
+ rs:"Hydraulic lime: initial ≥ 1 h and final ≤ 15 h. Higher plasticity = easier trowelling.",
+ tp:"Always allow putty to mature as the specification requires (≥ 16 h)."},
+{ap:"Mortar mixer, 40×40×160 mm moulds, humid curing room, compression machine.",
+ st:["Mix lime : sand 1 : 3 with water for the required flow.","Cast prisms, store in moulds under moist conditions 2–5 days until strong enough.","Demould and cure at 20°C with ≥ 90% humidity (carbonation in air).","Test at 28 and 90 days."],
+ cl:"fc = P ÷ A (MPa).",
+ rs:"NHL 2: 2–7 MPa · NHL 3.5: 3.5–10 · NHL 5: 5–15 MPa at 28 d. Lime gains strength slowly with carbonation.",
+ tp:"Maintain moisture for a long time; too dry curing stops hydration.",calc:"comp"},
+{ap:"1% phenolphthalein in ethanol, spray bottle, ruler.",
+ st:["Break the mortar sample to expose a fresh face.","Spray the phenolphthalein solution right away.","Measure the depth of the colourless region from the surface."],
+ cl:"Carbonation depth (mm) = depth of colourless zone.",
+ rs:"Pink = alkaline, not yet carbonated. Colourless = carbonated. The depth shows how far hardening has progressed.",
+ tp:"Do it immediately after breaking, because fresh faces carbonate within minutes."}],
+steel:[
+{ap:"Universal testing machine (UTM), extensometer, caliper, gauge-length marker, balance.",
+ st:["Cut a bar sample (≥ 500 mm) and mark the gauge length (5d or 200 mm).","Weigh and measure its length to find the actual cross-section area.","Grip it in the UTM and pull at a constant rate until it breaks.","Record yield load (Py), maximum load (Pu) and the final gauge length Lf after fitting the broken ends."],
+ cl:"fy = Py ÷ A · fu = Pu ÷ A · Elongation = (Lf − L0) ÷ L0 × 100 · fu/fy ratio.",
+ rs:"Grade 60: fy ≥ 420, fu ≥ 620 MPa, elongation ≥ 9–14%. fu/fy ≥ 1.08 shows good ductility. Failure outside the gauge length may need a retest.",
+ tp:"Grip alignment is crucial; use the actual area from mass, not the nominal one, for ribbed bars.",calc:"tensile"},
+{ap:"UTM, high-accuracy extensometer, data logger.",
+ st:["Mount the extensometer within the gauge length.","Load smoothly in the elastic range (up to ≈ 50% fy).","Record stress and strain pairs.","Fit a line through the linear part to get E."],
+ cl:"σ = F ÷ A · ε = ΔL ÷ L₀ · E = σ ÷ ε (GPa).",
+ rs:"E ≈ 200 GPa for steel. A very different value means slippage or reading errors.",
+ tp:"Remove the extensometer before the yield point to avoid damage.",calc:"stressE"},
+{ap:"Bending machine with mandrels, bending former.",
+ st:["Select a bar and mandrel diameter (e.g. 4d).","Bend the bar through 180° around the mandrel at a slow rate.","For re-bend, age at 100°C for 30 min and bend back by 20°.","Inspect the outside of the bend with a magnifier."],
+ cl:"Pass / fail (no cracks).",
+ rs:"No visible crack means adequate ductility and good steel quality.",
+ tp:"Use the right mandrel size; bending too fast can create cracks."},
+{ap:"Balance (0.1 g), steel rule, cutter.",
+ st:["Cut a sample (≥ 0.5 m) with square ends.","Measure its length accurately.","Weigh it and compute the mass per metre."],
+ cl:"m = mass ÷ length (kg/m); Theoretical = d² ÷ 162.2; % = measured ÷ theoretical × 100.",
+ rs:"Must be ≥ 94% of nominal (ASTM A615). Underweight bars have less cross-section than designed.",
+ tp:"Remove rust and mill scale before weighing.",calc:"rebarW"},
+{ap:"Optical emission spectrometer or chemical analysis lab.",
+ st:["Prepare a flat clean sample.","Analyse for C, Mn, Si, S, P and so on.","Compute the carbon equivalent."],
+ cl:"CE = C + Mn/6 + (Cr + Mo + V)/5 + (Ni + Cu)/15.",
+ rs:"CE ≤ 0.50–0.55 is considered weldable. High S and P make steel brittle.",
+ tp:"Surface scale must be ground off."},
+{ap:"Caliper, rib gauge, profile projector.",
+ st:["Measure rib height at the quarter points and the middle.","Measure rib spacing and the rib width.","Compute the relative rib area."],
+ cl:"fR = (relative rib area).",
+ rs:"fR ≥ 0.056 for d ≤ 12 mm in B500B. Bigger fR = stronger bond with concrete.",
+ tp:"Measure several ribs and average."}],
+glass:[
+{ap:"Four-point bending frame or coaxial double-ring rig, load cell, caliper.",
+ st:["Measure specimen thickness and width.","Mount it and apply load at a constant stress rate (2 MPa/s).","Record the load at breakage."],
+ cl:"σ = 3F(L − L_i) ÷ (2 b d²) for four-point bending (MPa).",
+ rs:"Annealed ≈ 40 MPa · heat-strengthened ≈ 70 · tempered ≥ 120. Edges and surface scratches reduce it.",
+ tp:"Test at least 10 specimens because glass strength has large scatter.",calc:"flex"},
+{ap:"Hammer / pointed punch, plastic film, 50×50 mm template.",
+ st:["Fix a film over the glass sample to hold fragments.","Break it with a punch from 13 mm from an edge.","Wait 3 minutes; choose the area with the coarsest fragments.","Count the fragments in 50×50 mm."],
+ cl:"Particle count in 50×50 mm area.",
+ rs:"≥ 40 → fully tempered (EN 12150). Fewer → under-tempered.",
+ tp:"Wear safety glasses and keep the pieces."},
+{ap:"Polarimeter (scattered-light), surface-stress meter.",
+ st:["Clean the glass surface.","Place the instrument at several points.","Read the fringe order and calculate stress."],
+ cl:"σ_surface (MPa) from instrument.",
+ rs:"Fully tempered ≥ 69 MPa; heat-strengthened 24–52 MPa.",
+ tp:"Orient the instrument correctly relative to the tin side."},
+{ap:"Spectrophotometer with integrating sphere.",
+ st:["Calibrate with the reference.","Scan the sample from 300–2500 nm.","Calculate visible light and solar transmittance."],
+ cl:"T_v and g-value from spectrum.",
+ rs:"Clear 6 mm ≈ 88–90% light transmission. Coatings reduce solar gain.",
+ tp:"The sample must be clean, flat and free of films."},
+{ap:"Twin-tyre pendulum, mounting frame, drop-height scale.",
+ st:["Clamp the glass in the frame.","Drop the pendulum from 190, 450 and 1200 mm.","Check whether the glass breaks and how."],
+ cl:"Class = 3(B)3, 2(B)2, 1(B)1 by the highest drop passed.",
+ rs:"Class 1 is highest safety. Breakage must form small safe fragments.",
+ tp:"Use a new glass for each drop."},
+{ap:"Micrometer, steel rule.",
+ st:["Measure thickness at four edge midpoints.","Measure length and width.","Compare with nominal."],
+ cl:"Deviation = measured − nominal.",
+ rs:"6 mm glass: ±0.2 mm thickness.",
+ tp:"Measure away from corner chips."},
+{ap:"Oven, cold-water bath, thermometer.",
+ st:["Heat samples to the test temperature.","Plunge them into water at 20°C.","Repeat with higher ΔT to find the failure point."],
+ cl:"ΔT (°C) = oven temperature − water temperature.",
+ rs:"Tempered withstands ≈ 200°C. Annealed ≈ 40°C.",
+ tp:"Wear protection; glass may shatter."}],
+timber:[
+{ap:"Drying oven 103 ± 2°C, balance 0.01 g, moisture meter, desiccator.",
+ st:["Cut a 25 mm sample away from the ends and weigh it immediately (Mw).","Dry in the oven until the mass stops changing (Md).","Cool in a desiccator before weighing.","Or measure with a pin-type moisture meter."],
+ cl:"MC (%) = (Mw − Md) ÷ Md × 100.",
+ rs:"Structural ≤ 19% · interior 8–12%. Above the fibre saturation point (≈ 28%) the wood is free-water saturated.",
+ tp:"Sample away from the ends and weigh quickly; meter readings need temperature and species correction.",calc:"moist"},
+{ap:"Balance, caliper or water-displacement vessel, oven.",
+ st:["Measure the dimensions of a small block (20×20×20 mm) and weigh it.","Calculate volume or use water displacement.","State the MC at which it was measured."],
+ cl:"ρ = M ÷ V (kg/m³); specific gravity = ρ ÷ 1000.",
+ rs:"Softwood ≈ 350–600 · hardwood ≈ 600–1000 kg/m³. Higher density usually means higher strength.",
+ tp:"Always state MC; density varies a lot with it.",calc:"density"},
+{ap:"Universal testing machine, bending fixture, deflectometer.",
+ st:["Prepare a 50×50×760 mm clear specimen (no knots).","Support on a 700 mm span and load at the centre at a constant rate.","Record load and deflection to failure."],
+ cl:"MOR = 3PL ÷ (2bd²) · MOE = PL³ ÷ (4bd³Δ).",
+ rs:"MOR ≈ 30–100 MPa, MOE ≈ 8–14 GPa. Knots, slope of grain and high MC reduce values.",
+ tp:"Load on the tangential face; adjust for MC (12% reference).",calc:"flex"},
+{ap:"Universal testing machine, spherical-seated block.",
+ st:["Prepare a 50×50×200 mm block.","Load along the grain at a constant rate.","Record the maximum load."],
+ cl:"σ = P ÷ A (MPa).",
+ rs:"≈ 20–60 MPa. Strength drops quickly as MC rises.",
+ tp:"The specimen must be straight and cut parallel to the grain."},
+{ap:"Shear tool, testing machine.",
+ st:["Prepare a 50 × 50 × 63 mm shear block.","Mount it in the shear tool.","Load until the block shears along the grain."],
+ cl:"τ = P ÷ (shear area).",
+ rs:"≈ 5–12 MPa. Low value means split or checked wood.",
+ tp:"Use blocks without cracks."},
+{ap:"Janka tester with 11.28 mm steel ball.",
+ st:["Drive the ball into the wood face at a constant rate.","Stop when half the ball is buried.","Record the load."],
+ cl:"Hardness = load in kN (or lbf).",
+ rs:"Pine ≈ 3 kN · oak ≈ 5–6 kN. Suitable for floors when high.",
+ tp:"Test at least 6 locations on the tangential and radial faces."},
+{ap:"Caliper, oven, balance.",
+ st:["Measure the green dimension in the three directions.","Oven-dry the sample to constant mass and measure again.","Use decay resistance tests (EN 350) with fungi if required."],
+ cl:"Shrinkage (%) = (D_green − D_dry) ÷ D_green × 100.",
+ rs:"Tangential 6–12% · radial 3–6% · longitudinal < 0.5%. The unequal shrinkage causes warping.",
+ tp:"Mark measuring points to read at the same spot."}],
+aggregate:[
+{ap:"Set of sieves (4.75, 2.36, 1.18, 0.6, 0.3, 0.15 mm), pan, mechanical shaker, balance, oven.",
+ st:["Oven-dry 500–1000 g of sand and weigh it.","Stack the sieves with the biggest on top and the pan underneath.","Shake for 10 minutes.","Weigh the mass retained on each sieve.","Compute % retained, cumulative % and the fineness modulus."],
+ cl:"FM = Σ cumulative % retained ÷ 100. Check that the sum of masses is within 0.3% of the original.",
+ rs:"FM 2.3–3.1 for concrete sand. Plot the grading curve against the limits (Zone I–IV).",
+ tp:"Don't overload the sieves; clean wedged particles from the mesh.",calc:"fm"},
+{ap:"Pycnometer, SSD cone and tamper (fine), wire basket (coarse), balance, oven.",
+ st:["Soak the aggregate for 24 h and bring it to saturated-surface-dry condition.","Weigh in air (B) and in water (C); dry in oven and weigh (A).","For fine aggregate use a pycnometer with water."],
+ cl:"Bulk SG(dry) = A ÷ (B − C) · Absorption = (B − A) ÷ A × 100.",
+ rs:"SG 2.6–2.7. Absorption: coarse ≤ 2%. High absorption means porous particles and extra water needed in the mix.",
+ tp:"The SSD condition must be accurate; wipe visible water films.",calc:"absorb"},
+{ap:"Oven, balance, tray.",
+ st:["Weigh a representative sample (Mw).","Dry at 110°C to constant mass (Md).","Compute the moisture."],
+ cl:"MC (%) = (Mw − Md) ÷ Md × 100 — adjust the mix water accordingly.",
+ rs:"Surface moisture adds water, absorbed water doesn't. Correct the mix accordingly.",
+ tp:"Do it on the day of casting.",calc:"moist"},
+{ap:"Los Angeles drum, 6–12 steel balls (depending on grading), 1.7 mm sieve, balance.",
+ st:["Take 5000 g of aggregate of the specified grading (A, B, C or D).","Put it in the drum with the steel balls.","Rotate 500 revolutions at 30–33 rpm.","Sieve through 1.7 mm and weigh the retained part."],
+ cl:"Loss (%) = (original − retained) ÷ original × 100.",
+ rs:"≤ 40% for concrete, ≤ 30% for wearing course. Lower loss = tougher aggregate.",
+ tp:"The right number of balls for the grading must be used."},
+{ap:"Steel cylinder (150 mm), plunger, compression machine, 2.36 mm sieve.",
+ st:["Fill with 10–14 mm aggregate in three layers.","Compress at 40 kN/min up to 400 kN.","Sieve the crushed material through 2.36 mm."],
+ cl:"ACV (%) = passing 2.36 mm ÷ total mass × 100.",
+ rs:"≤ 30% for wearing surfaces and ≤ 45% for concrete.",
+ tp:"Use oven-dry samples and ensure the same filling method."},
+{ap:"Impact machine with 14 kg hammer, cup, 2.36 mm sieve.",
+ st:["Fill the cup with 10–14 mm aggregate in 3 layers.","Drop the hammer 15 times from 380 mm.","Sieve through 2.36 mm."],
+ cl:"AIV (%) = passing 2.36 mm ÷ total mass × 100.",
+ rs:"≤ 30% (wearing course), ≤ 45% (concrete). It reflects shock resistance.",
+ tp:"Ensure the machine is level."},
+{ap:"Thickness-gauge set, length gauge, balance.",
+ st:["Sieve the sample into size fractions.","Pass each particle through the thickness gauge slot.","Weigh the particles that pass (flaky).","Do the same with the length gauge for elongation."],
+ cl:"FI (%) = mass passing the thickness gauge ÷ total mass × 100.",
+ rs:"FI ≤ 35% for concrete. Flaky particles lower workability and strength.",
+ tp:"Do not force particles through the slot."},
+{ap:"Sodium sulfate solution, sieves, oven, containers.",
+ st:["Soak the sample in saturated sodium sulfate solution for 16–18 h.","Dry in the oven.","Repeat for 5 cycles and sieve on the original sieve."],
+ cl:"Loss (%) = (original − final) ÷ original × 100.",
+ rs:"≤ 12% for sodium sulfate. High loss indicates weathering weakness.",
+ tp:"Keep the solution temperature stable and wash thoroughly."},
+{ap:"Cylindrical measure (known volume), tamping rod, balance.",
+ st:["Weigh the empty measure.","Fill with aggregate in three layers, rodding each (rodded density) or without (loose).","Strike off and weigh."],
+ cl:"Bulk density = (M₂ − M₁) ÷ V · Voids (%) = (1 − bulk ÷ (SG × 1000)) × 100.",
+ rs:"1400–1700 kg/m³ for typical aggregates. Voids 30–45% decide the cement paste required.",
+ tp:"Fill gently, never press down the surface.",calc:"density"}]
+};
+
+</script>
+
+<script>
+/* ===== engine (language-neutral) ===== */
+const ICONS={cement:"🏗️",concrete:"🏢",brick:"🧱",block:"⬜",gypsum:"⚪",lime:"🪨",steel:"🔩",glass:"🪟",timber:"🪵",aggregate:"⛰️"};
+const KEYS=Object.keys(ICONS);
+const ls={g(k){try{return localStorage.getItem(k)}catch(e){return null}},s(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let lang=ls.g("bmp_lang")==="en"?"en":"ku";
+const P=()=>L[lang];
+const LBL={en:{ap:"Equipment",st:"Step-by-step procedure",cl:"Calculation",rs:"How to read the result",tp:"Precautions & common mistakes"},ku:{ap:"ئامێر و کەلوپەل",st:"هەنگاوەکانی تاقیکردنەوە",cl:"چۆنیەتی حیسابکردن",rs:"چۆنیەتی لێکدانەوەی ئەنجام",tp:"ئاگاداری و هەڵە باوەکان"}};
+for(const l of ["ku","en"])for(const m in L[l].X)L[l].X[m].forEach((x,i)=>Object.assign(L[l].M[m].tests[i],x));
+const f=(x,d=2)=>isFinite(x)?(+x).toLocaleString("en",{maximumFractionDigits:d}):"—";
+const W=k=>P().w[k];
+
+/* calculators: ins = [key, default] ; selects have default string */
+const CALC={
+moist:{hl:"w",ins:[["Mw",120,"r"],["Md",100,"r"]],run:v=>{const w=(v.Mw-v.Md)/v.Md*100;return {r:[["w",f(w)+" %"]],vd:w<0?["bad","negMw"]:w>28?["warn","aboveFSP"]:w>19?["warn","wetTimber"]:["ok","moistOk"]}}},
+absorb:{hl:"abs",ins:[["Wd",2000,"r"],["Ws",2300,"r"],["L",20,"p"]],run:v=>{const a=(v.Ws-v.Wd)/v.Wd*100;return {r:[["abs",f(a)+" %"]],vd:a<0?["bad","negWs"]:a<=v.L?["ok","absOk",{L:v.L}]:["bad","absBad",{L:v.L}]}}},
+comp:{hl:"fc",ins:[["P",450,"r"],["sh","cube"],["b",150,"r"],["w",100,"o"],["T",30,"o"]],run:v=>{const A=v.sh=="cube"?v.b*v.b:v.sh=="cyl"?Math.PI*v.b*v.b/4:v.b*v.w;const s=v.P*1000/A;const r=[["A",f(A,0)+" mm²"],["fc",f(s)+" MPa"]];if(v.sh=="cyl")r.push(["eqCube",f(s/0.8)+" MPa"]);if(v.sh=="cube"&&v.b==150)r.push(["eqCyl",f(s*0.8)+" MPa"]);return {r,vd:v.T>0?(s>=v.T?["ok","reachT",{T:v.T}]:["bad","belowT",{T:v.T}]):null}}},
+split:{hl:"fsp",ins:[["P",150,"r"],["L",300,"r"],["D",150,"r"]],run:v=>{const s=2*v.P*1000/(Math.PI*v.L*v.D);return {r:[["fsp",f(s)+" MPa"],["fc",f((s/0.55)**2,1)+" MPa"]]}}},
+flex:{hl:"fb",ins:[["ty","t"],["P",30,"r"],["L",450,"r"],["b",150,"r"],["d",150,"r"]],run:v=>{const s=v.ty=="c"?3*v.P*1000*v.L/(2*v.b*v.d*v.d):v.P*1000*v.L/(v.b*v.d*v.d);return {r:[["fb",f(s)+" MPa"],["fc",f((s/0.62)**2,1)+" MPa"]]}}},
+stressE:{hl:"E",ins:[["F",50,"r"],["d",16,"r"],["L0",200,"r"],["dL",0.25,"r"]],run:v=>{const A=Math.PI*v.d*v.d/4,s=v.F*1000/A,e=v.dL/v.L0,E=s/e/1000;return {r:[["A",f(A)+" mm²"],["s",f(s)+" MPa"],["e",f(e,5)],["E",f(E,1)+" GPa"]],vd:E>=190&&E<=215?["ok","eOk"]:["warn","eFar"]}}},
+tensile:{hl:"fy",ins:[["d",16,"r"],["Py",88,"r"],["Pu",125,"r"],["L0",80,"r"],["Lf",92,"r"],["fyR",420,"p"],["fuR",620,"p"]],run:v=>{const A=Math.PI*v.d*v.d/4,fy=v.Py*1000/A,fu=v.Pu*1000/A,el=(v.Lf-v.L0)/v.L0*100;return {r:[["A",f(A)+" mm²"],["fy",f(fy)+" MPa"],["fu",f(fu)+" MPa"],["r",f(fu/fy,3)],["el",f(el)+" %"]],vd:(fy>=v.fyR&&fu>=v.fuR)?["ok","tOk"]:["bad","tBad"]}}},
+rebarW:{hl:"p",ins:[["d",16,"r"],["m",1.52,"r"]],run:v=>{const Wt=v.d*v.d/162.2,p=v.m/Wt*100;return {r:[["W",f(Wt,3)+" kg/m"],["p",f(p)+" %"]],vd:p>=94?["ok","rwOk"]:["bad","rwBad"]}}},
+effl:{hl:"c",ins:[["p",8,"r"],["pw","n"]],run:v=>{let c,l;if(v.pw=="y"&&v.p>50){c="serious";l="bad"}else if(v.p==0){c="nil";l="ok"}else if(v.p<10){c="slight";l="ok"}else if(v.p<=50){c="moderate";l="warn"}else{c="heavy";l="bad"}return {r:[["c","@"+c]],vd:[l,l=="bad"?"efBad":"efOk"]}}},
+setting:{hl:"df",ins:[["i",120,"r"],["fn",270,"r"],["st","a"]],run:v=>{const lo=v.st=="a"?45:60,hi=v.st=="a"?375:600;const ok=v.i>=lo&&v.fn<=hi&&v.fn>v.i;return {r:[["lo",lo+" min"],["hi",hi+" min"],["df",f(v.fn-v.i,0)+" min"]],vd:ok?["ok","stOk"]:["bad","stBad"]}}},
+density:{hl:"r",ins:[["m",12,"r"],["V",6,"r"]],run:v=>{const r=v.m/(v.V/1000);return {r:[["r",f(r,0)+" kg/m³"],["sg",f(r/1000,3)]]}}},
+fm:{hl:"fm",ins:[["s1",10,"r"],["s2",60,"r"],["s3",110,"r"],["s4",150,"r"],["s5",110,"r"],["s6",50,"r"],["pan",10,"r"]],run:v=>{const a=[v.s1,v.s2,v.s3,v.s4,v.s5,v.s6],T=a.reduce((x,y)=>x+y,0)+v.pan;let c=0,sum=0,cs=[];a.forEach(x=>{c+=x;const p=c/T*100;cs.push(f(p,1));sum+=p});const fm=sum/100;const z=fm<2.2?"tooFine":fm<2.6?"fine":fm<2.9?"medium":fm<=3.2?"coarse":"tooCoarse";return {r:[["T",f(T,0)+" g"],["cs",cs.join(" / ")],["fm",f(fm,2)]],vd:(fm>=2.3&&fm<=3.1)?["ok","fmOk",{z:"@"+z}]:["warn","fmOut",{z:"@"+z}]}}}
+};
+const CKEYS=["comp","absorb","moist","split","flex","stressE","tensile","rebarW","effl","setting","density","fm"];
+
+let state={v:"home",m:null,tab:"intro",calc:"comp",qm:null};
+const app=document.getElementById("app");
+function go(v,m,tab,calc){state.v=v;if(m!==undefined&&m!==null)state.m=m;if(tab)state.tab=tab;if(calc)state.calc=calc;if(v=="quiz"&&m!==undefined&&m!==null)state.qm=m;
+ const h=v=="material"?"m-"+state.m:v;try{history.replaceState(null,"","#"+h)}catch(e){}render();window.scrollTo({top:0})}
+function toggleLang(){lang=lang=="ku"?"en":"ku";ls.s("bmp_lang",lang);qz=null;applyLang();render()}
+function applyLang(){const u=P().ui,d=document.documentElement;d.lang=u.lang;d.dir=u.dir;
+ document.getElementById("tag").textContent=u.tag;document.getElementById("langBtn").textContent=u.langBtn;
+ document.querySelectorAll("nav button").forEach(b=>b.textContent=u.nav[b.dataset.v]);
+ document.getElementById("foot").innerHTML=u.foot;document.title="Building Materials Pro (BMP)"}
+function setNav(){document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.v==(state.v=="material"?"home":state.v)))}
+function render(){setNav();const mb=document.getElementById("minibar");if(mb)mb.style.display="none";({home,material,calc,quiz})[state.v]()}
+const mn=k=>{const m=P().M[k];return m.ku+(m.en?` <span class="en muted">${m.en}</span>`:"")};
+
+function home(){
+ const u=P().ui;
+ let h=`<section class="hero"><h1>${u.heroH}</h1><p>${u.heroP}</p>
+ <div class="row"><button class="btn" onclick="go('calc')">${u.bCalc}</button><button class="btn ghost" onclick="go('quiz')">${u.bQuiz}</button></div></section>
+ <div class="sec">${u.materials}</div><div class="grid">`;
+ for(const k of KEYS)h+=`<button class="mc" onclick="go('material','${k}','intro')"><div class="ic">${ICONS[k]}</div><div class="n">${P().M[k].ku}</div><div class="e">${P().M[k].tests.length} ${u.tests}</div></button>`;
+ h+=`</div><div class="sec">${u.tools}</div>
+ <div class="card"><b>${u.cc}</b><div class="muted">${u.cd}</div><div style="margin-top:8px"><button class="btn" onclick="go('calc')">${u.cb}</button></div></div>
+ <div class="card"><b>${u.qc}</b><div class="muted">${u.qd}</div><div style="margin-top:8px"><button class="btn" onclick="go('quiz')">${u.qb}</button></div></div>`;
+ app.innerHTML=h}
+
+function material(){
+ const u=P().ui,m=P().M[state.m],t=state.tab;
+ const TI={intro:"📖",props:"📊",tests:"🔬",quiz:"📝"};
+ let h=`<button class="back" onclick="go('home')">${u.back}</button><div class="mh"><h1>${ICONS[state.m]} ${m.ku}</h1></div>
+ <div class="tabs">${Object.keys(TI).map(x=>`<button class="${t==x?"on":""}" onclick="go('material',null,'${x}')"><span>${TI[x]}</span>${u.tabs[x]}</button>`).join("")}</div><div class="th">${TI[t]} ${u.tabs[t]}${t=="tests"?" ("+m.tests.length+")":""}</div>`;
+ if(t=="intro")h+=`<div class="card">${m.intro}</div><div class="card"><b>${u.keyProps}</b><table>${m.props.slice(0,3).map(p=>`<tr><td>${p[0]}</td><td>${p[1]}</td></tr>`).join("")}</table></div><button class="btn" onclick="go('material',null,'tests')">${u.seeTests}</button>`;
+ if(t=="props")h+=`<div class="card"><table>${m.props.map(p=>`<tr><td>${p[0]}</td><td>${p[1]}</td></tr>`).join("")}</table></div>`;
+ if(t=="tests")h+=m.tests.map((x,i)=>{const B=LBL[lang];return `<details ${i==0?"open":""}><summary><span>${i+1}. ${x.n}</span></summary><div class="dbody"><span class="tag en">${x.std}</span>
+  <div class="tb t1"><h4>🎯 ${u.purpose}</h4><p>${x.why}</p></div>
+  <div class="tb t2"><h4>🧰 ${B.ap}</h4><p>${x.ap||""}</p></div>
+  <div class="tb t3"><h4>📋 ${B.st}</h4><ol>${(x.st||[]).map(z=>`<li>${z}</li>`).join("")}</ol><p class="muted">${x.how}</p></div>
+  <div class="tb t4"><h4>🧮 ${B.cl}</h4><p class="en" style="font-size:.95em">${x.cl||""}</p></div>
+  <div class="tb t5"><h4>📊 ${B.rs}</h4><p>${x.rs||""}</p></div>
+  <div class="lim"><b>✅ ${u.limit}:</b> <span>${x.lim}</span></div>
+  <div class="tb t6"><h4>⚠️ ${B.tp}</h4><p>${x.tp||""}</p></div>
+  ${x.calc?`<button class="btn" onclick="go('calc',null,null,'${x.calc}')">${u.calcBtn}</button>`:""}</div></details>`}).join("");
+ if(t=="quiz")h+=`<div class="card">${u.quizOf} — ${m.ku}: ${P().Q[state.m].length} ${u.questions}</div><button class="btn" onclick="go('quiz','${state.m}')">${u.start}</button>`;
+ app.innerHTML=h}
+
+const CI={comp:"💪",absorb:"💧",moist:"🌡️",split:"✂️",flex:"📐",stressE:"📈",tensile:"🔩",rebarW:"⚖️",effl:"🧂",setting:"⏱️",density:"🧱",fm:"🪣"};
+const CL={en:{inputs:"Input data",results:"Results",working:"Working",reset:"Reset",copy:"Copy result",copied:"Copied ✓",wait:"Enter the values — the result appears instantly",check:"Please check the values (zero, negative or missing numbers)",live:"Live"},
+ ku:{inputs:"داتاکان",results:"ئەنجام",working:"شێوازی حیساب",reset:"سڕینەوە",copy:"کۆپیکردنی ئەنجام",copied:"کۆپی کرا ✓",wait:"ژمارەکان بنووسە — ئەنجام یەکسەر دەردەکەوێت",check:"تکایە ژمارەکان بپشکنە (سفر، ژمارەی نەرێنی یان بەتاڵ)",live:"ڕاستەوخۆ"}};
+const WK={
+ moist:v=>`w = (${v.Mw} − ${v.Md}) ÷ ${v.Md} × 100`,
+ absorb:v=>`Abs = (${v.Ws} − ${v.Wd}) ÷ ${v.Wd} × 100`,
+ comp:v=>`fc = ${v.P}×1000 ÷ (${v.sh=="cube"?v.b+" × "+v.b:v.sh=="cyl"?"π × "+v.b+"² ÷ 4":v.b+" × "+v.w})`,
+ split:v=>`fsp = 2 × ${v.P}×1000 ÷ (π × ${v.L} × ${v.D})`,
+ flex:v=>v.ty=="c"?`fb = 3 × ${v.P}×1000 × ${v.L} ÷ (2 × ${v.b} × ${v.d}²)`:`fb = ${v.P}×1000 × ${v.L} ÷ (${v.b} × ${v.d}²)`,
+ stressE:v=>`σ = ${v.F}×1000 ÷ (π×${v.d}²/4) · ε = ${v.dL} ÷ ${v.L0} · E = σ ÷ ε`,
+ tensile:v=>`A = π×${v.d}²/4 · fy = ${v.Py}×1000 ÷ A · fu = ${v.Pu}×1000 ÷ A · el = (${v.Lf} − ${v.L0}) ÷ ${v.L0} × 100`,
+ rebarW:v=>`W = ${v.d}² ÷ 162.2 · % = ${v.m} ÷ W × 100`,
+ density:v=>`ρ = ${v.m} ÷ (${v.V} ÷ 1000)`,
+ fm:v=>`FM = Σ (cumulative % retained) ÷ 100`
+};
+const splitLab=l=>{const m=l.match(/^(.*?)\s*\(([^)]+)\)(.*)$/);return m?{t:(m[1]+m[3]).trim(),u:m[2]}:{t:l,u:""}};
+const tr=s=>typeof s=="string"&&s[0]=="@"?W(s.slice(1)):s;
+let lastCopy="";
+function calc(){
+ const c=CALC[state.calc],t=P().C[state.calc],B=CL[lang];
+ let h=`<div class="ch"><h1>🧮 ${P().ui.cc.replace("🧮 ","")} <span class="live">● ${B.live}</span></h1></div>
+ <div class="cpick">${CKEYS.map(k=>`<button class="${k==state.calc?"on":""}" onclick="go('calc',null,null,'${k}')"><span>${CI[k]}</span>${P().C[k].t}</button>`).join("")}</div>
+ <div class="cgrid"><div class="card cin"><div class="ctitle">⚙️ ${B.inputs}</div><div class="cname">${t.t}</div><div class="formula en">${t.d}</div><div class="fields">`;
+ c.ins.forEach(([k,ex,kind])=>{const L0=splitLab(t.ins[k]);const isSel=t.sel&&t.sel[k];
+  h+=`<div class="fld ${isSel||L0.t.length>26?"full":""}"><label>${L0.t}</label>`+(isSel?`<select data-k="${k}" onchange="calcRun()">${Object.entries(t.sel[k]).map(([a,b])=>`<option value="${a}" ${a==ex?"selected":""}>${b}</option>`).join("")}</select>`:
+  `<div class="inp"><input data-k="${k}" data-d="${kind=="p"?ex:""}" data-kind="${kind}" type="number" inputmode="decimal" step="any" ${kind=="p"?`value="${ex}"`:`placeholder="${ex}"`} oninput="calcRun()">${L0.u?`<span class="u">${L0.u}</span>`:""}</div>`)+`</div>`});
+ h+=`</div><div class="row" style="margin-top:12px"><button class="btn line" onclick="calcReset()">↺ ${B.reset}</button></div></div>
+ <div class="cres"><div class="card rcard"><div class="ctitle">📊 ${B.results}</div><div id="out"></div></div></div></div>`;
+ app.innerHTML=h;calcRun()}
+function calcReset(){document.querySelectorAll("[data-k]").forEach(e=>{if(e.tagName=="SELECT")e.selectedIndex=[...e.options].findIndex(o=>o.defaultSelected);else e.value=e.dataset.d||""});calcRun()}
+function calcRead(){const v={};let ready=true,bad=false;
+ document.querySelectorAll("[data-k]").forEach(e=>{if(e.tagName=="SELECT"){v[e.dataset.k]=e.value;return}
+  const raw=e.value.trim(),kind=e.dataset.kind;let n=raw===""?NaN:parseFloat(raw);
+  if(kind=="o"&&raw==="")n=0;if(isNaN(n)){if(kind!="o")ready=false;v[e.dataset.k]=NaN}else{v[e.dataset.k]=n;if(n<0)bad=true}});
+ return {v,ready,bad}}
+function calcRun(){
+ const c=CALC[state.calc],t=P().C[state.calc],B=CL[lang],{v,ready,bad}=calcRead(),out=document.getElementById("out"),mb=document.getElementById("minibar");
+ if(!ready){out.innerHTML=`<div class="empty"><div>⌨️</div>${B.wait}</div>`;mb.style.display="none";lastCopy="";return}
+ let o;try{o=c.run(v)}catch(e){o=null}
+ const badRows=!o||bad||o.r.some(x=>/—|NaN|Infinity/.test(String(x[1])));
+ if(badRows){out.innerHTML=`<div class="vd warn">⚠ ${B.check}</div>`;mb.style.display="none";lastCopy="";return}
+ const hl=o.r.find(x=>x[0]==c.hl)||o.r[0],rest=o.r.filter(x=>x!==hl);
+ const u=P().ui;let msg="",lvl="";
+ if(o.vd){msg=P().msg[o.vd[1]];const pr=o.vd[2]||{};for(const k in pr)msg=msg.replace("{"+k+"}",tr(pr[k]));lvl=o.vd[0]}
+ const wk=WK[state.calc]?WK[state.calc](v):"";
+ out.innerHTML=`<div class="hl"><div class="hll">${t.rows[hl[0]]||hl[0]}</div><div class="hlv">${tr(hl[1])}</div></div>
+ ${o.vd?`<div class="vd ${lvl}"><span class="vi">${u[lvl]}</span> ${msg}</div>`:""}
+ <div class="res">${rest.map(x=>`<div class="k"><span>${t.rows[x[0]]||x[0]}</span><span class="v">${tr(x[1])}</span></div>`).join("")}</div>
+ ${wk?`<div class="wk"><b>${B.working}</b><div class="en">${wk} = ${tr(hl[1])}</div></div>`:""}
+ <button class="btn" style="margin-top:10px" id="cpb" onclick="calcCopy()">📋 ${B.copy}</button>`;
+ lastCopy=t.t+"\n"+[...document.querySelectorAll("[data-k]")].map(e=>{const l=splitLab(t.ins[e.dataset.k]);return l.t+": "+(e.tagName=="SELECT"?e.options[e.selectedIndex].text:e.value+" "+l.u)}).join("\n")+"\n---\n"+o.r.map(x=>(t.rows[x[0]]||x[0])+": "+tr(x[1])).join("\n")+(msg?"\n"+msg:"");
+ mb.style.display="flex";mb.className="minibar "+lvl;mb.innerHTML=`<span class="mbl">${t.rows[hl[0]]||hl[0]}</span><b class="en">${tr(hl[1])}</b>${o.vd?`<span class="mbi">${u[lvl]}</span>`:""}`}
+function calcCopy(){const b=document.getElementById("cpb");try{navigator.clipboard.writeText(lastCopy).then(()=>{b.textContent=CL[lang].copied}).catch(()=>{})}catch(e){}}
+
+/* QUIZ */
+let qz=null;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function quiz(){
+ if(qz&&qz.active)return quizQ();
+ const u=P().ui;
+ let h=`<h1>${u.bQuiz}</h1><p class="muted">${u.pickMat}</p><div class="grid">`;
+ for(const k of KEYS){const b=ls.g("bmp_best_"+k);h+=`<button class="mc" onclick="startQuiz('${k}')"><div class="ic">${ICONS[k]}</div><div class="n">${P().M[k].ku}</div><div class="e">${b?u.best+": "+b+"/"+P().Q[k].length:P().Q[k].length+" "+u.questions}</div></button>`}
+ h+=`<button class="mc" style="border-color:var(--amber)" onclick="startQuiz('all')"><div class="ic">🎲</div><div class="n">${u.mix}</div><div class="e">${u.mixN}</div></button></div>`;
+ app.innerHTML=h;if(state.qm){const k=state.qm;state.qm=null;startQuiz(k)}}
+function startQuiz(k){
+ const Qs=P().Q;
+ let pool=k=="all"?shuffle(KEYS.flatMap(m=>Qs[m].map(q=>({q,m})))).slice(0,15):Qs[k].map(q=>({q,m:k}));
+ pool=shuffle(pool).map(p=>{const idx=shuffle([0,1,2,3]);return {m:p.m,t:p.q[0],o:idx.map(i=>p.q[1][i]),a:idx.indexOf(p.q[2]),e:p.q[3]}});
+ qz={k,list:pool,i:0,s:0,active:true,pick:null};render()}
+function quizQ(){
+ const u=P().ui,q=qz.list[qz.i],n=qz.list.length;
+ let h=`<button class="back" onclick="qz=null;state.qm=null;render()">${u.exit}</button><div class="prog"><i style="width:${qz.i/n*100}%"></i></div>
+ <div class="muted">${ICONS[q.m]} ${P().M[q.m].ku} · ${u.qn} ${qz.i+1} ${u.of} ${n}</div><div class="card" style="margin-top:8px;font-weight:700">${q.t}</div>`;
+ q.o.forEach((o,i)=>{let c="opt";if(qz.pick!==null){if(i==q.a)c+=" right";else if(i==qz.pick)c+=" wrong"}h+=`<button class="${c}" ${qz.pick!==null?"disabled":""} onclick="pickQ(${i})">${o}</button>`});
+ if(qz.pick!==null)h+=`<div class="exp">💡 ${q.e}</div><div style="margin-top:12px"><button class="btn" onclick="nextQ()">${qz.i+1<n?u.next:u.finish}</button></div>`;
+ app.innerHTML=h}
+function pickQ(i){if(qz.pick!==null)return;qz.pick=i;if(i==qz.list[qz.i].a)qz.s++;quizQ()}
+function nextQ(){qz.pick=null;qz.i++;if(qz.i>=qz.list.length)return result();quizQ()}
+function result(){
+ const u=P().ui,n=qz.list.length,p=qz.s/n*100,k=qz.k;
+ if(k!="all"){const b=+ls.g("bmp_best_"+k)||0;if(qz.s>b)ls.s("bmp_best_"+k,qz.s)}
+ const msg=p==100?u.r[0]:p>=80?u.r[1]:p>=50?u.r[2]:u.r[3];
+ app.innerHTML=`<div class="card" style="text-align:center"><div class="score en">${qz.s} / ${n}</div><h2>${msg}</h2><div class="muted">${f(p,0)}%</div></div>
+ <div class="row" style="justify-content:center"><button class="btn" onclick="startQuiz('${k}')">${u.again}</button><button class="btn line" onclick="qz=null;render()">${u.other}</button>${k!="all"?`<button class="btn line" onclick="qz=null;go('material','${k}','tests')">${u.readTests}</button>`:""}</div>`;
+ qz.active=false}
+
+/* ROUTING */
+function fromHash(){
+ const h=location.hash.slice(1);
+ if(h.startsWith("m-")&&ICONS[h.slice(2)]){state.v="material";state.m=h.slice(2)}
+ else if(["calc","quiz"].includes(h))state.v=h;else state.v="home";
+ render()}
+window.addEventListener("hashchange",()=>{if(qz&&qz.active&&location.hash=="#quiz")return;fromHash()});
+applyLang();fromHash();
+</script>
+</body>
+</html>
